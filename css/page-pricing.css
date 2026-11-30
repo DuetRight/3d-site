@@ -1,0 +1,209 @@
+/* page-pricing.css: Pricing (DESIGN-R3 2, pattern B). Loaded after css/site.css and css/v2.css.
+   Page parts only: the phone order of the selector, the Before | After | Replay row, the stage chips, the price
+   stairs, the "What this level adds" list, the per-square-foot cards, the projects list. Shell rules are not restyled. */
+
+.dt-only { display: inline; } .ph-only { display: none; }
+
+/* ---------- the plate ---------- */
+.page-pricing .selector .stage-poster { width: 100%; height: 100%; max-width: none; }
+.page-pricing .stage-ui .chip { font-size: 13px; }
+.page-pricing .price-chip { font-size: 16px; font-weight: 800; padding: 6px 12px; letter-spacing: -0.01em; }
+.page-pricing .state-chip { font-weight: 800; padding: 5px 12px; letter-spacing: .02em; }
+.page-pricing .selector[data-view="before"] .state-chip { background: #5d5a55; border-color: #5d5a55; color: #fff; }
+.page-pricing .selector[data-view="after"] .state-chip { background: var(--teal); border-color: var(--teal); color: #fff; }
+.page-pricing .stage-label { background: var(--deep); border-color: var(--deep); color: #fff; font-size: 14px; font-weight: 700; padding: 6px 12px; }
+.page-pricing .stage-label[hidden] { display: none; }
+
+/* ---------- switch row: Before | After (one two-state control), Replay, and the caption line ---------- */
+.switch-row { flex-wrap: nowrap; gap: 8px; min-height: 52px; }
+.ba-switch { display: inline-flex; flex: none; border: 1.5px solid var(--deep); border-radius: 999px; overflow: hidden; }
+.ba-switch .sw { min-height: 44px; min-width: 76px; padding: 0 16px; border: 0; border-radius: 0; background: var(--paper); color: var(--deep); font-size: 15px; font-weight: 700; box-shadow: none; }
+.ba-switch .sw + .sw { border-left: 1.5px solid var(--deep); }
+.ba-switch .sw[aria-pressed="true"] { background: var(--deep); color: #fff; }
+.ba-switch .sw.is-going { box-shadow: inset 0 -4px 0 var(--deep); }   /* heading there: the build is still running */
+.replay { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px; font-size: 15px; }
+.replay svg { width: 18px; height: 18px; flex: none; }
+.replay[hidden] { display: none; }
+.switch-caption { font-size: 14px; line-height: 1.35; min-height: 19px; color: var(--ink); font-weight: 600; }
+
+/* price stairs: four rising tabs, price over name */
+.stairs-b.price-tabs { display: flex; align-items: flex-end; gap: 8px; margin: 0; }
+.stairs-b .tab { flex: 1 1 0; min-width: 72px; justify-content: flex-end; gap: 1px; padding: 6px 6px 7px; }
+.stairs-b .tab:nth-child(1) { min-height: 54px; } .stairs-b .tab:nth-child(2) { min-height: 58px; }
+.stairs-b .tab:nth-child(3) { min-height: 62px; } .stairs-b .tab:nth-child(4) { min-height: 66px; }
+.stairs-b .amt { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.stairs-b .what { font-size: 12px; font-weight: 600; line-height: 1.2; }
+.stairs-b .what b { font-weight: 800; }
+
+.sel-price-line { font-size: 13px; line-height: 1.38; margin: 8px 0 0; }
+.page-pricing .tab-panel { margin-top: 12px; }
+.page-pricing .panel-h { font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 8px; }
+.adds-h { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-dark, #025965); margin: 14px 0 0; }
+.page-pricing .tab-panel .ticks { margin: 6px 0 0; padding-left: 20px; }
+.page-pricing .tab-panel .ticks li { margin: 4px 0; font-size: 15px; border-radius: 6px; transition: background-color .25s ease; }
+.page-pricing .adds li.is-on { background: rgba(255, 187, 47, .28); }
+.sel-actions { margin-top: 14px; gap: 8px; }
+.sel-actions [hidden] { display: none; }
+.sel-legend { margin-top: 12px; }
+/* round 3: the key is plain text with its colour dabs, not pills (they looked like buttons) */
+.page-pricing .sel-legend { align-items: center; gap: 4px 14px; }
+.page-pricing .sel-legend::before { content: "Key:"; font: 700 13px/1.3 var(--font); color: var(--char); }
+.page-pricing .sel-legend .chip { padding: 0; border: 0; border-radius: 0; background: none; font-weight: 500; color: var(--char); }
+/* round 3: the price belongs to the level, not to today's room */
+.page-pricing .selector[data-view="before"] .price-chip { visibility: hidden; }
+/* round 3: the eyebrow sits above the H1 at every width (the desktop head is a wrapping flex row) */
+.page-pricing .selector-head .eyebrow { display: block; flex: 1 0 100%; }
+/* round 3: stills (no WebGL, lost context) show their whole painted sheet, torn edge and all, like the canvas */
+.page-pricing .selector .stage-still, .page-pricing .selector .stage-poster { object-fit: contain; object-position: 50% 50%; }
+.chip.old i { width: 16px; height: 12px; border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M1.4 7C.7 3.9 3.6 1.4 7.5 1.2c3.8-.2 7.3 1.4 7.3 4.5 0 3.3-3.6 5.2-7.4 5.1C4.2 10.7 1.9 9.3 1.4 7z' fill='%23bdb6a6' stroke='%23a29b8c' stroke-width='.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+.page-pricing .selector[data-view="before"] .sel-legend, .page-pricing .selector[data-level="full"] .sel-legend .old,
+.page-pricing .selector[data-level="upscale"] .sel-legend .old { display: none; }
+.design-link { font-size: 15px; margin: 14px 0 0; }
+
+/* phones: one column (head, plate, switch row, caption, stairs, price line, panel, ...) */
+@media (max-width: 760px) {
+  .dt-only { display: none; } .ph-only { display: inline; }
+  .page-pricing .selector { display: flex; flex-direction: column; padding-bottom: 20px; }
+  .page-pricing .selector-picture, .page-pricing .selector-rows, .page-pricing .selector-side { display: contents; }
+  .page-pricing .selector-head { order: 0; padding: 6px var(--pad) 6px; }
+  .page-pricing .selector-head .lede { display: none; }
+  .page-pricing .selector-head .eyebrow { display: block; font-size: 12px; letter-spacing: .06em; line-height: 16px; margin: 0 0 3px; white-space: nowrap; }
+  .page-pricing .selector .stage { order: 1; }
+  .page-pricing .switch-row { order: 2; margin: 6px var(--pad) 0; min-height: 48px; }
+  .page-pricing .switch-caption { order: 3; margin: 2px var(--pad) 0; font-size: 13px; }
+  .page-pricing .price-tabs { order: 4; margin: 6px var(--pad) 0; }
+  .page-pricing .sel-price-line { order: 5; margin: 6px var(--pad) 0; }
+  .page-pricing .tab-panel { order: 6; margin: 10px var(--pad) 0; padding-top: 14px; }
+  .page-pricing .sel-actions { order: 7; margin: 12px var(--pad) 0; }
+  .page-pricing .sel-actions .btn { flex: 1 1 0; padding: 0 12px; font-size: 15px; }
+  .page-pricing .sel-legend { order: 8; margin: 10px var(--pad) 0; }
+  .page-pricing .sel-austin { order: 9; margin: 12px var(--pad) 0; }
+  .page-pricing .design-link { order: 10; margin: 12px var(--pad) 0; }
+  .page-pricing .stairs-b .amt { font-size: 12.5px; letter-spacing: -0.04em; }
+  .ba-switch .sw { min-width: 72px; padding: 0 12px; }
+}
+/* the short phone (664): the plate gives up its extra height so the price line clears the call bar */
+@media (max-width: 760px) and (max-height: 700px) {
+  .page-pricing .selector .stage { height: 240px; }
+}
+
+/* desktop: picture left (stage, switch row), stairs, price and panel right */
+@media (min-width: 761px) {
+  .page-pricing .selector-head { padding: 18px 0 14px; }
+  .page-pricing .selector-head .lede { flex: 1 0 100%; margin: 4px 0 0; font-size: 16px; max-width: none; }
+  .page-pricing .selector .stage { height: clamp(340px, calc(100svh - var(--nav-h) - 300px), 600px); }
+  .page-pricing .price-chip { font-size: 26px; padding: 6px 16px; }
+  .page-pricing .state-chip { font-size: 16px; padding: 7px 16px; }
+  .page-pricing .stage-label { font-size: 17px; padding: 8px 16px; }
+  .page-pricing .selector-rows { display: flex; align-items: center; gap: 14px; }
+  .page-pricing .switch-caption { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 15px; }
+  .stairs-b .amt { font-size: 16px; }
+  .stairs-b .what { font-size: 13px; }
+}
+/* a narrow side column (small laptops, a phone on its side): the four stairs fall into two rows of two (B5) */
+@media (min-width: 761px) and (max-width: 1100px), (max-height: 500px) {
+  .stairs-b.price-tabs { flex-wrap: wrap; }
+  .stairs-b .tab { flex: 1 1 calc(50% - 4px); min-height: 50px !important; }
+}
+@media (min-width: 761px) and (max-height: 500px) {
+  /* round 3: a phone on its side. The picture and its Before | After | Replay row take the left column from the top and
+     stay in view (sticky) while the head, tabs and panel scroll on the right */
+  .page-pricing .selector { grid-template-areas: "pic head" "pic side"; grid-template-rows: auto 1fr; }
+  .page-pricing .selector-picture { position: sticky; top: calc(var(--nav-h) + 8px); padding-top: 8px; }
+  .page-pricing .selector-rows { padding-top: 6px; }
+  .page-pricing .selector .stage { height: calc(100svh - var(--nav-h) - 92px); min-height: 200px; }
+  .page-pricing .selector-head { padding: 10px 0 8px; }
+  .page-pricing .selector-head h1 { font-size: 28px; }
+  .page-pricing .selector-head .lede { display: none; }
+}
+
+/* ---------- Microcement and tile ---------- */
+.sqft { display: grid; gap: 12px; margin-top: 14px; }
+.sqft-card h3 { font-size: 20px; margin: 0 0 4px; }
+.sqft-amt { font-size: 28px; font-weight: 800; color: var(--deep); margin: 0 0 6px; letter-spacing: -0.01em; }
+.sqft-amt span { display: block; font-size: 15px; font-weight: 600; color: var(--char); letter-spacing: 0; }
+.sqft-card p:not(.sqft-amt) { font-size: 15px; }
+.sqft-line { margin-top: 12px; }
+@media (min-width: 761px) { .sqft { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- The projects we open most: 48 px rows on phones, open cards on desktop ---------- */
+.types-list summary { font-size: 16px; padding: 14px 40px 14px 0; min-height: 48px; box-sizing: border-box; }
+.types-list details p { font-size: 15px; }
+.types-list details a { display: inline-block; padding: 10px 0; font-weight: 700; }
+@media (min-width: 761px) {
+  .types-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .types-list details { border: 1px solid var(--v2-line); border-radius: 18px; padding: 16px 20px; background: var(--v2-card); }
+  .types-list summary { cursor: default; padding: 0 0 6px; min-height: 44px; display: flex; align-items: flex-end; font-size: 17px; }
+  .types-list summary::after { display: none; }
+  .types-list details p { margin: 0; }
+}
+
+/* ---------- Real West Seattle jobs, FAQ ---------- */
+.page-pricing .ba-meta { margin: 0 0 12px; }
+.page-pricing .ba-meta h3 { font-size: 18px; }
+.page-pricing .ba-meta p { font-size: 15px; }
+.page-pricing .faq .price-line { margin: -8px 0 18px; }
+/* B7: less dead air between sections on a phone */
+@media (max-width: 760px) {
+  .page-pricing .section.tight { padding-top: 30px; padding-bottom: 30px; }
+}
+/* 360 px phones: the four prices still fit on one line each */
+@media (max-width: 389px) {
+  .page-pricing .stairs-b .tab { padding: 6px 4px 7px; }
+  .page-pricing .stairs-b .amt { font-size: 12px; letter-spacing: -0.07em; }
+  .ba-switch .sw { min-width: 64px; padding: 0 10px; }
+  .replay { padding: 0 10px; }
+}
+
+/* ---------- round 3 fixes (v2/notes/r3-fix-plan.md, Pricing) ---------- */
+/* fix 1: the state chip is hidden while the picture moves with no step to name */
+.page-pricing .state-chip[hidden] { display: none; }
+/* fix 4: "What moves my number?" under the level panel, open */
+.page-pricing .sel-number { margin-top: 10px; }
+.page-pricing .sel-number details { border-bottom: 0; padding: 0; }
+.page-pricing .sel-number summary { font-size: 17px; padding: 10px 40px 8px 0; min-height: 44px; box-sizing: border-box; }
+.page-pricing .sel-number summary::after { top: 6px; }
+.page-pricing .sel-number details p { font-size: 15px; margin: 0 0 4px; }
+@media (max-width: 760px) {
+  .page-pricing .sel-number { order: 6; margin: 2px var(--pad) 0; }
+  .page-pricing .sel-number summary { font-size: 16px; padding: 8px 40px 4px 0; }
+  .page-pricing .sel-number details p { font-size: 14px; line-height: 1.45; margin: 0; }
+}
+/* fix 5: the shell's card h3 rule (30 px desktop, 22 px phone) beat the 13 px rule, so the heading shouted louder
+   than the level's title; now the size of the other card subheads (18 px), sentence case */
+.page-pricing .tab-panel .adds-h { font-size: 18px; letter-spacing: 0; text-transform: none; margin: 14px 0 0; }
+/* decision 2 (Angelo 2026-11-29, "Yes, say it (B)"): materials are included at $20K–$30K and $24K–$35K, said
+   on both panels in the amber box he picked */
+.page-pricing .tab-panel .incl-line { margin: 12px 0 0; padding: 8px 12px; border: 2px solid var(--amber); border-radius: 8px; background: #FFF6DE; color: var(--ink); }
+/* cross-fix (final matrix 4): the fixed badge stays bottom-left (bottom-right covered "Next level" in the first
+   screen); site.js tucks it away while it would cover the closing card's heading */
+.v2 .proto-badge { transition: opacity .2s ease; }
+.v2 .proto-badge.is-tucked { opacity: 0; pointer-events: none; }
+
+/* ---------- decision 6 (2026-11-29): Glass only | Pony wall + glass, under Before | After ---------- */
+.enc-row { flex-wrap: nowrap; gap: 8px; min-height: 48px; }
+.enc-switch .sw { min-width: 0; white-space: nowrap; }
+@media (max-width: 760px) {
+  .page-pricing .enc-row { order: 2; margin: 6px var(--pad) 0; }
+  .page-pricing .enc-switch { width: 100%; }
+  .page-pricing .enc-switch .sw { flex: 1 1 0; }
+}
+@media (min-width: 761px) {
+  /* one line: Before | After, Replay, Glass only | Pony wall + glass; the caption under them */
+  .page-pricing .selector-rows { flex-wrap: wrap; row-gap: 6px; }
+  .page-pricing .switch-row { order: 0; }
+  .page-pricing .enc-row { order: 1; flex: none; min-height: 0; }
+  .page-pricing .switch-caption { order: 2; flex: 1 0 100%; }
+}
+/* the short phone (664) with the enclosure row: the plate and the two rows give back its 54 px so the price line
+   still clears the call bar (measured: 4 px clear at 390 x 664) */
+@media (max-width: 760px) and (max-height: 700px) {
+  .page-pricing .selector .stage { height: 194px; }
+  .page-pricing .switch-row, .page-pricing .enc-row { min-height: 44px; margin-top: 4px; }
+  .page-pricing .switch-caption { margin-top: 1px; }
+}
+.types-list summary.is-static { cursor: default; }
+/* test 2026-11-29 fix 10: the phone page back under 6.5 screens (it was 6.74 after Decision 6's enclosure row) */
+@media (max-width: 760px) { .page-pricing .section.tight { padding-top: 18px; padding-bottom: 18px; } }
+.design-link a { display: inline-flex; align-items: center; min-height: 44px; }   /* audit 2026-11-29: was 43 px */
+@media (min-width: 761px) { .sqft:has(> .sqft-card:only-child) { grid-template-columns: minmax(0, 560px); } }   /* W2: one card since the tile figure went (11/29) */

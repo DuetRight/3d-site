@@ -1,0 +1,123 @@
+/* css/page-design.css: the Design page (DESIGN-R3 3, pattern A). Loaded after css/site.css and css/v2.css. */
+
+/* ---------- the stage: the Water Taxi painting until the canvas is live ---------- */
+.page-design .stage-poster { background: var(--paper) url("../assets/img/wc-water-taxi.jpg") 62% 60% / cover no-repeat; }
+@media (max-width: 760px) { .page-design .stage-poster { background-image: url("../assets/stills/design-table.jpg"); background-position: 50% 60%; } }
+
+/* legend: ink stroke = the design, watercolour dab = built (marks copied from css/v2.css .chip.ink / .chip.paint) */
+/* round 3: plain small text, not a pill, so it never looks like a button */
+.stage-ui .legend-chip { gap: 6px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; font-weight: 500; font-size: 12px;
+  pointer-events: none; text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 10px var(--paper); }
+.legend-chip i { flex: none; height: 12px; border: 0; border-radius: 0; background: none center / contain no-repeat; }
+.legend-chip .lg-ink { width: 18px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1.5 8c2-3.6 3.6-4 5-1.8s3 2.8 4.8.3S14.6 3.6 16.5 5' fill='none' stroke='%232c2b2e' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.legend-chip .lg-paint { width: 16px; margin-left: 6px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M1.4 7C.7 3.9 3.6 1.4 7.5 1.2c3.8-.2 7.3 1.4 7.3 4.5 0 3.3-3.6 5.2-7.4 5.1C4.2 10.7 1.9 9.3 1.4 7z' fill='%23d8cab4' stroke='%23bea985' stroke-width='.8'/%3E%3C/svg%3E"); }
+.stage-label[hidden] { display: none; }
+.stage-label { font-weight: 700; }
+.stage-label.is-water::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #D4A853; border: 1.5px solid #2c2b2e; flex: none; }
+
+/* ---------- hero ---------- */
+.page-design .beat-hero .hero-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 14px; font: 600 14px/1.3 var(--font); color: var(--ink); }
+.page-design .beat-hero .hero-proof .stars { color: #D4A853; letter-spacing: 2px; }
+
+/* ---------- the controls: big, plain, both states visible ---------- */
+.ctl { margin-top: 12px; }
+.ctl-row { display: flex; gap: 8px; }
+.ctl-btn {
+  flex: 1 1 0; min-width: 0; min-height: 52px; padding: 6px 14px; border-radius: 14px; border: 2px solid var(--deep);
+  background: var(--paper); color: var(--deep); font: 700 16px/1.15 var(--font); cursor: pointer;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.ctl-btn:hover { background: #eef3f1; }
+.ctl-btn:focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
+.ctl-btn small { display: block; font-size: 13px; font-weight: 600; opacity: .9; margin-top: 2px; }
+.turn-row .ctl-btn { flex-direction: row; gap: 8px; }
+.turn-row .ctl-btn span { font-size: 20px; line-height: 1; }
+.seg .ctl-btn[aria-pressed="true"] { background: var(--deep); color: #fff; }
+/* the chosen mark sits in the corner, so choosing never changes the row's height (round 3: it grew 85 -> 100 px) */
+.seg .ctl-btn { position: relative; }
+.seg .ctl-btn[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 3px; right: 8px; font-size: 15px; font-weight: 800; line-height: 1; color: #FFBB2F; }
+.water-btn { flex-direction: row; gap: 10px; border-color: #037887; color: #025965; }
+.water-btn i { width: 18px; height: 18px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #3f9db4; border: 1.5px solid #2c2b2e; flex: none; }
+.water-btn[aria-pressed="true"] { background: #037887; color: #fff; border-color: #037887; }
+.water-btn[aria-pressed="true"] i { background: #fff; }
+.ctl .caption { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink); min-height: 2.8em; }
+
+/* ---------- story cards ---------- */
+.plan-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; padding: 0; list-style: none; }
+.plan-list li { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--v2-line); background: var(--paper); font: 600 13px/1.3 var(--font); color: var(--ink); }
+.beat-card .btn-row { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.beat-card .arrow-link { font-size: 15px; }
+
+/* ---------- after the story ---------- */
+.tool-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.tool-cards li { padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--v2-line); border-top: 4px solid var(--teal); }
+.tool-cards b { display: block; font-size: 18px; color: var(--ink); }
+.tool-cards span { display: block; font-size: 15px; color: var(--char); margin-top: 2px; }
+.layers-line { margin: 20px 0 0; font-size: 16px; color: var(--char); }
+
+@media (max-width: 760px) {
+  .page-design .story .beat-hero { padding-top: 12px; }
+  .page-design .story .beat-hero .eyebrow { margin-bottom: 4px; }
+  .page-design .story .beat-hero h1 { font-size: 28px; line-height: 1.12; margin-bottom: 8px; }
+  .page-design .story .beat-hero .lede { font-size: 15px; line-height: 1.45; }
+  .page-design .beat-hero .hero-proof { margin-top: 10px; font-size: 13px; }
+  .page-design .beat-card p { font-size: 15px; line-height: 1.45; }
+  .page-design .beat-card h2 { font-size: 21px; }
+  .d-only { display: none !important; }
+  /* one numbering on both viewports: the live page's four steps, 01 to 04 (round 3) */
+  .page-design .beat-card .beat-count { display: none; }
+  .page-design .beat-card .eyebrow { display: block; }
+  .page-design .beat-card .step-n { display: inline; }
+  .ctl { margin-top: 10px; }
+  .ctl .caption { min-height: 2.8em; }
+  .stage-ui .chip { font-size: 13px; padding: 5px 10px; }
+  .stage-ui .at-tl { left: 10px; top: 10px; } .stage-ui .at-bl { left: 10px; bottom: 10px; }
+  .tool-cards { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .tool-cards li { padding: 12px; }
+  .tool-cards b { font-size: 15px; } .tool-cards span { font-size: 13px; }
+  .page-design .section { padding: 32px 0; }
+  .page-design .section.tight { padding: 16px 0; }
+  .page-design .section .lede { font-size: 16px; margin-bottom: 0; }
+  .page-design .cta-band { padding: 26px 20px; gap: 14px; }
+  .page-design .site-footer { padding: 36px 0 24px; }
+  .page-design .site-footer .cols { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .page-design .site-footer .cols > :first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 761px) {
+  .page-design .story .beat-hero h1 { font-size: clamp(38px, 3.9vw, 56px); }
+  .page-design .story .beat-hero > * { position: relative; }
+  .page-design .story .beat-hero { position: relative; }
+  .page-design .story .beat-hero::before {
+    content: ""; position: absolute; left: -28px; right: -14px; top: 50%; height: min(80%, 640px); transform: translateY(-50%);
+    background: rgba(255, 253, 250, .9); border-radius: 22px; box-shadow: 0 0 18px 8px rgba(255, 253, 250, .5); pointer-events: none;
+  }
+  /* on-stage chips sit right of the card column, above the veil */
+  .page-design .story .stage-ui { z-index: 4; }
+  .page-design .story .stage-ui .at-tl { left: auto; right: 28px; top: 22px; font-size: 15px; padding: 8px 16px; }
+  .page-design .story .stage-ui .at-bl { left: auto; right: 28px; bottom: auto; top: 66px; }
+  .page-design .proto-badge { left: auto; right: 14px; }
+  /* round 3 matrix: on desktop the legend sits on the skyline, whose towers ate its words; a soft paper patch
+     (square corners, no border, so it still reads as a note and not a button) */
+  .page-design .story .stage-ui .legend-chip { padding: 4px 10px; border-radius: 6px; background: rgba(255, 253, 250, .9); }
+}
+
+/* a phone on its side: the control sits right under the heading so it is on screen when its card is active */
+@media (min-width: 761px) and (max-height: 500px) {
+  .page-design .beat-card:has(.ctl) { display: flex; flex-direction: column; }
+  .page-design .beat-card:has(.ctl) .ctl { order: 3; margin-top: 4px; }
+  .page-design .beat-card:has(.ctl) > p { order: 4; margin-top: 8px; font-size: 14px; }
+  .page-design .beat-card .eyebrow { order: 1; } .page-design .beat-card h2 { order: 2; font-size: 20px; margin-bottom: 6px; }
+  .ctl-btn { min-height: 46px; font-size: 15px; }
+  .ctl .caption { min-height: 0; margin-top: 6px; }
+}
+
+/* decision 7 (2026-11-29): the study switch at the plans step and its colour key */
+.study-note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.study-row .ctl-btn { padding: 6px 8px; font-size: 15px; }
+.study-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.study-key[hidden] { display: none; }
+.study-key li { display: inline-flex; align-items: center; gap: 6px; }
+.study-key i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(31, 35, 36, .35); flex: none; }
+.ctl .study-key + * { margin-top: 8px; }
+/* public mode (go-live W1): the poster without people */
+@media (max-width: 760px) { html.public .page-design .stage-poster { background-image: url("../assets/stills-public/design-table.jpg"); } }

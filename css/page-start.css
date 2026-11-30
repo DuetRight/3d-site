@@ -1,0 +1,218 @@
+/* css/page-start.css: Start Your Project (DESIGN-SPEC 3.4, pattern C). Loaded after css/site.css and css/v2.css.
+   The shell's banner, stage, chips, cards and CTA bar are used as they are; only the page's own parts are here. */
+
+/* the poster: the sunset painting, its picture side (the painting is bare paper on its left half) */
+.page-start .stage-poster { background-image: url("../assets/img/wc-sound-sunset.jpg"); background-position: 74% 52%; }
+
+/* ---------- before sending ---------- */
+.page-start .banner-body { padding-top: 16px; }
+.page-start .start-ask .eyebrow { margin-bottom: 4px; }
+.page-start .start-ask h1 { font-size: 30px; line-height: 1.1; margin: 0 0 6px; }
+/* where and proof, on the first screen (review A7) */
+.page-start .start-proof { margin: 0 0 12px; font-size: 14px; line-height: 1.35; font-weight: 600; color: var(--char); }
+.page-start .start-proof .nw { white-space: nowrap; }
+.page-start .proof-stars { color: #b8860b; letter-spacing: 1px; }
+.page-start .person-row { margin: 0; align-items: center; }
+.page-start .person-row p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.page-start .call-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 0; }
+.page-start .call-row p { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+/* when a call is answered, a small second line inside the button's 48 px (UX round 2, ST2) */
+.page-start .call-row .call-hours { display: block; margin-top: 1px; font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--char); }
+.page-start .call-row .btn { min-height: 48px; padding: 0 14px; font-size: 14.5px; gap: 6px; }
+.page-start .call-row svg { width: 18px; height: 18px; flex: none; }
+
+.page-start form.start-form { gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hair); }
+/* the group's question is visible (the shell hides chip legends; here it is the field's label) */
+.page-start .radio-chips legend {
+  position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;
+  float: left; width: 100%; padding: 0; margin: 0 0 8px; font: 700 15px/1.3 var(--font); color: var(--ink);
+}
+.page-start .radio-chips label { padding: 8px 14px; }
+.page-start .field textarea { min-height: 104px; }
+.page-start .send-btn { width: 100%; }
+.page-start .form-note { margin: 0; }
+
+/* ---------- after sending ---------- */
+.page-start .start-done { margin: 0; }
+.page-start .proto-sent { border-radius: 18px; font-size: 16px; line-height: 1.5; }
+.page-start .proto-sent strong { display: block; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--deep); }
+.page-start .proto-sent:focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
+
+/* ---------- what happens next (after either block) ---------- */
+.page-start .start-next { margin-top: 28px; }
+.page-start .start-next h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 12px; }
+.page-start .next-list { list-style: none; counter-reset: next; margin: 0; padding: 0; display: grid; gap: 12px; }
+.page-start .next-list li { counter-increment: next; position: relative; padding-left: 40px; font-size: 16px; line-height: 1.45; color: var(--char); }
+.page-start .next-list li[hidden] { display: none; }
+/* the step that names who comes to the house shows his face, in the pattern of Austin's row (UX round 2, ST1) */
+.page-start .next-list li.next-face { display: flex; align-items: flex-start; gap: 10px; }
+.page-start .next-list li[hidden], .page-start .start-next[hidden] { display: none; }
+.page-start .next-face img { flex: none; width: 40px; height: 40px; margin-top: -8px; border-radius: 50%; object-fit: cover; object-position: top center; }
+.page-start .next-list li::before {
+  content: counter(next); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--deep); color: #fff; font: 700 14px/1 var(--font);
+}
+
+/* ---------- contact card ---------- */
+.page-start .contact-card { margin-top: 28px; }
+.page-start .contact-card h3 { font-size: 20px; line-height: 1.25; }
+.page-start .contact-list { gap: 10px; }
+.page-start .contact-list li { font-size: 15px; flex-wrap: wrap; }
+.page-start .contact-list a { min-height: 44px; display: inline-flex; align-items: center; margin: -12px 0; }
+
+/* ---------- reviews band: two quotes ---------- */
+.page-start .reviews-band { padding: 56px 0; }
+.page-start .reviews-band h2 { font-size: clamp(28px, 4vw, 44px); }
+.page-start .reviews-band .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.page-start .reviews-band .quote { padding: 20px 22px; }
+.page-start .rev-line { color: #e9f0ef; margin-bottom: 0; }
+
+/* after sending, the bar's Send button has nothing left to send: Call takes the bar */
+.page-start.is-sent .cta-bar > button { display: none; }
+.page-start.is-sent .cta-bar > :first-child { flex: 1 1 auto; }
+
+/* phones: the proof line on one row and a little less air, so the first chips clear the bar at 390 x 664 */
+@media (max-width: 760px) {
+  .page-start .start-proof .d-only { display: none; }
+  .page-start .banner-body { padding-top: 10px; }
+  .page-start .call-row { margin-top: 8px; }
+  .page-start form.start-form { margin-top: 12px; padding-top: 12px; }
+}
+@media (max-width: 640px) {
+  .page-start .reviews-band .grid-3 { grid-template-columns: 1fr; gap: 12px; }
+  .page-start .reviews-band .quote blockquote { font-size: 15.5px; }
+}
+@media (max-width: 379px) {
+  .page-start .call-row { flex-wrap: wrap; }
+}
+
+@media (min-width: 761px) {
+  .page-start .banner { padding-top: 32px; }
+  .page-start .start-ask h1 { font-size: clamp(36px, 3.6vw, 50px); margin-bottom: 8px; }
+  .page-start .start-proof { font-size: 16px; margin-bottom: 16px; }
+  /* the fixed badge sat over the form column (review defect 1): on Start it sits bottom-right, short */
+  .page-start .proto-badge { left: auto; right: 14px; }
+  /* the beat stills are wider than the desktop stage: crop more from the left so Austin by the mailbox stays whole */
+  .page-start .stage-still { object-position: 75% 60%; }
+  .page-start .proto-badge span.long { display: none; }
+  .page-start .person-row p, .page-start .call-row p { font-size: 16px; }
+  .page-start .call-row { justify-content: flex-start; gap: 14px; }
+  .page-start .send-btn { width: auto; justify-self: start; padding: 0 32px; }
+  .page-start .start-next { margin-top: 36px; }
+  .page-start .start-next h2 { font-size: 26px; }
+}
+
+/* =====================================================================================================
+   Returning clients (v2/notes/returning-client-spec.md): one switch, two forms. The section carries
+   .is-back while "Worked with us before" is chosen; [data-for] marks what belongs to one mode only.
+   ===================================================================================================== */
+.page-start .start:not(.is-back) [data-for="back"], .page-start .start.is-back [data-for="first"] { display: none !important; }
+
+/* the switch: both states visible, the chosen one filled (DESIGN-R3 section 1, rule 4) */
+.page-start .mode-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 14px; padding: 4px;
+  border: 1.5px solid var(--hair); border-radius: 16px; background: var(--paper);
+}
+.page-start .mode-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 6px 10px;
+  border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: 700 14.5px/1.2 var(--font);
+  text-align: center; cursor: pointer;
+}
+.page-start .mode-btn:hover { background: var(--mist); }
+.page-start .mode-btn[aria-pressed="true"] { background: var(--deep); color: #fff; }
+.page-start .gate-ico { width: 20px; height: 20px; flex: none; }
+.page-start .mode-line { margin: 0 0 12px; font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--char); }
+/* the stage chip in returning mode */
+.page-start .back-chip { gap: 6px; font-size: 14px; padding: 6px 12px 6px 8px; box-shadow: 0 2px 10px rgba(15, 52, 56, .12); }
+.page-start .back-chip .gate-ico { width: 18px; height: 18px; color: var(--teal-dark); }
+
+/* groups of the first-time form: small numbered headings, a tick when a group's required fields are filled */
+.page-start .grp { display: grid; gap: 14px; min-width: 0; }
+.page-start .grp + .grp { padding-top: 18px; border-top: 1px solid var(--hair); }
+.page-start .grp-h { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 18px/1.2 var(--font); letter-spacing: -0.01em; color: var(--deep); }
+.page-start .grp-n {
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--deep); color: #fff; font: 700 14px/1 var(--font);
+}
+.page-start .grp-tick { display: none; }
+.page-start .grp.is-done .grp-n { background: var(--teal); }
+.page-start .grp.is-done .grp-tick {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--teal); color: #fff;
+}
+.page-start .grp.is-done .grp-tick::before { content: "\2713"; font: 700 14px/1 var(--font); }
+.page-start .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 0; }
+.page-start .pair > * { min-width: 0; }
+.page-start .field input, .page-start .field select { min-height: 48px; width: 100%; min-width: 0; }
+.page-start .field select { appearance: auto; }
+.page-start .opt { font-weight: 500; color: var(--muted); }
+.page-start .field-label { font-weight: 700; color: var(--ink); font-size: 15px; }
+.page-start .state-val {
+  display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; background: var(--mist);
+  font: 600 16px var(--font); color: var(--ink);
+}
+.page-start .time-chips label { padding: 8px 14px; }
+.page-start .one-of { margin: 0; font-size: 14px; line-height: 1.4; color: var(--char); }
+.page-start .consent { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.page-start .legal-line { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.page-start .legal-line a { color: var(--teal-dark); }
+.page-start .ticks { display: grid; gap: 0; }
+.page-start .tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 600 15px/1.3 var(--font); color: var(--ink); cursor: pointer; }
+.page-start .tick input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--teal); }
+.page-start .link-btn {
+  min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--teal-dark); cursor: pointer;
+  font: 600 15px/1.3 var(--font); text-decoration: underline; text-decoration-color: rgba(3, 120, 135, .45); text-underline-offset: 3px;
+}
+.page-start .link-btn:hover { color: var(--deep); }
+.page-start .more-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: -4px 0; }
+.page-start .more-links [hidden], .page-start .field[hidden] { display: none; }
+
+/* photos: chosen on the device, shown here, never uploaded */
+.page-start .photos { display: grid; gap: 8px; justify-items: start; }
+.page-start .ph-head { margin: 0; display: grid; gap: 2px; }
+.page-start .ph-head b { font-size: 15px; color: var(--ink); }
+.page-start .ph-head span { font-size: 14px; line-height: 1.4; color: var(--char); }
+.page-start .ph-add { position: relative; gap: 8px; padding: 0 18px; cursor: pointer; }
+.page-start .ph-add svg { width: 20px; height: 20px; flex: none; }
+.page-start .ph-add input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.page-start .ph-add:has(input:focus-visible) { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
+.page-start .ph-add.is-full { opacity: .5; pointer-events: none; }
+.page-start .ph-count { margin: 0; font-size: 14px; color: var(--char); }
+.page-start .ph-count:empty { display: none; }
+.page-start .ph-list { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.page-start .ph-list:empty { display: none; }
+.page-start .ph-list li { position: relative; width: 64px; height: 64px; }
+.page-start .ph-list img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; display: block; border: 1px solid var(--hair); }
+.page-start .ph-rm {
+  position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; font: 700 16px/1 var(--font); color: #fff;
+}
+.page-start .ph-rm::before { content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--deep); z-index: -1; }
+.page-start .ph-rm { z-index: 0; isolation: isolate; }
+
+/* the returning form */
+.page-start .again-form .radio-chips label { padding: 8px 14px; }
+.page-start .again-form textarea { min-height: 84px; }
+.page-start .again-form.is-remembered .who { display: none; }
+.page-start .remembered { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0; font-size: 16px; color: var(--ink); }
+.page-start .remembered[hidden] { display: none; }
+.page-start .elsewhere { display: grid; gap: 14px; }
+.page-start .elsewhere[hidden] { display: none; }
+
+/* the thank-you: one line by what was chosen */
+.page-start .sent-line[hidden] { display: none; }
+.page-start .sent-proto { display: block; margin-top: 6px; font-size: 14px; color: var(--char); }
+
+@media (max-width: 379px) {
+  .page-start .mode-btn { font-size: 13.5px; gap: 5px; padding: 6px; }
+  .page-start .gate-ico { width: 18px; height: 18px; }
+}
+@media (min-width: 761px) {
+  .page-start .mode-switch { max-width: 520px; margin-bottom: 18px; }
+  .page-start .grp-h { font-size: 20px; }
+}
+
+/* go-live W6 (2026-11-29): public mode shows the live Jobber form; the prototype forms and the returning path are hidden */
+.start.is-public .mode-switch, .start.is-public #start-form, .start.is-public #again-form, .start.is-public .start-done,
+.start.is-public [data-for="back"], .start.is-public .back-chip { display: none !important; }
+.jobber-slot { margin: 18px 0 0; min-height: 200px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.jobber-off { padding: 24px; border: 1.5px dashed var(--hair); border-radius: 14px; color: var(--muted); }
