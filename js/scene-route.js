@@ -8,7 +8,7 @@ import {
   M, mesh, loadTex, contactShadow, texSoftDot,
 } from './kit.js?v=5704ebd8';
 import { makeIcons } from './process-icons.js?v=29bee605';
-import { buildHomeBase, buildVan, mergeStatic } from './home-base.js?v=e378a64c';
+import { buildHomeBase, buildVan, mergeStatic } from './home-base.js?v=bd8d2389';
 
 const section = document.querySelector('[data-stage="route"]');
 const canvas = section && section.querySelector('canvas');
@@ -18,7 +18,7 @@ if (canvas) {
 }
 
 function loadImage(url) {
-  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+  return new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = url; });
 }
 
 async function boot() {

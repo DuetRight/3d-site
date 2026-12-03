@@ -8,7 +8,7 @@ import {
   MAT, panel, panelWithHole, newVanity, toilet, rainHead, valveTrim, glassPanel, tileField, floorTiles,
   studWall, pipe, niche, freestandingTub, oldTub, plant,
 } from './bath-parts.js?v=df4427e5';
-import { buildHomeBase, buildVan } from './home-base.js?v=e378a64c';
+import { buildHomeBase, buildVan } from './home-base.js?v=bd8d2389';
 
 const rad = (d) => (d * Math.PI) / 180;
 const strip = ({ color, ...rest }) => rest;
@@ -272,6 +272,7 @@ function buildChecks(api) {
   const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 270;
   const ltex = new THREE.CanvasTexture(lc); ltex.anisotropy = 4;
   const img = new Image();
+  img.crossOrigin = 'anonymous';
   img.onload = () => { const k = Math.min(1024 / 228, 270 / 60) * 0.94; lc.getContext('2d').drawImage(img, (1024 - 228 * k) / 2, (270 - 60 * k) / 2, 228 * k, 60 * k); ltex.needsUpdate = true; again(); };
   img.src = 'https://duetright.github.io/3d-site/assets/logo-white.svg?v=23465c8a';
   put(decal(ltex, 1.36, 0.36), 0, 1.45, 0.034);

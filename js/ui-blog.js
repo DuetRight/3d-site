@@ -85,7 +85,7 @@
         .forEach((li) => ul.appendChild(li));
       ul.querySelectorAll('.post-tags').forEach((t) => t.remove());
     });
-  } else load('https://duetright.github.io/3d-site/js/ui-blog-mix.js?v=1ac0417f');                            // the default, and ?mix=1
+  } else load('https://duetright.github.io/3d-site/js/ui-blog-mix.js?v=d0a1f012');                            // the default, and ?mix=1
 
   // deep links (blog.html#leaks or #g-leaks)
   const h = location.hash.slice(1).replace(/^g-/, '');

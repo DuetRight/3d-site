@@ -8,7 +8,8 @@
 //   - each group: its "Start here" guides first (v2/notes/blog-start-here.json, Angelo's to change), then the rest
 //     newest first. Every post shows, except in a group of 8 or more: 6 show, then "Show N more". The cap never hides
 //     a Start-here guide or a New post.
-//   - "Show N more" / "Show fewer" are plain text links; under each "Send a request", the reply line
+//   - "Show N more" / "Show fewer" are plain text links. No reply-time line under "Send a request": Angelo,
+//     2026-12-02, no time promises to clients ("Take it off")
 //   - "More from us": posts with no group, same rule; nothing is drawn while it is empty
 // &sample=1 adds the sample post #32 (off here: the mix is the page as it would be today).
 (() => {
@@ -17,7 +18,6 @@
   const LIST = 'https://duetright.github.io/3d-site/data/blog-live-index-2026-11-29.json';
   const PICKS = 'https://duetright.github.io/3d-site/data/blog-start-here.json';
   const NEWEST = 3, CAP_FROM = 8, CAP = 6, NEW_DAYS = 30, DAY = 864e5;
-  const REPLY = 'A real person, usually Austin, replies within one business day.';
   const Q = new URLSearchParams(location.search);
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -174,8 +174,6 @@
       const n = section.querySelector(`#chip-${g} .g-n`);
       if (n) n.textContent = mine.length;
       if (mine.some(isNew)) news.push(g);
-      const ask = sec.querySelector('.group-ask');
-      if (ask && !sec.querySelector('.reply-line')) ask.insertAdjacentHTML('afterend', `<p class="reply-line">${REPLY}</p>`);
     }
 
     // More from us: posts with no group; nothing at all while it is empty

@@ -26,6 +26,7 @@ function logoTexture(onLoad, w = 1024, h = 270) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   const img = new Image();
+  img.crossOrigin = 'anonymous';   // go-live: assets come from another origin; without CORS the canvas is tainted and WebGL refuses it
   img.onload = () => {
     const g = c.getContext('2d');
     const s = Math.min(w / 228, h / 60) * 0.94;

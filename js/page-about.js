@@ -15,7 +15,7 @@ import { wash, surface, glass, setWash, seedWash, decal, U, watercolorize } from
 import { pnwWorld, mergeParts, T } from './world.js?v=17703942';
 
 const miniMod = await import('./minis.js?v=084a48b1').catch((e) => (console.warn('[dr] minis missing', e), null));
-const homeMod = await import('./home-base.js?v=e378a64c').catch((e) => (console.warn('[dr] van missing', e), null));
+const homeMod = await import('./home-base.js?v=bd8d2389').catch((e) => (console.warn('[dr] van missing', e), null));
 
 const section = document.querySelector('[data-v2-story]');
 const stageEl = section.querySelector('.stage');
@@ -47,6 +47,7 @@ function logoTex(onLoad) {
   const tex = new THREE.CanvasTexture(c);
   tex.premultiplyAlpha = true; tex.colorSpace = THREE.NoColorSpace;
   const img = new Image();
+  img.crossOrigin = 'anonymous';   // go-live: assets from another origin (see home-base.js)
   img.onload = () => {
     const g = c.getContext('2d'); const s = Math.min(1024 / 228, 270 / 60) * 0.92;
     g.drawImage(img, (1024 - 228 * s) / 2, (270 - 60 * s) / 2, 228 * s, 60 * s);
