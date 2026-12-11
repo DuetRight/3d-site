@@ -1,0 +1,192 @@
+/* css/page-van.css: the van page, "You found Lola." (2026-12-06; v2/notes/van-page/BUILD-SPEC.md section 3). Loaded after
+   css/site.css and css/v2.css. Pattern A (story) as it is; only the page's own parts are here: the stage sizes, the
+   poster and stills (full-stage pictures in the visitor's hour), the caption in the sky, the turn buttons, the crate
+   buttons, the proof rows and the About Lola card.
+   Shapes (the look script in van.html and js/ui-van.js use the same test): tall = a phone upright (width <= 760, height
+   > 500), mid = a portrait screen from 761 px, wide = everything else. */
+
+/* ---------- the first picture: the hour's still under the canvas (the look script sets --van-poster) ---------- */
+/* under it, from the first paint, a 16 px blurred copy of the same still (--van-blur, tall and wide: the inline rule in
+   van.html draws var(--van-poster), var(--van-blur)), then flat paper. data: URIs, so no path to resolve. */
+.page-van .stage-poster { background-color: var(--paper); background-size: cover; background-position: 100% 56%; }
+/* van-blur:start (written by v2/notes/van-page/built/encode-stills.py; do not edit by hand) */
+html[data-van-look="morning"][data-van-shape="tall"] { --van-blur: url("data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoQABYAPu1iqk4ppaQiMAgBMB2JZQAAW+uSEuXqjj02gAD+82siv0LXI+EfUOt2ALcNXV01s9gVyTEv/pvwZSxKdlgkA59ct4T+3NT+adQ+6Hdi0h8kfS1zZEUeyWQAAAA="); }
+html[data-van-look="morning"][data-van-shape="wide"] { --van-blur: url("data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAkAA4BaJQBdgCHwU2gVwAD++LmGO9T2Zebq0y0T4zkAzosf5Wj4YE5TpCF4ah8uJmyXxk4FU24A"); }
+html[data-van-look="day"][data-van-shape="tall"] { --van-blur: url("data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoQABYAPu1iqU2ppaQiMAgBMB2JZwAAW+uSEu0hxxgaagEAAP7zayK/Qtcj4R9Q63YAtw1dXTWz2BXJMS/+m/Ea9Gat9Vfusnz1gVV4Knmutgqaw6utfyv9M+5P1kH3J+FQAA=="); }
+html[data-van-look="day"][data-van-shape="wide"] { --van-blur: url("data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkAA4BaJZQAAujPqWoAAP74uYY71PZl5urTLRPjOQB3bJ1GQyoj2jddPom6GLL9JZu/brAAAA=="); }
+html[data-van-look="evening"][data-van-shape="tall"] { --van-blur: url("data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABYAPu1iqU2ppaOiMAgBMB2JYgCdACFwh+rorqzvWoWxoAD+8fSDy8XvLA8ukrYzJNMsQke9ze8CLVs3ai3sXSQ/l3ZH9VTS82UU8c06XotA6uMB4LV+StG0VDkjSCjI1T57qz83Lu5XnWAAAA=="); }
+html[data-van-look="evening"][data-van-shape="wide"] { --van-blur: url("data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkAA4BaJZACdADhZp72AAD+9/AaZiS7TeJT6zAV7warBv25SsmeDNkvSUeAa1kR8UBM5aRV9fcqTe5guKUAAAA="); }
+html[data-van-look="night"][data-van-shape="tall"] { --van-blur: url("data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABYAPu1kqU2ppaOiMAgBMB2JYwC2yCHZgndTQHn54aAA/g8WyQB8/qhCV/0s+UCz2tnmIhQnVh58phJwWPyNVT30ViYJ9sTwUyzfo8FxNEPiMKsMJgdgAAA="); }
+html[data-van-look="night"][data-van-shape="wide"] { --van-blur: url("data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAkAA4BaJYwCdADzl84AAP5zKbxVC9y2hsAg6qHFDbrb/LO6D6CiiUwFXyF4Dh46cSPy8AA="); }
+/* van-blur:end */
+@media (max-width: 760px) and (min-height: 501px) { .page-van .stage-poster { background-position: 50% 57%; } }
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) { .page-van .stage-poster { background-position: 100% 56%; } }
+/* no script: the day still of the shape. With script the look script picks the file and an inline rule beside it in
+   van.html shows it (a url() in a custom property resolves against the stylesheet that uses it, so the rule that reads
+   --van-poster must live in the page, not here). The default only applies before or without the look script, so a
+   visitor never downloads the day file and the hour file both. */
+html:not([data-van-look]) .page-van .stage-poster { background-image: url("../assets/img/van-arrive-day-wide.webp"); }
+@media (max-width: 760px) and (min-height: 501px) { html:not([data-van-look]) .page-van .stage-poster { background-image: url("../assets/img/van-arrive-day-tall.webp"); } }
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) { html:not([data-van-look]) .page-van .stage-poster { background-image: url("../assets/img/van-arrive-day-mid.webp"); } }
+/* the stills are full-stage pictures like the poster (stock desktop stills sit in the right 58% with a mask) */
+.page-van .story .stage > .stage-still {
+  left: 0; right: 0; width: 100%; -webkit-mask-image: none; mask-image: none; object-fit: cover; object-position: 100% 56%;
+}
+@media (max-width: 760px) and (min-height: 501px) { .page-van .story .stage > .stage-still { object-position: 50% 57%; } }
+
+/* ---------- stage sizes ---------- */
+/* phone upright: spec 3's height (540 px on 390x844, the stills' reference frame), but never so tall that the hero's
+   words and both proof lines end under the bottom bar (fix round 1, S-2): 100svh less the header, the hero (187 px with
+   the tighter phone hero below) and the bar (60 + 8). The cover crop gives up sky and street only: Lola keeps her width. */
+@media (max-width: 760px) and (min-height: 701px) {
+  :root { --van-h: max(300px, min(clamp(360px, 64svh, 600px), 138.46vw, calc(100svh - var(--nav-h) - 256px - env(safe-area-inset-bottom, 0px)))); }
+}
+/* phone with a short window (Safari with its bars): the eyebrow gives way (the header already says DuetRight, the H1
+   and the second line say the rest), so the stage keeps spec 3's height at 390x664 and stays near it at 375x548 */
+@media (max-width: 760px) and (max-height: 700px) and (min-height: 501px) {
+  :root { --van-h: max(240px, min(clamp(280px, 54svh, 360px), calc(100svh - var(--nav-h) - 229px - env(safe-area-inset-bottom, 0px)))); }
+  .page-van .story .beat-hero .eyebrow { display: none; }
+}
+/* pinned phones: anything scrolled into view (a focused button, an in-page link, a beat card) lands in the free band
+   under the stage, not behind it (S-3): the stage joins html's scroll-padding-top, so the beats need no scroll-margin */
+@media (max-width: 760px) and (min-height: 501px) {
+  .page-van .story .stage { height: var(--van-h); }
+  .page-van .story .beat { scroll-margin-top: 0; }
+  html:not(.motion-off):has(> body.page-van) { scroll-padding-top: calc(var(--nav-h) + var(--van-h) + 8px); }
+  .page-van .story .beat-hero { padding-top: 10px; }
+  .page-van .story .beat-hero .eyebrow { margin-bottom: 6px; }
+  .page-van .story .beat-hero h1 { margin-bottom: 6px; }
+}
+/* small phone on its side: not pinned (v2.css), words first */
+@media (max-width: 760px) and (max-height: 500px) {
+  .page-van .story .stage { height: min(72svh, 300px); }
+  .page-van .story .beat { scroll-margin-top: 0; }
+}
+/* phones: the footer sits above the stage's 24 px paper fade (v2.css .story .stage::after), which drew a pale strip
+   over the dark footer as the stage unpinned at the end (fix round 1, S-15) */
+@media (max-width: 760px) { .page-van .site-footer { position: relative; z-index: 6; } }
+/* phones under reduced motion: the picture scrolls away with the page, as Home and About do */
+@media (max-width: 760px) {
+  .motion-off .page-van .story .stage { position: relative; top: auto; }
+  .motion-off .page-van .story .beat { scroll-margin-top: 0; }
+  .motion-off .page-van .beat-cue { display: none; }
+}
+@media (min-width: 761px) {
+  .page-van .story .beat:last-child { padding-bottom: 30vh; }
+  .page-van .story .stage-ui { z-index: 4; }
+}
+
+/* ---------- the hero card ---------- */
+.page-van .van-second { margin: 10px 0 0; font-size: 17px; line-height: 1.45; color: var(--char); max-width: 30em; }
+.page-van .van-proof { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; padding: 0; font-size: 15px; color: var(--char); }
+.page-van .van-proof b { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--deep); margin-right: 4px; }
+@media (max-width: 760px) {
+  .page-van .van-second { font-size: 15px; line-height: 1.4; margin-top: 6px; }
+  .page-van .van-proof { gap: 6px 16px; font-size: 14px; line-height: 1.25; margin-top: 8px; }
+  .page-van .van-proof b { font-size: 19px; }
+}
+/* the smallest phones: the eyebrow and the two proof lines each keep to one line */
+@media (max-width: 340px) {
+  .page-van .story .beat-hero .eyebrow { font-size: 11px; letter-spacing: .08em; }
+  .page-van .van-proof { gap: 6px 12px; font-size: 13px; }
+  .page-van .van-proof b { font-size: 17px; margin-right: 3px; }
+}
+/* desktop: a soft paper glow behind the hero's words, as About does, so they read over the painting */
+@media (min-width: 761px) {
+  .page-van .story .beat-hero { position: relative; isolation: isolate; padding-bottom: 72px; }
+  .page-van .story .beat-hero .lede, .page-van .story .beat-hero .van-second { max-width: 21.5em; }
+  .page-van .story .beat-hero::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -20px -90px 20px -120px;
+    background: radial-gradient(ellipse 60% 55% at 38% 50%, rgba(251, 248, 241, .94) 0%, rgba(251, 248, 241, .82) 55%, rgba(251, 248, 241, 0) 100%);
+  }
+}
+
+/* ---------- the caption in the sky (phones; the build card says the same words from 761 px) ---------- */
+.page-van .van-caption {
+  position: absolute; left: 7%; right: 7%; top: 14px; z-index: 4; margin: 0;   /* (not left 50% + translate: that caps the width at half the stage) */
+  text-align: center; text-wrap: balance; pointer-events: none; font: 800 clamp(19px, 5.4vw, 26px)/1.15 var(--font); color: var(--deep);
+  text-shadow: 0 0 12px var(--paper), 0 0 4px var(--paper); opacity: 0; transition: opacity .4s ease;
+}
+.page-van .van-caption.is-on { opacity: 1; }
+.page-van .van-caption[hidden] { display: none; }
+html[data-van-look="evening"] .page-van .van-caption, html[data-van-look="night"] .page-van .van-caption {
+  color: #fff; text-shadow: 0 0 12px rgba(15, 52, 56, .55), 0 0 4px rgba(15, 52, 56, .55);
+}
+/* evening: white over the bright sunset needs a darker halo to read at a glance (fix round 1, S-16) */
+html[data-van-look="evening"] .page-van .van-caption { text-shadow: 0 0 14px rgba(15, 52, 56, .8), 0 0 5px rgba(15, 52, 56, .75), 0 1px 2px rgba(15, 52, 56, .6); }
+@media (min-width: 761px) { .page-van .van-caption { display: none; } }
+
+/* ---------- turn buttons: bottom-left of the stage; from 761 px right of the card column ---------- */
+.page-van .van-turn { position: absolute; left: 12px; bottom: 12px; z-index: 4; display: flex; gap: 8px; }
+.page-van .van-turn-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair); background: rgba(255, 253, 250, .85);
+  color: var(--deep); font: 700 18px/1 var(--font); display: grid; place-items: center; padding: 0; cursor: pointer;
+  opacity: .4; transition: opacity .2s ease;
+}
+.page-van .van-turn-btn:hover, .page-van .van-turn-btn:focus-visible { opacity: 1; }
+/* the drag hint: phones at the bottom right, across from the turn buttons, and gone while Watch again has that corner
+   (fix round 1: the stage is shorter on small phones, and the old place, centred 66 px up, sat on Lola's lettering at
+   375x548 and 320x568); from 761 px right of the turn buttons (stock centres it, on top of them) */
+@media (max-width: 760px) {
+  .page-van .stage .drag-hint { top: auto; left: auto; right: 12px; bottom: 12px; transform: none; }
+  .page-van .stage-ui:has(.van-again:not([hidden])) .drag-hint { opacity: 0; }
+}
+@media (min-width: 761px) {
+  .page-van .stage .drag-hint { left: calc(max(var(--pad), (100vw - var(--max)) / 2 + var(--pad)) + min(520px, 40vw) + 128px); bottom: 30px; transform: none; }
+  .page-van .van-turn { left: calc(max(var(--pad), (100vw - var(--max)) / 2 + var(--pad)) + min(520px, 40vw) + 24px); bottom: 20px; }
+}
+.page-van .van-again, .page-van .van-stop { min-height: 44px; min-width: 44px; padding: 0 16px; cursor: pointer; }
+.page-van .van-again[hidden], .page-van .van-stop[hidden] { display: none; }
+/* the tour (12/07): Stop the tour has the bottom-right corner while the page plays by itself */
+.page-van .stage.is-tour .van-again { display: none; }
+.page-van .stage.is-tour .drag-hint { visibility: hidden; }
+
+/* ---------- crates ---------- */
+.page-van .van-crates { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.page-van .van-crate {
+  min-height: 48px; min-width: 96px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--teal);
+  background: var(--paper); color: var(--teal-dark); font: 600 15px/1.2 var(--font); cursor: pointer;
+}
+.page-van .van-crate:hover { background: var(--mist); }
+.page-van .van-crate[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.page-van .van-crate-line { min-height: 1.45em; margin: 12px 0 0; font-weight: 600; color: var(--deep); }
+.page-van .van-crate-line:empty { display: none; }
+.page-van .van-services { margin: 12px 0 0; font-size: 14.5px; color: var(--char); }
+/* phones (fix round 2, N1-1): a tighter crates card; the three buttons share one row where it fits (the spec's 96 px
+   each and 8 px gaps: from 376 px wide; "Tile and microcement" on two lines), so the card placed under the stage
+   shows them above the bar at 390x844 and 430x932 (two rows sat half under it); narrower phones wrap as before */
+@media (max-width: 760px) and (min-height: 501px) {
+  .page-van [data-beat="crates"] .beat-card { padding-top: 10px; }
+  .page-van [data-beat="crates"] .eyebrow { margin-bottom: 4px; }
+  .page-van [data-beat="crates"] h2 { margin-bottom: 4px; }
+  .page-van [data-beat="crates"] h2 + p { margin-bottom: 0; font-size: 15px; line-height: 1.4; }
+  .page-van .van-crates { margin-top: 8px; }
+  .page-van .van-crate { flex: 1 1 96px; padding: 0 8px; font-size: 14px; line-height: 1.15; }
+}
+
+/* the stock "1 of 4" counters site.js adds to the phone eyebrows are words copy.md does not have (S-9, R-9) */
+.page-van .beat-count { display: none; }
+
+/* ---------- near: stars and the two proof lines ---------- */
+.page-van .hero-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 12px 0; font: 600 15px/1.3 var(--font); color: var(--ink); }
+.page-van .hero-proof .stars { color: #D4A853; letter-spacing: 2px; }
+.page-van .hero-proof .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--hair); }
+
+/* ---------- your turn: two buttons, a quiet link, the About Lola card ---------- */
+.page-van .beat-card .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 0; }
+.page-van .beat-card .btn-row .btn { min-height: 48px; padding: 0 18px; font-size: 15px; }
+.page-van .more-link { margin: 10px 0 0; font-weight: 600; }
+.page-van .more-link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal-dark); font-weight: 600; }
+.page-van .van-about { margin: 14px 0 0; padding: 12px 16px; border: 1px solid var(--hair); border-radius: 16px; background: var(--paper); font-size: 14px; line-height: 1.45; }
+.page-van .van-about h3 { margin: 0 0 4px; font: 700 12px/1.3 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); }
+.page-van .van-about p { margin: 0; }
+@media (max-width: 380px) { .page-van .beat-card .btn-row .btn { flex: 1 1 100%; } }
+
+/* tablets (touch, from 761 px): the footer's links get the 44 px tap rows the site gives phones (v2.css covers phones
+   and phones on their side only; found by the van page's a11y test at 768x1024) */
+@media (pointer: coarse) and (min-width: 761px) {
+  .page-van .site-footer ul { gap: 0; }
+  .page-van .site-footer ul a, .page-van .site-footer p a, .page-van .site-footer .legal a { display: inline-flex; align-items: center; min-height: 44px; }
+  .page-van .site-footer ul a, .page-van .site-footer .legal a { min-width: 44px; }
+  .page-van .site-footer .legal a.lni { position: relative; display: inline-block; min-height: 0; min-width: 0; padding: 12px 0; margin: -12px 0; }
+}
