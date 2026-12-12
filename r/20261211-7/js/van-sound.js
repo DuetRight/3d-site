@@ -1,0 +1,231 @@
+// js/van-sound.js: the van page's sound (plan: qa/work/van-sound/sound-plan.md): the button, the engine, the cue table.
+// Nothing is fetched before the visitor taps the sound button. page-van.js calls window.__dr.sound from its own moves,
+// so a sound starts with the move it belongs to; every call does nothing while sound is off.
+(() => {
+  const section = document.querySelector('[data-v2-story]'), btn = section && section.querySelector('[data-van-sound]');
+  const D = window.__dr;
+  if (!btn || !D) return;
+  const main = document.getElementById('main');
+
+  // file: [url, gain, stop] (stop = seconds into the file where the door shuts, the board knocks, the glass clinks)
+  const F = {
+    'ferry-near': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/ferry-near.mp3?v=1987b93c', 0.8],
+    'vo-arrive': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-arrive.mp3?v=1e046d56', 1],
+    'van-door-up': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/van-door-up.mp3?v=10bcd4c2', 1, 1.26],
+    'music-soft': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/music-soft.mp3?v=418b39b2', 0.22],
+    'sound-ambience': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/sound-ambience.mp3?v=eb250f41', 0.55],
+    'van-runner': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/van-runner.mp3?v=e3810299', 0.9, 0.785],
+    'board-set': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/board-set.mp3?v=8533405b', 1, 0.9],
+    'tile-tap': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/tile-tap.mp3?v=55a52437', 0.98, 0.03],
+    'tile-tap-b': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/tile-tap-b.mp3?v=f3ef25f3', 1, 0.02],
+    'glass-slide': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/glass-slide.mp3?v=12f68740', 1, 0.82],
+    'water-on': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/water-on.mp3?v=7d6b3116', 0.82, 0.465],
+    'shower': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/shower.mp3?v=cc05052a', 0.25],
+    'vo-done': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-done.mp3?v=301cc45f', 1],
+    'vo-build': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-build.mp3?v=b8ab1775', 1],
+    'wash-out': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/wash-out.mp3?v=a8d8c148', 0.8, 0.28],
+    'crates-slide': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/crates-slide.mp3?v=2a407138', 1, 1.495],
+    'vo-crates': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-crates.mp3?v=0aa91c38', 1],
+    'crate-open': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/crate-open.mp3?v=88d4017c', 0.92, 0.39],
+    'vo-bathrooms': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-bathrooms.mp3?v=17360397', 1],
+    'vo-tile': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-tile.mp3?v=832c9424', 1],
+    'ferry-far': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/ferry-far.mp3?v=d3496d3e', 0.45],
+    'vo-home': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-home.mp3?v=c1456276', 1],
+    'van-door-down': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/van-door-down.mp3?v=4275a60c', 1, 0.8],
+    'vo-wink': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-wink.mp3?v=bea49c69', 1],
+    'vo-close': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-close.mp3?v=f3b68bd3', 1],
+    'vo-replay': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/vo-replay.mp3?v=934fc590', 1],
+    'pop': ['https://duetright.github.io/3d-site/r/20261211-7/assets/audio/van/pop.mp3?v=a81c21e0', 0.7],
+  };
+  // the build: [sound, clock value its stop lands on]. The door, the board and the glass ease out and look finished
+  // about 0.2 s before their clock end, so their stops land a little before it
+  const BUILD = [['van-door-up', 0.86], ['van-runner', 1.46], ['board-set', 2.61], ['tile-tap', 3.45], ['tile-tap-b', 3.65], ['tile-tap', 3.85], ['glass-slide', 4.42], ['water-on', 4.85]];
+  const LEVEL = { crates: [0.22, 0.3], turn: [0.28, 0.3] }, USUAL = [0.22, 0.55]; // song, ambience by beat
+
+  let ctx = null, master = null, bed = null, fx = null, voice = null;
+  let state = 'ask';                    // ask (never tapped), on, off (muted, or paused by a hidden tab)
+  let held = false;                     // a panel (Ask a question, Returning client) is open over the page
+  const buf = {}, loops = {}, said = new Set(), shots = [], log = [];
+  const on = () => state === 'on' && !held;
+  const now = () => ctx.currentTime;
+  const ramp = (p, v, s) => { const t = now(), a = p.value; p.cancelScheduledValues(t); p.setValueAtTime(a, t); p.linearRampToValueAtTime(v, t + s); };
+  const note = (name) => { log.push({ name, t: +(performance.now() / 1000).toFixed(3), clock: D.clock == null ? null : +D.clock.toFixed(3), beat: D.beat }); };
+
+  // ---------- files: the horn, line 1 and the door first, then the song and the ambience, then the rest in tour order ----------
+  async function get(name) {
+    try {
+      const r = await fetch(F[name][0]);
+      if (!r.ok) return;
+      const raw = await r.arrayBuffer();
+      buf[name] = await new Promise((ok, no) => ctx.decodeAudioData(raw, ok, no));
+      if (want[name]) { const w = want[name]; delete want[name]; w(); }
+    } catch (e) { /* that sound stays silent */ }
+  }
+  const want = {};
+  const when = (name, fn) => { if (buf[name]) fn(); else want[name] = fn; };
+  let lead = null;                      // the horn, line 1 and the door are in, or 3 s have passed (a slow connection)
+  async function load() {
+    const all = Object.keys(F), first = Promise.all(all.slice(0, 3).map(get));
+    lead = Promise.race([first, new Promise((r) => setTimeout(r, 3000))]);
+    await first;
+    await Promise.all(all.slice(3, 5).map(get));
+    for (let i = 5; i < all.length; i += 4) await Promise.all(all.slice(i, i + 4).map(get));
+  }
+
+  // ---------- the engine ----------
+  function build() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const gain = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; };
+    // the limiter; the browser's compressor adds make-up gain (1.7 dB at these numbers), the last gain takes it off
+    const out = gain(0.821, ctx.destination), lim = ctx.createDynamicsCompressor();
+    lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
+    lim.connect(out);
+    master = gain(1, lim); bed = gain(1, master); fx = gain(1, master); voice = gain(1, master);
+    ctx.onstatechange = () => { if (state === 'on' && !held && ctx.state !== 'running' && ctx.state !== 'closed') pauseAll(); }; // a phone call
+  }
+  function source(name, to, gain, at = 0, skip = 0, loop = false) {
+    const s = ctx.createBufferSource(), g = ctx.createGain(), t = now() + at;
+    s.buffer = buf[name]; s.loop = loop;
+    g.gain.value = gain;
+    if (skip > 0.01) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.04); }
+    s.connect(g); g.connect(to); s.start(t, skip);
+    return { name, s, g, end: t + s.buffer.duration - skip };
+  }
+  const cut = (x, s) => { ramp(x.g.gain, 0, s); try { x.s.stop(now() + s + 0.05); } catch (e) { /* over already */ } x.end = now(); };
+  // hit(name, land): the file's stop falls `land` seconds from now: it starts late, or that much into the file.
+  // At most two at once; half as loud when its stop falls under a spoken line
+  function hit(name, land) {
+    if (!on() || !buf[name]) return;
+    const [, gain, stop = 0] = F[name], d = (land == null ? stop : land) - stop, at = Math.max(0, d), t = now();
+    for (let i = shots.length - 1; i >= 0; i--) if (shots[i].end <= t) shots.splice(i, 1);
+    if (shots.length > 1) cut(shots.shift(), 0.08);
+    const under = talk && talk.end > t + at + stop;
+    shots.push(source(name, fx, gain * (under ? 0.5 : 1), at, Math.max(0, -d)));
+    note(name);
+  }
+  // one-off sounds outside the two-at-once rule: the ferry horns, the pop
+  function play(name) { if (on() && buf[name]) { source(name, fx, F[name][1]); note(name); } }
+  function loop(name, level, fade, skip = 0) {
+    const L = loops[name] || (loops[name] = { level: 0, x: null });
+    L.level = level;
+    if (!ctx) return;
+    if (L.x) { ramp(L.x.g.gain, level, fade); return; }
+    if (level > 0) when(name, () => { if (L.x || !L.level) return; L.x = source(name, bed, 0, 0, skip, true); ramp(L.x.g.gain, L.level, fade); note(name); });
+  }
+
+  // ---------- Stan's lines: one at a time, each once a visit; the song and the ambience dip under them ----------
+  let talk = null, next = null, nt = 0;
+  // say(line, { delay, ok, polite, then }): ok() false at its turn = the moment has passed; polite = never cuts another line
+  function say(name, o = {}) {
+    if (!on()) return;
+    if (said.has(name)) { if (o.then) say(o.then, { ok: o.ok }); return; }
+    next = { name, o, due: now() + (o.delay || 0) };
+    clearTimeout(nt); nt = setTimeout(turn, (o.delay || 0) * 1000);
+  }
+  function turn() {
+    const n = next;
+    if (!n) return;
+    const again = (s) => { clearTimeout(nt); nt = setTimeout(turn, s * 1000); };
+    if (!on() || (n.o.ok && !n.o.ok())) { next = null; return; }
+    const left = talk ? talk.end - now() : 0;
+    if (left > 0) {
+      if (left <= 1.5) return again(left + 0.12);
+      if (n.o.polite) { next = null; return; }
+      cut(talk, 0.2); talk = null;
+      return again(0.22);
+    }
+    if (!buf[n.name]) { if (now() - n.due > 4) { next = null; duck(false); } else again(0.1); return; }
+    next = null; said.add(n.name);
+    const me = talk = source(n.name, voice, F[n.name][1]);
+    note(n.name); duck(true);
+    me.s.onended = () => {
+      if (talk !== me) return;
+      talk = null;
+      if (!next) duck(false);
+      if (n.o.then) say(n.o.then, { delay: 0.3, ok: n.o.ok });
+    };
+  }
+  const duck = (yes) => ramp(bed.gain, yes ? 0.4 : 1, yes ? 0.15 : 0.6);
+  function hush() { clearTimeout(nt); next = null; if (talk) { cut(talk, 0.2); talk = null; } duck(false); }
+
+  // ---------- the button: big ("Meet Lola, sound on"), then a chip ----------
+  const label = btn.querySelector('.vs-t');
+  function paint() {
+    const big = btn.classList.contains('is-big');
+    btn.dataset.state = state;
+    btn.setAttribute('aria-pressed', String(state === 'on'));
+    label.textContent = state === 'on' ? 'Sound on' : state === 'off' ? 'Sound off' : big ? 'Meet Lola, sound on' : 'Tap for sound';
+  }
+  // it glides to its corner (a jump would count as a layout shift)
+  const shrink = () => {
+    if (!btn.classList.contains('is-big')) return;
+    const a = btn.getBoundingClientRect();
+    btn.classList.remove('is-big'); paint();
+    const b = btn.getBoundingClientRect();
+    if (a.width && b.width && btn.animate) btn.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.height / b.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+  };
+  const session = (type) => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { /* older phones */ } };
+  function levels(fade) { const L = LEVEL[D.beat] || USUAL; loop('music-soft', L[0], fade); loop('sound-ambience', L[1], fade, 21); }
+  function tap() {
+    const first = state === 'ask';
+    if (first) { try { build(); load(); } catch (e) { btn.hidden = true; return; } }
+    if (state === 'on') {                                   // sound off: quiet within 0.25 s
+      state = 'off'; hush(); ramp(master.gain, 0, 0.25);
+    } else {
+      state = 'on'; session('playback');                    // iPhone: plays with the ring switch on silent, like a video
+      ctx.resume();
+      ramp(master.gain, 1, 0.1);
+      levels(2);
+      if (first && D.beat === 'arrive') {                   // the show, from the top
+        api.tapAt = performance.now();
+        api.ready = lead.then(() => { api.tapAt = performance.now(); play('ferry-near'); say('vo-arrive', { delay: 1.4, ok: () => D.beat === 'arrive' }); });
+        section.dispatchEvent(new CustomEvent('dr:sound'));
+      } else if (!first) play('pop');
+      if (api.wet) loop('shower', F.shower[1], 0.6);
+    }
+    paint(); shrink();
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'van_sound', { state, beat: D.beat, first }); } catch (e) { /* no analytics */ }
+  }
+  btn.addEventListener('click', tap);
+
+  // a hidden tab or a locked phone: everything stops and waits for the next tap
+  function pauseAll() { if (state !== 'on') return; hush(); state = 'off'; master.gain.cancelScheduledValues(0); master.gain.value = 0; ctx.suspend(); paint(); }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); });
+  addEventListener('pagehide', pauseAll);
+  // a panel over the page (it can listen and speak itself): the page goes quiet and gives the microphone back
+  if (main) new MutationObserver(() => {
+    const h = !!main.inert;
+    if (!ctx || h === held) return;
+    if (h) { if (state === 'on') hush(); held = true; ctx.suspend(); session('auto'); }
+    else { held = false; if (state === 'on') { session('playback'); ctx.resume(); } }
+  }).observe(main, { attributes: true, attributeFilter: ['inert'] });
+
+  const api = D.sound = {
+    tapAt: 0, ready: null, wet: false, log, hit, play, say, shrink,
+    get on() { return on(); },
+    get state() { return state; },
+    get ctx() { return ctx; },
+    // a line is playing, or due: the tour waits for it (plus 0.3 s)
+    busy: () => on() && ctx.state === 'running' && (!!next || (!!talk && talk.end + 0.3 > now())),
+    // the build clock went from a to b (one unit = tempo seconds)
+    clock(a, b, tempo) {
+      if (!on()) return;
+      for (const [name, land] of BUILD) { const t = Math.max(0, land - (F[name][2] || 0) / tempo); if ((a < t || (a === 0 && t === 0)) && b >= t) hit(name, (land - b) * tempo); }
+    },
+    built: () => say('vo-done', { delay: 0.1, polite: true, ok: () => D.beat === 'arrive' || D.beat === 'build' }),
+    beat(name, snap) {
+      if (name !== 'arrive') shrink();
+      if (state === 'ask') return;
+      levels(1.2);
+      const line = { build: ['vo-build', 0.35], crates: ['vo-crates', 0.35], near: ['vo-home', 1.2] }[name];
+      if (line && !snap) say(line[0], { delay: line[1], ok: () => D.beat === name });
+    },
+    crate(i) { hit('crate-open'); const l = [['vo-bathrooms'], 0, ['vo-tile']][i]; if (l) say(l[0], { ok: () => D.beat === 'crates' }); },
+    wink: () => say('vo-wink', { then: 'vo-close', ok: () => D.beat === 'turn' }),
+    water(yes) { if (yes === api.wet) return; api.wet = yes; if (state !== 'ask') loop('shower', yes ? F.shower[1] : 0, yes ? 0.4 : 0.35); },
+  };
+  // the 3D gave way to the stills (a slow phone, a lost context): the button is gone, so the sound goes too
+  new MutationObserver(() => { if (document.documentElement.classList.contains('dr-stills')) pauseAll(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  paint();
+})();

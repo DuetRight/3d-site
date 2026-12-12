@@ -1,0 +1,117 @@
+/* page-bathrooms.css: Bathrooms & Pricing (DESIGN-SPEC 3.2, pattern B). Loaded after css/site.css and css/v2.css.
+   Only page parts live here: the phone order of the selector, the price stairs, the enclosure and valve rows,
+   the projects list and the before-and-after heading. The shell's own rules are not restyled. */
+
+.dt-only { display: inline; } .ph-only { display: none; }
+
+/* ---------- the selector ---------- */
+.page-bathrooms .price-chip { font-size: 16px; font-weight: 800; padding: 6px 12px; letter-spacing: -0.01em; }
+/* compact legend on the phone plate, bottom left (desktop keeps the legend in the side column) */
+.page-bathrooms .stage-legend { display: none; gap: 5px; padding: 4px 10px; font-size: 12px; line-height: 16px; }
+.stage-legend i { flex: none; width: 11px; height: 11px; border-radius: 3px; }
+.stage-legend .sw-paint { background: #d8cab4; border: 1px solid rgba(0, 0, 0, .12); }
+.stage-legend .sw-ink { background: var(--paper); border: 1.5px solid #2c2b2e; margin-left: 6px; }
+/* the poster is the same painting the canvas world shows: tint it toward the dusk and give it the plate's torn
+   inset, so the swap at is-live reads as one picture getting sharper, not a different one */
+.page-bathrooms .selector .stage-poster { width: calc(100% - 20px); height: calc(100% - 20px); max-width: none; object-fit: cover; inset: 10px; border-radius: 18px 12px 20px 14px; filter: brightness(.78) saturate(1.15) contrast(1.06); }
+@media (min-width: 761px) { .page-bathrooms .selector .stage-poster { inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); } }
+
+/* enclosure: two chips side by side; the second carries a 12 px sub-label */
+.enc-row { flex-wrap: nowrap; }
+.enc-row label { flex: 1 1 0; min-width: 0; padding: 4px 12px; justify-content: center; text-align: center; }
+.enc-row .opt { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.enc-row small { display: block; font-size: 12px; font-weight: 500; opacity: .85; margin-top: 1px; }
+
+/* valve row: caption beside the water button */
+.valve-row { flex-wrap: nowrap; gap: 10px; }
+.valve-row .caption { flex: 1 1 auto; min-width: 0; }
+.water-btn { flex: none; min-height: 44px; padding: 0 16px; font-size: 14px; white-space: nowrap; }
+.water-btn[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+/* price stairs: four rising tabs, price over name */
+.stairs-b.price-tabs { display: flex; align-items: flex-end; gap: 8px; margin: 0; }
+.stairs-b .tab { flex: 1 1 0; min-width: 72px; justify-content: flex-end; gap: 1px; padding: 6px 6px 7px; }
+.stairs-b .tab:nth-child(1) { min-height: 62px; } .stairs-b .tab:nth-child(2) { min-height: 68px; }
+.stairs-b .tab:nth-child(3) { min-height: 74px; } .stairs-b .tab:nth-child(4) { min-height: 80px; }
+.stairs-b .amt { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.stairs-b .what { font-size: 12px; font-weight: 600; line-height: 1.2; }
+.stairs-b .what b { font-weight: 800; }
+@media (max-width: 349px) {
+  .stairs-b.price-tabs { flex-wrap: wrap; }
+  .stairs-b .tab { flex: 1 1 calc(50% - 4px); min-height: 56px !important; }
+}
+
+.sel-price-line { font-size: 13px; line-height: 1.4; margin: 8px 0 0; }
+.page-bathrooms .tab-panel { margin-top: 12px; }
+.page-bathrooms .panel-h { font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 8px; }
+.page-bathrooms .tab-panel .ticks { margin: 10px 0 0; padding-left: 20px; }
+.page-bathrooms .tab-panel .ticks li { margin: 4px 0; font-size: 15px; }
+.sel-actions { margin-top: 14px; gap: 8px; }
+.sel-actions [hidden] { display: none; }
+.sel-legend { margin-top: 12px; }
+
+/* phones: one column in the spec's order (head, plate, enclosure, stairs, price line, valve row, panel, ...) */
+@media (max-width: 760px) {
+  .dt-only { display: none; } .ph-only { display: inline; }
+  .page-bathrooms .selector { display: flex; flex-direction: column; padding-bottom: 28px; }
+  .page-bathrooms .selector-picture, .page-bathrooms .selector-rows, .page-bathrooms .selector-side { display: contents; }
+  .page-bathrooms .selector-head { order: 0; padding: 6px var(--pad) 6px; }
+  .page-bathrooms .selector-head .lede { display: none; }
+  /* the five-second test (A7, G2): area and proof above the H1, one 12 px line */
+  .page-bathrooms .selector-head .eyebrow { display: block; font-size: 12px; letter-spacing: .06em; line-height: 16px; margin: 0 0 4px; white-space: nowrap; }
+  /* ink on the plate gets its legend in the same shot (principle 5); the side copy would sit far below */
+  .page-bathrooms .sel-legend { display: none; }
+  .page-bathrooms .stage-legend { display: inline-flex; }
+  .page-bathrooms .stage:not(.is-live) .stage-legend,
+  .page-bathrooms .selector[data-level="full"] .stage-legend, .page-bathrooms .selector[data-level="upscale"] .stage-legend { display: none; }
+  .page-bathrooms .selector .stage { order: 1; }
+  .page-bathrooms .enc-row { order: 2; margin: 8px var(--pad) 0; }
+  .page-bathrooms .price-tabs { order: 3; margin: 8px var(--pad) 0; }
+  .page-bathrooms .sel-price-line { order: 4; margin: 6px var(--pad) 0; }
+  .page-bathrooms .valve-row { order: 5; margin: 6px var(--pad) 0; }
+  .page-bathrooms .water-btn { padding: 0 12px; }
+  .page-bathrooms .tab-panel { order: 6; margin: 10px var(--pad) 0; }
+  .page-bathrooms .sel-actions { order: 7; margin: 12px var(--pad) 0; }
+  .page-bathrooms .sel-actions .btn { flex: 1 1 0; padding: 0 12px; font-size: 15px; }
+  .page-bathrooms .sel-legend { order: 8; margin: 10px var(--pad) 0; }
+  .page-bathrooms .sel-austin { order: 9; margin: 12px var(--pad) 0; }
+  .page-bathrooms .stairs-b .amt { font-size: 12.5px; letter-spacing: -0.04em; }
+  .page-bathrooms .tab-panel { padding-top: 14px; }
+}
+
+/* desktop: picture left (stage, enclosure row, valve row), price and panel right, all above the fold */
+@media (min-width: 761px) {
+  .page-bathrooms .selector-head { padding: 18px 0 14px; }
+  .page-bathrooms .selector-head .lede { flex: 1 0 100%; margin: 4px 0 0; font-size: 16px; max-width: none; }
+  .page-bathrooms .selector .stage { height: clamp(340px, calc(100svh - var(--nav-h) - 330px), 600px); }
+  .page-bathrooms .price-chip { font-size: 28px; padding: 6px 16px; }
+  .page-bathrooms .selector-rows { gap: 10px; }
+  .page-bathrooms .enc-row { max-width: 520px; }
+  .stairs-b .amt { font-size: 16px; }
+  .stairs-b .what { font-size: 13px; }
+}
+
+/* ---------- The projects we open most: 48 px rows on phones, open cards on desktop ---------- */
+.types-list summary { font-size: 16px; padding: 14px 40px 14px 0; min-height: 48px; box-sizing: border-box; }
+.types-list details p { font-size: 15px; }
+@media (min-width: 761px) {
+  .types-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .types-list details { border: 1px solid var(--v2-line); border-radius: 18px; padding: 16px 20px; background: var(--v2-card); }
+  .types-list summary { cursor: default; padding: 0 0 6px; min-height: 44px; display: flex; align-items: flex-end; font-size: 17px; }
+  .types-list summary::after { display: none; }
+  .types-list details p { margin: 0; }
+}
+
+/* ---------- Real West Seattle jobs ---------- */
+.page-bathrooms .ba-meta { margin: 0 0 12px; }
+.page-bathrooms .ba-meta h3 { font-size: 18px; }
+.page-bathrooms .ba-meta p { font-size: 15px; }
+.page-bathrooms .faq .price-line { margin: -8px 0 18px; }
+
+/* without a canvas the still cannot run water: keep the caption (it points at the still), drop the button */
+.no-webgl .water-btn, .dr-stills .water-btn { display: none; }
+/* 360 px phones: the four prices still fit on one line each */
+@media (max-width: 389px) {
+  .page-bathrooms .stairs-b .tab { padding: 6px 4px 7px; }
+  .page-bathrooms .stairs-b .amt { font-size: 12px; letter-spacing: -0.07em; }
+}
