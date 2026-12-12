@@ -513,8 +513,7 @@ else bootNpr(canvas, () => {
   // mapAt(t): the map clock frozen at t (seconds after the map is in; null lets it run again)
   const mapAt = (t) => { mapFrozen = t !== null && t !== undefined; if (mapFrozen) { mapT = t; mapSet.at(t); } stage.invalidate(); };
 
-  // moment 1 (10, 19.1): the opening starts it (van-sound.js: a tap, or by itself after a while); without the opening,
-  // autoplay 3 s after is-live, sooner with a tap or the first scroll; a beat change cancels it
+  // moment 1: the opening starts it (van-sound.js); without it, autoplay 3 s after is-live; a beat change cancels it
   let auto = DR.motion && !STILLS && Q.get('auto') !== '0' ? 'wait' : 'off', autoTimer = 0, live = false, early = false;
   const startAuto = () => {
     if (auto !== 'wait' || cur !== 'arrive') return;
@@ -566,12 +565,12 @@ else bootNpr(canvas, () => {
     await to('turn'); await until(() => !onMap && stage.look.washAll >= 1);
     tourEnd('done', 'end');
   }
-  // a touch stops the tour, but not the first tap if it may turn the sound on (van-sound.js holds it; dr:moved = it was a drag)
+  // a touch stops the tour, but not a first tap that may turn the sound on (van-sound.js holds it; dr:moved = a drag)
   const stopIt = (e) => { if (!(e.target && e.target.closest && e.target.closest('[data-van-sound], .van-open')) && !snd.holds(e)) tourEnd('stopped', e.type); };
   section.addEventListener('dr:moved', stopIt);
-  // the opening lifted without sound: the silent show (Start without sound, reached with the Tab key: the tour too)
+  // the opening lifted without sound: the silent show
   section.addEventListener('dr:start', (e) => { if (e.detail === 'quiet' && TO.reason !== 'off') Object.assign(TO, { state: 'waiting', step: null, reason: null }); startAuto(); });
-  // the first sound tap while arrive is the beat: the show from the top, the door 1.5 s after the horn, then the tour
+  // the first sound tap at arrive: the show from the top, the door 1.5 s after the horn, then the tour
   function soundShow() {
     if (!live || gone || cur !== 'arrive') return;
     clearTimeout(autoTimer); clearTimeout(tt); window.__dr.glideStop(); tourUI(false);
@@ -580,7 +579,7 @@ else bootNpr(canvas, () => {
     const c = clock; clock = null; flush(); if (c) c.done();
     setCaption(false); setAgain(false);
     if (state.bath > 0 || state.door > 0) { camKey = null; buildAt(0); crewNow(); rig.set(poseFor('arrive')); }
-    setTimeout(wake, 400);              // her tail lights blink with the horn
+    setTimeout(wake, 400); // lights, with the horn
     if (scrollY > 4) scrollTo({ top: 0, behavior: 'smooth' });
     snd.ready.then(() => { if (auto !== 'wait') return; clearTimeout(autoTimer); autoTimer = setTimeout(startAuto, Math.max(300, snd.tapAt + 1500 - performance.now())); });
   }
