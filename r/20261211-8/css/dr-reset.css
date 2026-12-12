@@ -1,0 +1,48 @@
+/* css/dr-reset.css (go-live W9, 2026-11-29): only in the Webflow export. The page's body sits in <div class="dr3d">
+   inside Webflow's HtmlEmbed, under the live site's own stylesheet. This file loads before css/site.css and sends every
+   element-level rule of Webflow's stylesheet back to the browser's defaults inside .dr3d, so the page renders as it
+   does in the prototype. :where() keeps it at the weight of a bare element selector: it wins over Webflow's element
+   rules (it comes later) and loses to every rule of our own. `revert` means "as if no site stylesheet had set this"; it would also undo the browser's own [hidden] rule, so hidden
+   elements are left alone. */
+
+:where(.dr3d) {
+  /* what the prototype's <body> gives its children (css/site.css body); Webflow's body rules would otherwise reach in */
+  font-family: var(--font); font-size: 17px; line-height: 1.6; color: var(--char);
+  letter-spacing: normal; text-align: start; text-transform: none; font-weight: 400; font-style: normal;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+:where(.dr3d)::before, :where(.dr3d)::after { content: none; }
+
+:where(.dr3d) :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, figcaption, ul, ol, li, dl, dt, dd, label, fieldset, legend,
+  table, caption, th, td, pre, code, hr, address, small, strong, b, em, i, span, div, section, article, aside, header, footer,
+  nav, main, form, details, summary):where(:not([hidden])) {
+  margin: revert; padding: revert; border: revert; font: revert; line-height: revert; letter-spacing: revert; color: revert;
+  text-transform: revert; text-align: revert; text-decoration: revert; display: revert; max-width: revert; min-height: revert;
+  background: revert; box-shadow: revert; list-style: revert;
+}
+:where(.dr3d) :is(button, input, select, textarea, optgroup, option):where(:not([hidden])) {
+  font: revert; color: revert; margin: revert; padding: revert; border: revert; line-height: revert; letter-spacing: revert;
+  text-transform: revert; background: revert; border-radius: revert; box-shadow: revert;
+  appearance: revert; -webkit-appearance: revert; display: revert; vertical-align: revert; overflow: revert;
+}
+/* the rest of Webflow's element rules (none of these tags is in the pages today; kept so a new one can't pick them up) */
+:where(.dr3d) :is(sub, sup, mark, abbr, dfn, kbd, samp, hr, table):where(:not([hidden])) {
+  margin: revert; padding: revert; border: revert; font: revert; line-height: revert; color: revert; background: revert;
+  position: revert; top: revert; bottom: revert; vertical-align: revert; height: revert;
+  border-collapse: revert; border-spacing: revert; display: revert;
+}
+/* Webflow's `button,[type=button],[type=reset]{-webkit-appearance:button}` outweighs a bare element selector; [type] lifts
+   this one rule just above it. Only appearance: our own button rules (.btn and the like) must still win everything else. */
+:where(.dr3d) :is(button, input)[type] { appearance: revert; -webkit-appearance: revert; }
+/* Webflow: img{object-fit:cover; width:100%; max-width:100%; vertical-align:middle; display:inline-block; border:0}.
+   object-fit:cover cropped the logo to "DuetRi" (an SVG fits its box by default). */
+:where(.dr3d) :is(img, svg, video, canvas, picture) {
+  max-width: revert; vertical-align: revert; border: revert; margin: revert; object-fit: revert; object-position: revert;
+  overflow: revert;
+}
+/* width: an image with no width attribute goes back to auto. `revert` would also drop the size a width attribute gives,
+   so the export writes one rule per attribute value instead (<style data-dr-imgsize>, tools/export-webflow.mjs). */
+:where(.dr3d) img:where(:not([width])) { width: revert; }
+:where(.dr3d) :is(img, svg, video, canvas, picture):where(:not([hidden])) { display: revert; }   /* only display: revert would unhide */
+:where(.dr3d) a:where(:not([hidden])) { color: revert; text-decoration: revert; background: revert; font: revert; display: revert; }
+:where(.dr3d) :is(*, *::before, *::after) { box-sizing: border-box; }
