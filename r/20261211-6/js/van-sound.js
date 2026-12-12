@@ -194,11 +194,11 @@
   addEventListener('pagehide', pauseAll);
   // a panel over the page (it can listen and speak itself): the page goes quiet and gives the microphone back
   if (main) new MutationObserver(() => {
-    const h = !!main.closest('[inert]');   // on the live site the panel marks a parent of #main, not #main itself
+    const h = !!main.inert;
     if (!ctx || h === held) return;
     if (h) { if (state === 'on') hush(); held = true; ctx.suspend(); session('auto'); }
     else { held = false; if (state === 'on') { session('playback'); ctx.resume(); } }
-  }).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['inert'] });
+  }).observe(main, { attributes: true, attributeFilter: ['inert'] });
 
   const api = D.sound = {
     tapAt: 0, ready: null, wet: false, log, hit, play, say, shrink,
