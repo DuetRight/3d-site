@@ -220,7 +220,8 @@
   if (cover) {
     cover.querySelector('[data-van-go]').addEventListener('click', () => { if (opening()) tap('open'); });
     cover.querySelector('[data-van-quiet]').addEventListener('click', () => { if (opening()) { keep(true); lift('quiet'); } });
-    addEventListener('scroll', () => { if (scrollY > 2) lift('scroll'); }, { passive: true });
+    const away = () => { if (scrollY > 2) lift('scroll'); };
+    addEventListener('scroll', away, { passive: true }); away();   // a reload halfway down the page is there already
     setTimeout(() => wait(0), 14000);   // the 3D never came: the picture and the words are the page
   }
 
@@ -295,7 +296,7 @@
     armed, holds,                        // armed(): the next tap on the story turns the sound on
     get opening() { return opening(); },
     // the scene is up: true if the sound started by itself, or the opening is up (it starts the show, with a tap or without)
-    auto() { up = true; if (byItself()) return true; if (!opening()) return false; wait(Math.max(2500, HOLD - performance.now())); return true; },
+    auto() { up = true; if (byItself()) return true; if (scrollY > 2) lift('scroll'); if (!opening()) return false; wait(Math.max(2500, HOLD - performance.now())); return true; },
     get ctx() { return ctx; },
     // a line is playing, or due: the tour waits for it (plus 0.3 s)
     busy: () => on() && ctx.state === 'running' && (!!next || (!!talk && talk.end + 0.3 > now())),
