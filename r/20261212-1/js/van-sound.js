@@ -215,10 +215,10 @@
   });
   // by itself: asked once the page has loaded and is in front (not after Back, not while Chrome pre-loads it); the show
   // starts when the scene is up
-  let may = false, up = false;
-  const byItself = () => { if (!may || !up || document.hidden || !armed() || D.beat !== 'arrive') return false; start('auto'); return true; };
+  let may = false, up = false, gone = false;
+  const byItself = () => { if (gone || !may || !up || document.hidden || !armed() || D.beat !== 'arrive') return false; start('auto'); return true; };
   const askNow = async () => {
-    if (may || document.hidden || !armed() || (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward' || !(await allowed(400)) || !armed()) return;
+    if (gone || may || document.hidden || !armed() || (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward' || !(await allowed(400)) || !armed()) return;
     may = true; if (!lead) load(); byItself();
   };
   if (document.readyState === 'complete') askNow(); else addEventListener('load', () => setTimeout(askNow), { once: true });
@@ -258,7 +258,7 @@
   // a hidden tab or a locked phone: everything stops and waits for the next tap
   function pauseAll() { if (state !== 'on') return; hush(); state = 'off'; master.gain.cancelScheduledValues(0); master.gain.value = 0; ctx.suspend(); paint(); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); else if (may) byItself(); else askNow(); });
-  addEventListener('pagehide', pauseAll);
+  addEventListener('pagehide', () => { gone = true; pauseAll(); });   // Back can bring this very page back: then nothing starts by itself
   // a panel over the page (it can listen and speak itself): the page goes quiet and gives the microphone back
   if (main) new MutationObserver(() => {
     const h = !!main.closest('[inert]');   // on the live site the panel marks a parent of #main, not #main itself
