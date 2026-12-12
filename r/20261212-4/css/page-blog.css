@@ -1,0 +1,131 @@
+/* css/page-blog.css: the Blog page (2026-11-29). Loaded after css/site.css and css/v2.css. Pattern A (story) as it
+   is; only the page's own parts are here: the poster, the problem chips, the post cards and the "Send a request" row. */
+
+.page-blog .stage-poster { background-image: url("../assets/img/wc-alki-lighthouse.jpg"); background-position: 78% 50%; }
+
+/* ---------- the problem chips (hero) ---------- */
+.page-blog .group-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.page-blog .g-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--hair); background: var(--paper); color: var(--ink); font: 600 14px/1.2 var(--font); cursor: pointer;
+}
+.page-blog .g-chip:hover { border-color: var(--teal); }
+.page-blog .g-chip i { flex: none; width: 12px; height: 12px; border-radius: 3px; }
+.page-blog .g-chip .g-n { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 18px; text-align: center; }
+.page-blog .g-chip[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.page-blog .g-chip[aria-pressed="true"] .g-n { color: #d7e6e4; }
+
+/* ---------- a problem group: its colour on the card's edge, the posts as tappable cards ---------- */
+.page-blog .beat-group .beat-card { border-top: 4px solid var(--g, var(--teal)); }
+.page-blog .beat-group .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--char); }
+.page-blog .g-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--g, var(--teal)); flex: none; }
+.page-blog .beat-group h2:focus { outline: none; }
+.page-blog .posts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.page-blog .post {
+  display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 11px 14px; border-radius: 12px;
+  border: 1px solid var(--hair); background: var(--paper); color: var(--ink); text-decoration: none;
+}
+.page-blog .post:hover { border-color: var(--teal); }
+.page-blog .post-t { font: 600 16px/1.3 var(--font); color: var(--ink); }
+.page-blog .post-m { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.page-blog .post-go { color: var(--teal-dark); font-weight: 600; }
+.page-blog .post-go::after { content: " \2192"; }
+.page-blog .group-ask {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 15px; font-weight: 600; color: var(--ink);
+}
+.page-blog .group-ask .btn { min-height: 44px; padding: 0 16px; font-size: 14.5px; }
+
+/* the closing band: a quieter painting than Home's */
+.page-blog .cta-band { margin-top: 8px; }
+
+/* ---------- phones: a lower picture, so the list has room under it ---------- */
+@media (max-width: 760px) {
+  .page-blog .stage-poster { background-image: url("../assets/img/wc-alki-lighthouse-1000.jpg"); }   /* the phone-size copy */
+  .page-blog .story .stage { height: clamp(210px, 30svh, 260px); }
+  .page-blog .story .beat { scroll-margin-top: calc(clamp(210px, 30svh, 260px) - 8px); }   /* r/20261204-3: its own stage, not v2's */
+  /* once the list starts (js/ui-blog.js), a slim strip; the margin takes the height it gives up, so no post moves */
+  .page-blog .story.is-slim .stage { height: clamp(120px, 16svh, 140px); margin-bottom: calc(clamp(210px, 30svh, 260px) - clamp(120px, 16svh, 140px)); }
+  .page-blog #newest-h { scroll-margin-top: calc(clamp(210px, 30svh, 260px) - 8px); }   /* html's scroll-padding-top adds the header + 16 */
+  /* R2-M4: under Reduce Motion the slim strip from the first stop. It stays pinned (the Blog scripts place things under
+     it), nothing moves when is-slim toggles, and about 63% of the screen is left to read */
+  .motion-off .page-blog .story .stage, .motion-off .page-blog .story.is-slim .stage { height: clamp(120px, 16svh, 140px); margin-bottom: 0; }
+  .motion-off .page-blog #newest-h { scroll-margin-top: calc(clamp(120px, 16svh, 140px) - 8px); }
+  .page-blog .group-chips { gap: 6px; margin-top: 12px; }
+  .page-blog .g-chip { padding: 6px 10px; font-size: 13.5px; gap: 6px; }
+  .page-blog .story .beat-hero .lede { font-size: 15.5px; }
+  .page-blog .post { padding: 10px 12px; }
+  .page-blog .post-t { font-size: 15.5px; }
+}
+/* desktop: the groups are as tall as their lists (the shell's 72svh made one-post groups half-empty screens) */
+@media (min-width: 761px) {
+  .page-blog .story .beat-group { min-height: 0; padding: 18vh 0 4vh; }
+  .page-blog .story .beat-group:last-child { padding-bottom: 30vh; }
+  .page-blog .story .beat-hero .lede { max-width: 23em; }   /* wraps before the painting's dark rocks at 1440 (Sky check) */
+}
+
+/* ---------- UX test variant C (?all=1): every post with its picture, newest first, under the groups ---------- */
+.page-blog .all-posts { padding: 40px 0 8px; position: relative; z-index: 4; background: var(--paper); }
+.page-blog .all-posts[hidden] { display: none; }
+.page-blog .all-posts h2 { font-size: clamp(24px, 3vw, 34px); margin: 4px 0 16px; }
+.page-blog .ap-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.page-blog .ap-card { display: flex; flex-direction: column; gap: 6px; height: 100%; border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; background: var(--paper); color: var(--ink); text-decoration: none; padding-bottom: 14px; }
+.page-blog .ap-card:hover { border-color: var(--teal); }
+.page-blog .ap-card img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; display: block; background: var(--mist, #eef4f3); }
+.page-blog .ap-top { display: flex; justify-content: space-between; gap: 8px; padding: 4px 14px 0; font-size: 13px; color: var(--muted); }
+.page-blog .ap-tag { font-weight: 700; color: var(--teal-dark); }
+.page-blog .ap-t { padding: 0 14px; font: 700 17px/1.3 var(--font); }
+.page-blog .ap-x { padding: 0 14px; font-size: 14.5px; line-height: 1.45; color: var(--char); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* desktop: the stage label sits over the 3D half, above the veil that keeps the left column on paper (Sky check 2026-11-29) */
+@media (min-width: 761px) {
+  .page-blog .story .stage-ui { z-index: 4; }
+  .page-blog .stage-ui .stage-label.at-tl { left: calc(46% + 24px); top: 20px; }
+}
+
+/* the stage label is hidden at rest: the chip's display must not override [hidden] (Sky check 2026-11-29) */
+.page-blog .stage-label[hidden] { display: none; }
+/* desktop: keep the hero's last line ("Pick a problem, or scroll") above the fixed prototype badge */
+@media (min-width: 761px) { .page-blog .story .beat-hero { padding-bottom: 72px; } }
+
+/* ---------- ?next=1 (js/ui-blog-next.js): the page as posts keep coming (2026-11-29) ---------- */
+.page-blog .newest { margin: 18px 0 0; }
+.page-blog .newest-h { margin: 0; font: 700 13px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--char); }
+.page-blog .newest .posts { margin-top: 8px; }
+.page-blog .post-tags { display: inline-flex; gap: 6px; margin-right: 8px; vertical-align: 2px; }
+.page-blog .tag-new, .page-blog .tag-sample {
+  display: inline-block; padding: 2px 7px; border-radius: 999px; font: 700 12px/1.3 var(--font); letter-spacing: 0.02em;
+}
+.page-blog .tag-new { background: var(--amber); color: #2c2b2e; }
+.page-blog .tag-sample { background: var(--deep); color: #fff; }
+.page-blog .post.is-sample { border-style: dashed; border-color: var(--gold-d); background: #fffaf0; }
+.page-blog .post-none { color: var(--muted); font-style: italic; }
+.page-blog .post-when { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.page-blog .post-g { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--char); }
+.page-blog .post-g i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.page-blog .see-all {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 10px 0 0; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--teal); background: var(--paper); color: var(--teal-dark); font: 600 14.5px/1 var(--font); cursor: pointer;
+}
+.page-blog .see-all:hover { background: #eef6f5; }
+.page-blog .see-all[aria-expanded="false"]::after { content: " \2193"; margin-left: 4px; }
+.page-blog .g-chip .g-new { padding: 1px 6px; margin-left: -2px; border-radius: 999px; background: var(--amber); color: #2c2b2e; font: 700 12px/1.3 var(--font); flex: none; }
+.page-blog .news-line { margin: 10px 0 0; min-height: 44px; }   /* blog.html holds it empty, so filling it moves nothing */
+.page-blog .news-line a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--teal-dark); }
+.page-blog .news-line a::before { content: "New"; padding: 2px 7px; border-radius: 999px; background: var(--amber); color: #2c2b2e; font: 700 12px/1.3 var(--font); }
+.page-blog .more-from-us .posts { max-width: 720px; }
+
+/* ---------- ?mix=1 (js/ui-blog-mix.js, 2026-11-29): Start-here tags, text "Show N more", the reply line ---------- */
+.page-blog .tag-start { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1.5px solid var(--teal); color: var(--teal-dark); font: 700 12px/1.3 var(--font); }
+.page-blog .see-all.is-text {
+  min-height: 44px; margin: 6px 0 0; padding: 0 2px; border: 0; border-radius: 0; background: none; color: var(--teal-dark);
+  font: 700 15px/1.2 var(--font); text-decoration: underline; text-decoration-color: rgba(3, 120, 135, .4); text-underline-offset: 4px;
+}
+.page-blog .see-all.is-text:hover { background: none; text-decoration-color: currentColor; }
+.page-blog .see-all.is-text[aria-expanded="true"]::after { content: " \2191"; margin-left: 4px; }
+.page-blog .reply-line { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+/* go-live W4: the Webflow CMS list the blog script reads is data, never shown */
+[data-dr-posts] { display: none !important; }
+
+/* r/20261204-3 review: a phone on its side has no pinned stage, so no gap above a beat (as v2) */
+@media (max-width: 760px) and (max-height: 500px) { .page-blog .story .beat { scroll-margin-top: 0; } }

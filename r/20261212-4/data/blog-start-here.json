@@ -1,0 +1,8 @@
+{
+ "note": "Blog ?mix=1: the 'Start here' guides that come first in each problem group, in this order (2026-11-29, the UX expert's picks; Angelo can change them). Ids are the post ids in blog-live-index-2026-11-29.json. A group with no entry shows newest first. tools/blog-sync.py checks these ids on every run.",
+ "picks": {
+  "bathroom": ["p28", "p12", "p27"],
+  "shower": ["p15", "p23", "p29"],
+  "leaks": ["p21", "p31"]
+ }
+}
