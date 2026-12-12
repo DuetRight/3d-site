@@ -24,7 +24,7 @@
   const AGENT = 'agent_4901m9g756bvffnsscn5ts2qf1q8';
   const SDK = 'https://duetright.github.io/3d-site/r/20261211-7/js/el-client-1.42.0.js?v=00d4bd98';
   const TEL = '+12064138156', TEL_SHOWN = '(206) 413-8156', MAIL = 'info@duetright.com';
-  const NOTICE = "Morgan is a virtual assistant (AI), not a person. Chats are recorded and may be shared with our service providers.";
+  const NOTICE = "This is DuetRight's AI assistant. Chats are recorded and may be shared with our service providers.";
   const CONNECT_MS = 20000, GREET_MS = 1500, REPLY_MS = 45000, LINGER_MS = 120000;
   const doc = document;
   const ua = navigator.userAgent || '';
@@ -73,7 +73,7 @@
   function bubble(who, text, before) {
     const el = doc.createElement('div'), sr = doc.createElement('span');
     el.className = 'aq-msg ' + (who === 'you' ? 'is-you' : 'is-us');
-    sr.className = 'aq-sr'; sr.textContent = who === 'you' ? 'You: ' : 'Morgan: ';
+    sr.className = 'aq-sr'; sr.textContent = who === 'you' ? 'You: ' : 'DuetRight: ';
     el.append(sr, plain(text));
     return put(el, before);
   }
@@ -231,7 +231,7 @@
     root.setAttribute('data-clarity-mask', 'true');
     root.innerHTML = '<div class="aq-scrim" data-aq-close></div>'
       + '<div class="aq-panel" role="dialog" aria-modal="true" aria-labelledby="aq-title" aria-describedby="aq-notice" tabindex="-1"><span class="aq-arrow" aria-hidden="true"></span>'
-      + `<div class="aq-head"><h2 class="aq-title" id="aq-title" tabindex="-1">Morgan, DuetRight assistant</h2><button class="aq-x" type="button" data-aq-close aria-label="Close">${svg('x')}</button></div>`
+      + `<div class="aq-head"><h2 class="aq-title" id="aq-title" tabindex="-1">Ask a question</h2><button class="aq-x" type="button" data-aq-close aria-label="Close">${svg('x')}</button></div>`
       + `<div class="aq-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"><p class="aq-notice" id="aq-notice">${NOTICE}</p><p class="aq-line aq-writing" hidden>Writing…</p></div>`
       + '<div class="aq-voice" data-mode="wait" hidden><span role="status"></span><button class="aq-end" type="button" data-aq-end>End call</button></div>'
       + `<div class="aq-compose"><label class="aq-sr" for="aq-input">Your question</label><textarea class="aq-input" id="aq-input" rows="1" maxlength="1000" enterkeyhint="send" autocomplete="off" placeholder="Type your question"></textarea><button class="aq-send" type="button" data-aq-send aria-label="Send" aria-disabled="false">${svg('send')}</button></div>`

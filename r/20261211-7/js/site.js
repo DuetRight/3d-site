@@ -612,7 +612,7 @@
       if (asked || aq.open) return;
       asked = true;
       const s = document.createElement('script');
-      s.src = 'https://duetright.github.io/3d-site/r/20261211-7/js/ask.js?v=3aa1ef9c';
+      s.src = 'https://duetright.github.io/3d-site/r/20261211-7/js/ask.js?v=9d22587c';
       s.onerror = () => { asked = false; s.remove(); const k = aq.held; aq.held = null; if (k && k.href) location.href = k.href; };
       document.head.appendChild(s);
     };
