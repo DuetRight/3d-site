@@ -10,6 +10,7 @@ const ASSETS = {
   'js/site.js': BASE + 'js/site.js?v=648f796b',
   'js/site-sfx.js': BASE + 'js/site-sfx.js?v=ee796ac7',
 };
+const BLOG_AUDIO_SRC = 'https://duetright-blog-audio.netlify.app/embed/blog-audio-player.js';
 const doc = typeof document !== 'undefined' ? document : null;
 const script = doc ? [...doc.scripts].find(s => s.src === import.meta.url) : null;
 const curPath = typeof location !== 'undefined' ? location.pathname : '/';
@@ -392,6 +393,18 @@ function mountBanner() {
   return banner;
 }
 
+function loadBlogAudio() {
+  if (!doc) return;
+  const host = typeof location !== 'undefined' ? location.hostname : '';
+  if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(host) && script?.dataset.drAudioPreview !== '1') return;
+  if ($('[data-dr-blog-audio]')?.shadowRoot) return;
+  if ([...doc.scripts].some(s => s.src.split(/[?#]/)[0] === BLOG_AUDIO_SRC)) return;
+  const tag = doc.createElement('script');
+  tag.defer = true;
+  tag.src = BLOG_AUDIO_SRC;
+  doc.head.append(tag);
+}
+
 async function start() {
   if ($('.dr3d-topic-banner[data-dr-shell]') || $('.dr3d:not([data-dr-shell])')) return;
   loadStyles();
@@ -399,6 +412,7 @@ async function start() {
   repairContents();
   const chrome = mountChrome();
   const banner = mountBanner();
+  if (banner.dataset.drTopic === 'blog') loadBlogAudio();
   if (window.DR) bindLateChrome(chrome);
   else {
     try { await loadClassic('site'); }
