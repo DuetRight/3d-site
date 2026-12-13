@@ -1,0 +1,250 @@
+<!-- STAGING copy: links point to /3d-staging/*; not for duetright.com -->
+<!-- DuetRight 3D page (style-quiz -> /bathroom-style-quiz); staging build r/20261212-6 -->
+<script>(function(){var d=document.documentElement;d.classList.add('public');try{var m=localStorage.getItem('dr-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){d.classList.add('motion-off');window.__drMotion=true}}catch(e){}document.body.classList.add('v2','page-quiz')})()</script>
+<script type="importmap">{"imports":{"three":"https://duetright.github.io/3d-site/r/20261212-6/vendor/three/three.module.min.js?v=4ac71bf9","three/addons/":"https://duetright.github.io/3d-site/r/20261212-6/vendor/three/addons/"}}</script>
+<link rel="preload" href="https://duetright.github.io/3d-site/r/20261212-6/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://duetright.github.io/3d-site/r/20261212-6/assets/stills-public/design-model.jpg?v=aabe2438" as="image" fetchpriority="high">
+<link rel="stylesheet" href="https://duetright.github.io/3d-site/r/20261212-6/css/dr-reset.css?v=79c20bc3">
+<style data-dr-imgsize>:where(.dr3d) img:where([width="228"]){width:228px}</style>
+<link rel="stylesheet" href="https://duetright.github.io/3d-site/r/20261212-6/css/site.css?v=cfe095b3">
+<link rel="stylesheet" href="https://duetright.github.io/3d-site/r/20261212-6/css/v2.css?v=a173df3a">
+<link rel="stylesheet" href="https://duetright.github.io/3d-site/r/20261212-6/css/page-quiz.css?v=8d37cfda">
+<div class="dr3d">
+<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#quiz-summary">Skip to your style summary</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/3d-staging/home" aria-label="DuetRight home"><img src="https://duetright.github.io/3d-site/r/20261212-6/assets/logo-white.svg?v=7ca3d0fe" alt="DuetRight" width="228" height="60"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/3d-staging/services">Services</a>
+      <a href="/3d-staging/our-design">Design</a>
+      <a href="/3d-staging/cost-explorer">Pricing</a>
+      <a href="/3d-staging/process">Our Process</a>
+      <a href="/3d-staging/blog">Blog</a>
+      <a href="/3d-staging/about">About</a>
+      <a class="m-only" href="/3d-staging/labs">Labs</a>
+      <a class="m-only" href="tel:+12064138156">Call (206) 413-8156</a>
+      <a class="m-only m-cta" href="/3d-staging/start">Start Your Project</a>
+      <a class="m-only m-ask" href="/contact" data-ask-open data-ask-place="menu">Ask a question</a>
+      <a class="m-only m-key" href="https://clienthub.getjobber.com/client_hubs/bb4ccb62-99d4-4d26-ba4a-7bb1e1269a16/login/new?source=share_login" rel="noopener" data-rc-open data-rc-place="menu">Returning client</a>
+      <a class="m-only" href="https://clienthub.getjobber.com/client_hubs/bb4ccb62-99d4-4d26-ba4a-7bb1e1269a16/login/new?source=share_login" rel="noopener">Client Login</a>
+      <button class="m-only motion-btn" type="button" data-motion-toggle aria-pressed="false">Reduce motion</button>
+    </nav>
+    <div class="header-right">
+      <a class="header-phone" href="tel:+12064138156">(206) 413-8156</a>
+      <a class="header-ask" href="/contact" data-ask-open data-ask-place="header" aria-label="Ask a question"><span class="ask-ico" aria-hidden="true"></span><span class="ask-t">Ask a<br>question</span></a>
+      <a class="header-key" href="https://clienthub.getjobber.com/client_hubs/bb4ccb62-99d4-4d26-ba4a-7bb1e1269a16/login/new?source=share_login" rel="noopener" data-rc-open data-rc-place="header" title="Returning client"><span class="key-disc" aria-hidden="true"></span><span class="key-t">Returning client</span></a>
+      <a class="btn btn-gold header-cta" href="/3d-staging/start">Start Your Project</a>
+    </div>
+    <a class="header-tel" href="tel:+12064138156" aria-label="Call DuetRight, (206) 413-8156"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+  <section class="quiz-story" id="style-quiz" data-quiz-story aria-label="Bathroom Style Explorer">
+    <div class="wrap">
+      <div class="quiz-head">
+        <span class="eyebrow">Bathroom Style Explorer · West Seattle</span>
+        <h1>Shape your shower, <span class="accent">one choice at a time.</span></h1>
+        <p class="lede">Pick a finish, an entry, the glass, the shower head and the comfort details. The model follows along, and the summary keeps track of what each choice means for waterproofing and upkeep.</p>
+      </div>
+      <div class="quiz-layout">
+        <div class="quiz-visual">
+          <div class="stage quiz-stage" data-stage="quiz">
+            <img class="still" src="https://duetright.github.io/3d-site/r/20261212-6/assets/stills-public/design-model.jpg?v=aabe2438" alt="A white scale model of a bathroom drawn in ink: a walk-in shower with glass, a floating vanity and a toilet" width="960" height="720" fetchpriority="high">
+            <canvas class="stage-canvas wc-wait wc-drag" aria-hidden="true"></canvas>
+            <div class="stage-ui">
+              <span class="chip at-tl stage-label" data-stage-label data-3d-only>Full View</span>
+              <p class="drag-hint" data-3d-only aria-hidden="true">Drag to look around</p>
+            </div>
+          </div>
+          <div class="quiz-views" role="group" aria-label="Camera view" data-quiz-views data-3d-only>
+            <button type="button" class="quiz-pill" data-quiz-view="front" aria-pressed="true" tabindex="0">Full View</button>
+            <button type="button" class="quiz-pill" data-quiz-view="detail" aria-pressed="false" tabindex="-1">Valve &amp; Niche</button>
+            <button type="button" class="quiz-pill" data-quiz-view="layers" aria-pressed="false" tabindex="-1">Behind the Wall</button>
+          </div>
+          <p class="quiz-still-note">This picture is a still of one of our design models. Your choices still build the summary.</p>
+        </div>
+
+        <div class="quiz-panel">
+          <div class="quiz-groups">
+            <div class="quiz-group">
+              <h2 class="quiz-q" id="quiz-q-finish"><span class="quiz-n" aria-hidden="true">1</span>Wall finish</h2>
+              <div class="quiz-choices" role="group" aria-labelledby="quiz-q-finish" data-quiz-group="finish">
+                <button type="button" class="quiz-choice" data-quiz-choice="subway" aria-pressed="true" tabindex="0">Subway Tile</button>
+                <button type="button" class="quiz-choice" data-quiz-choice="microcement" aria-pressed="false" tabindex="-1">Seamless Microcement</button>
+              </div>
+            </div>
+            <div class="quiz-group">
+              <h2 class="quiz-q" id="quiz-q-threshold"><span class="quiz-n" aria-hidden="true">2</span>Entry</h2>
+              <div class="quiz-choices" role="group" aria-labelledby="quiz-q-threshold" data-quiz-group="threshold">
+                <button type="button" class="quiz-choice" data-quiz-choice="curbless" aria-pressed="true" tabindex="0">Curbless Entry</button>
+                <button type="button" class="quiz-choice" data-quiz-choice="curb" aria-pressed="false" tabindex="-1">Low-Threshold Curb</button>
+                <button type="button" class="quiz-choice" data-quiz-choice="tub" aria-pressed="false" tabindex="-1">Alcove Tub</button>
+              </div>
+            </div>
+            <div class="quiz-group">
+              <h2 class="quiz-q" id="quiz-q-enclosure"><span class="quiz-n" aria-hidden="true">3</span>Enclosure</h2>
+              <div class="quiz-choices" role="group" aria-labelledby="quiz-q-enclosure" data-quiz-group="enclosure">
+                <button type="button" class="quiz-choice" data-quiz-choice="glass" aria-pressed="true" tabindex="0">Frameless Glass Panel</button>
+                <button type="button" class="quiz-choice" data-quiz-choice="pony" aria-pressed="false" tabindex="-1">Half Wall + Glass</button>
+              </div>
+            </div>
+            <div class="quiz-group">
+              <h2 class="quiz-q" id="quiz-q-head"><span class="quiz-n" aria-hidden="true">4</span>Shower head</h2>
+              <div class="quiz-choices" role="group" aria-labelledby="quiz-q-head" data-quiz-group="head">
+                <button type="button" class="quiz-choice" data-quiz-choice="rain" aria-pressed="true" tabindex="0">Overhead Rain</button>
+                <button type="button" class="quiz-choice" data-quiz-choice="wallArm" aria-pressed="false" tabindex="-1">Classic Wall Arm</button>
+              </div>
+            </div>
+            <div class="quiz-group">
+              <h2 class="quiz-q" id="quiz-q-comfort"><span class="quiz-n" aria-hidden="true">5</span>Comfort</h2>
+              <div class="quiz-choices" role="group" aria-labelledby="quiz-q-comfort" data-quiz-group="comfort">
+                <button type="button" class="quiz-choice" data-quiz-choice="standard" aria-pressed="true" tabindex="0">Standard Setup</button>
+                <button type="button" class="quiz-choice" data-quiz-choice="accessible" aria-pressed="false" tabindex="-1">Grab Bar + Handheld</button>
+              </div>
+            </div>
+            <div class="quiz-group quiz-group-peel">
+              <h2 class="quiz-q" id="quiz-q-peel"><span class="quiz-n" aria-hidden="true">6</span>Inside the wall</h2>
+              <button type="button" class="quiz-peel" data-quiz-peel aria-pressed="false" aria-describedby="quiz-peel-d"><span class="quiz-switch" aria-hidden="true"></span><span>See behind the wall</span></button>
+              <p class="quiz-hint" id="quiz-peel-d">Peel back the finish to the studs, the blocking, the valve body and the waterproofing membrane.</p>
+            </div>
+          </div>
+
+          <aside class="quiz-summary" id="quiz-summary" aria-labelledby="quiz-sum-h" data-quiz-summary>
+            <span class="eyebrow">Your style direction</span>
+            <h2 id="quiz-sum-h" data-quiz-summary-title>Curbless walk-in shower in subway tile</h2>
+            <p class="sr-only" aria-live="polite" data-quiz-announce></p>
+            <p class="quiz-sum-sub" data-quiz-summary-sub>Frameless Glass Panel · Overhead Rain · Standard Setup</p>
+            <ul class="quiz-specs" data-quiz-summary-list>
+              <li><b>Waterproofing:</b> A curbless entry needs the shower floor recessed or sloped so water runs to the drain, with the waterproofing membrane carried past the wet area. That can mean changes to the floor framing, so we check the joists first.</li>
+              <li><b>Entry:</b> No step in, the easiest entry with a walker, a wheelchair or a sleepy morning.</li>
+              <li><b>Finish care:</b> Subway tile has grout lines to keep clean; a sealed or epoxy grout makes that easier, and a chipped tile can be swapped on its own.</li>
+              <li><b>Glass:</b> One fixed frameless panel keeps the room open and light. A squeegee after showers keeps it clear.</li>
+              <li><b>Shower head:</b> An overhead rain head pairs best with the valve by the entry, across from the head, so you can turn it on without getting wet.</li>
+              <li><b>Comfort:</b> Ask us to add blocking in the wall framing now, so a grab bar can go in later without opening the wall.</li>
+            </ul>
+            <p class="quiz-cost">No prices here: every bathroom is measured and priced on its own. <a class="quiz-link" href="/3d-staging/cost-explorer">See project cost ranges</a></p>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-call" data-quiz-copy>Copy summary + link</button>
+              <a class="btn btn-p" href="/contact" data-quiz-ask data-ask-place="quiz">Ask Morgan about this layout</a>
+              <a class="btn btn-gold" href="/3d-staging/start" data-cta-primary>Start Your Project</a>
+            </div>
+            <p class="quiz-copy-status" role="status" aria-live="polite" data-quiz-copy-status></p>
+            <p class="quiz-fine">A style direction, not a quote or a design. We confirm every choice against your room's framing, plumbing and code before anything is priced.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight quiz-sec quiz-how" aria-labelledby="quiz-how-h">
+    <div class="wrap">
+      <div class="quiz-sec-head">
+        <span class="eyebrow">What happens next</span>
+        <h2 id="quiz-how-h">From a style direction to your room</h2>
+        <p>The explorer is a starting point. The real design starts with your walls.</p>
+      </div>
+      <ol class="quiz-steps">
+        <li><h3>Share your direction</h3><p>Copy the summary and link, or send it with your project request, so we start from your choices.</p></li>
+        <li><h3>We measure and scan</h3><p>We measure, photograph and 3D-scan your bathroom, and check the framing and plumbing behind it.</p></li>
+        <li><h3>See it in 3D, then price it</h3><p>You see your own room as a model before we touch a wall, then get an itemized price to approve.</p></li>
+      </ol>
+      <p class="quiz-more"><a class="quiz-link" href="/3d-staging/our-design">See how we design a bathroom</a></p>
+    </div>
+  </section>
+
+  <section class="section tight quiz-sec quiz-cta" aria-labelledby="quiz-cta-h">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="art" aria-hidden="true"></div>
+        <div>
+          <h2 id="quiz-cta-h">Like where this is going?</h2>
+          <p>Send us your style direction and a few photos of your bathroom. We reply within one business day.</p>
+          <div class="btn-row"><a class="btn btn-gold" href="/3d-staging/start" data-cta-primary>Start Your Project</a><a class="btn btn-ghost-dark" href="/contact" data-ask-open data-ask-place="quiz-cta">Ask a question</a><a class="btn btn-ghost-dark" href="tel:+12064138156">Call (206) 413-8156</a></div>
+        </div>
+        <div class="contact-mini inline-ok">4005 32nd Ave SW, Seattle, WA 98126<br>Mon–Fri, 9–5<br><a href="mailto:info@duetright.com">info@duetright.com</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="/3d-staging/home" aria-label="DuetRight home"><img src="https://duetright.github.io/3d-site/r/20261212-6/assets/logo-white.svg?v=7ca3d0fe" alt="DuetRight" width="228" height="60"></a>
+        <p>Seattle bathroom renovations from our home base in West Seattle.</p>
+        <p>4005 32nd Ave SW, Seattle, WA 98126<br>Mon–Fri, 9–5</p>
+        <p><a href="tel:+12064138156">(206) 413-8156</a><br><a href="mailto:info@duetright.com">info@duetright.com</a></p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/3d-staging/home">Home</a></li>
+          <li><a href="/3d-staging/services">Services</a></li>
+          <li><a href="/3d-staging/our-design">Design</a></li>
+          <li><a href="/3d-staging/cost-explorer">Pricing</a></li>
+          <li><a href="/3d-staging/process">Our Process</a></li>
+          <li><a href="/3d-staging/blog">Blog</a></li>
+          <li><a href="/3d-staging/about">About</a></li>
+          <li><a href="/3d-staging/labs">Labs</a></li>
+          <li><a href="/3d-staging/start">Start Your Project</a></li>
+          <li><a href="https://clienthub.getjobber.com/client_hubs/bb4ccb62-99d4-4d26-ba4a-7bb1e1269a16/login/new?source=share_login" rel="noopener">Client Login</a></li>
+          <li><a href="https://clienthub.getjobber.com/client_hubs/bb4ccb62-99d4-4d26-ba4a-7bb1e1269a16/login/new?source=share_login" rel="noopener" data-rc-open data-rc-place="footer">Returning client</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/bathroom-remodel-seattle-wa">Bathroom Renovation</a></li>
+          <li><a href="/microcement-bathroom">Microcement Bathroom</a></li>
+          <li><a href="/what-is-microcement">What is microcement?</a></li>
+          <li><a href="/services/tile-installation">Tile Installation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/care">DuetRight Care</a></li>
+          <li><a href="/reviews">Reviews</a></li>
+          <li><a href="/financing">Financing</a></li>
+          <li><a href="/service-areas">Service Areas</a></li>
+          <li><a href="/transformations">Transformations</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/contact" data-ask-open data-ask-place="footer">Ask a question</a></li>
+          <li><a href="/warranty">Warranty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/duetrightcom" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/weduetright" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@WeDuetRight" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 DuetRight LLC · <a class="lni" href="https://secure.lni.wa.gov/verify/Detail.aspx?UBI=605022733&amp;LIC=DUETRL*770DW&amp;SAW=" rel="noopener">License #DUETRL*770DW</a> · <span class="nw">Bond #A270088576</span> · <span class="nw">Insurance Policy #NXT44H7KV3-03-GL</span></span><span class="inline-ok"><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a></span></div>
+  </div>
+</footer>
+<nav class="cta-bar cta-bar-3 is-hidden" aria-label="Quick actions">
+  <a class="btn btn-call" href="tel:+12064138156" aria-label="Call DuetRight, (206) 413-8156"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</a>
+  <a class="btn btn-call bar-ask" href="/contact" data-ask-open data-ask-place="bar" aria-label="Ask a question"><span class="ask-ico" aria-hidden="true"></span><span class="ask-t">Ask a<br>question</span></a>
+  <a class="btn btn-call bar-key" href="https://clienthub.getjobber.com/client_hubs/bb4ccb62-99d4-4d26-ba4a-7bb1e1269a16/login/new?source=share_login" rel="noopener" data-rc-open data-rc-place="bar"><span class="key-disc" aria-hidden="true"></span><span>Returning<br>client</span></a>
+  <a class="btn btn-gold" href="/3d-staging/start">Send a request</a>
+</nav>
+<script src="https://duetright.github.io/3d-site/r/20261212-6/js/site.js?v=1d87fd73"></script>
+<script src="https://duetright.github.io/3d-site/r/20261212-6/js/site-sfx.js?v=ec99ee8c" defer></script>
+<script src="https://duetright.github.io/3d-site/r/20261212-6/js/ui-quiz.js?v=c5b1ca60"></script>
+<script>window.DR&&DR.scene('https://duetright.github.io/3d-site/r/20261212-6/js/page-quiz.js?v=27600603')</script>
+</div>
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/js/page-quiz.js?v=27600603" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/js/kit.js?v=5ce0975c" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/js/npr-stage.js?v=a181e268" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/js/npr.js?v=3e922e6c" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/js/world.js?v=f6a486da" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/js/shower-kit.js?v=0df7cc98" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/js/shower-rules.js?v=439138cb" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/js/bath-parts.js?v=6c43c4c7" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/vendor/three/three.module.min.js?v=4ac71bf9" fetchpriority="low">
+<link rel="modulepreload" href="https://duetright.github.io/3d-site/r/20261212-6/vendor/three/three.core.min.js?v=b5470563" fetchpriority="low">
