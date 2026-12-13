@@ -57,13 +57,14 @@ a.dr-key-pin.dr-key:hover { background: #025965; }
 @media (prefers-reduced-motion: reduce) { a.dr-key-pin.dr-key { transition: none; } }
 @media print { a.dr-key-pin.dr-key { display: none; } }
 a.dr-key-line {
-display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 52px; padding: 7px 20px 7px 9px; border: 1px solid rgba(212, 168, 83, .8);
+display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 46px; margin: -14px 0 -18px; padding: 5px 18px 5px 6px; border: 1px solid rgba(212, 168, 83, .8);
 border-radius: 999px; color: #FFFDFA; font-size: 16px; line-height: 1.2; text-align: left; text-decoration: none; -webkit-tap-highlight-color: transparent;
 }
 a.dr-key-line .dr-key-disc { width: 34px; height: 34px; }
 a.dr-key-line b { font-weight: 600; }
 a.dr-key-line:hover { border-color: #D4A853; background: rgba(212, 168, 83, .12); }
 a.dr-key-line:focus-visible { outline: 3px solid #D4A853; outline-offset: 2px; }
+@media (min-width: 992px) { a.dr-key-line { margin: -32px 0 -40px; } }
 .nav_wrap .w-form { display: none; }
 </style>
 <script data-dr-key-script>
