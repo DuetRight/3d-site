@@ -1,0 +1,86 @@
+/* Keep Webflow's article, rich text and forms outside the reset. */
+body.dr3d-shelled :is(.navbar, .nav_wrap, .w-nav, .footer, .footer_wrap, .site-footer):not([data-dr-shell]) { display: none !important; }
+.dr3d-shelled .dr3d .logo img { width: 100%; height: auto; }
+.dr3d-shelled .dr-motion {
+  display: inline-block; margin-top: 12px; padding: 8px 12px; min-height: 44px; border: 1px solid currentColor;
+  font: 600 14px/1.25 var(--font); color: white; background: transparent; border-radius: 10px; cursor: pointer;
+}
+.dr3d-shelled .dr-motion[aria-pressed="true"] { color: var(--ink); background: var(--gold); }
+.dr3d-shelled [data-dr-toc] { display: grid; gap: 4px; }
+.dr3d-shelled [data-dr-toc] a {
+  display: block; padding: 7px 0; font: 600 16px/1.45 var(--font); color: #025965;
+  overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px;
+}
+.dr3d-shelled [data-dr-toc] a.dr-subhead { padding-left: 1.15em; font-weight: 450; }
+.dr3d-shelled [data-dr-toc] a:hover { color: var(--deep); }
+.dr3d-shelled .dr3d-topic-banner {
+  --picture: clamp(238px, 23vw, 328px);
+  position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: center; grid-column: 1 / -1; width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: 10px var(--pad); background: var(--paper);
+}
+.dr3d-shelled .dr-no-main { margin-top: var(--nav-h); }
+.dr3d-topic-banner .dr3d-shell-stage {
+  position: relative; width: 100%; height: var(--picture); isolation: isolate; overflow: hidden;
+}
+.dr3d-topic-banner .dr3d-shell-stage :is(img, canvas) {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+}
+.dr3d-topic-banner .dr3d-shell-stage:not(.is-live) canvas, .no-webgl .dr3d-topic-banner canvas { visibility: hidden; }
+html:not(.no-webgl) .dr3d-topic-banner .is-live .dr-painting { visibility: hidden; }
+.dr3d-topic-banner .can-drag { cursor: grab; }
+.dr3d-topic-banner .is-dragging { cursor: grabbing; }
+.dr3d-topic-banner .dr-caption { min-width: 0; padding: 18px 0 18px clamp(16px, 3vw, 44px); }
+.dr3d-topic-banner .dr-topic-title {
+  font: 760 clamp(24px, 2.3vw, 34px)/1.13 var(--font); letter-spacing: -.035em; color: var(--deep); margin: 0;
+  text-wrap: balance;
+}
+.dr3d-topic-banner .dr-topic-title::before {
+  content: ''; display: block; width: 46px; height: 3px; margin-bottom: 14px; background: var(--gold); border-radius: 2px;
+}
+.dr3d-topic-banner .dr3d-shell-ctrl {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; color: var(--deep); font: 600 14px/1.25 var(--font);
+}
+.dr3d-topic-banner .dr3d-shell-ctrl[hidden], .no-webgl .dr3d-topic-banner .dr3d-shell-ctrl { display: none; }
+.dr3d-topic-banner .dr3d-shell-ctrl button {
+  cursor: pointer; background: var(--paper); color: var(--teal-d); border: 1px solid var(--teal);
+  padding: 9px 15px; min-height: 44px; font: inherit; border-radius: 30px;
+}
+.dr3d-topic-banner .dr3d-shell-ctrl button:hover { background: var(--mist); }
+.dr3d-topic-banner .dr3d-shell-ctrl button[aria-pressed="true"] { color: white; background: var(--teal-d); }
+.dr3d-topic-banner .dr3d-shell-ctrl input[type="range"] {
+  flex: 1; min-width: 72px; max-width: 280px; margin: 0 4px; height: 44px; cursor: ew-resize; accent-color: var(--teal-d);
+}
+.dr3d-topic-banner .dr-neighborhoods {
+  display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 10px; border-top: 1px solid #e7dfd0;
+}
+.dr3d-topic-banner .dr-neighborhoods a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 4px;
+  color: #025965; font: 550 14px/1.3 var(--font); text-decoration: underline; text-underline-offset: 3px;
+}
+.dr3d-topic-banner .dr-neighborhoods a:is(:hover, [aria-current]) { color: var(--deep); text-decoration-thickness: 2px; }
+.dr3d-topic-banner .dr-finish-range {
+  display: flex; align-items: center; gap: 4px; width: 100%; max-width: 470px; justify-content: center;
+}
+.dr3d-topic-banner .dr-finish-range input[type="range"] { min-width: 44px; }
+.dr3d-topic-banner .dr-caption :focus-visible, .dr3d-shelled [data-dr-toc] a:focus-visible {
+  outline: 3px solid #025965; outline-offset: 3px;
+}
+.dr3d-topic-banner .dr3d-shell-stage.is-live[data-split]::after {
+  content: ''; position: absolute; left: var(--dr-split); top: 6%; bottom: 6%; width: 2px; transform: translateX(-50%);
+  background: var(--paper); box-shadow: 0 0 3px #0f34387d; pointer-events: none;
+}
+@media (max-width: 760px) {
+  .dr3d-shelled .dr3d-topic-banner { grid-template-columns: minmax(0, 1fr); --picture: clamp(176px, 50vw, 245px); }
+  .dr3d-topic-banner .dr-caption { padding: 6px 0 14px; text-align: center; }
+  .dr3d-topic-banner .dr-topic-title { font-size: 22px; }
+  .dr3d-topic-banner .dr-topic-title::before { display: none; }
+  .dr3d-topic-banner .dr3d-shell-ctrl { justify-content: center; margin-top: 12px; gap: 6px; font-size: 13px; }
+  .dr3d-topic-banner .dr3d-shell-ctrl button { padding: 8px 11px; }
+  .dr3d-topic-banner .dr-neighborhoods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 6px; }
+  html:not(.no-webgl) .dr3d-topic-banner[data-dr-subject="map"] .dr3d-shell-ctrl:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .dr3d-shelled [data-dr-shell] { display: none !important; }
+  .dr3d-shelled main { padding-top: 0; }
+}
