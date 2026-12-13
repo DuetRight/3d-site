@@ -1,0 +1,263 @@
+/* css/returning.css: the returning-client "Welcome back" panel (design "Returning client button", 2026-12-10; the note
+   sends from the page itself since 2026-12-11).
+   js/returning.js builds the panel and asks for this file the first time it is needed, so no page pays for it up front.
+   The panel hangs on <body>, outside the 3D pages' .dr3d wrapper, so everything is spelled out under .rc (font, colour,
+   margins) and looks the same on a 3D page and on a plain page of the site. Three layouts, set by js/returning.js on
+   .rc[data-rc-layout]:
+     sheet  phones (760 px and under) and short screens: a sheet that rises from the bottom
+     pop    wider screens, opened from the key in the top bar: a card that hangs under the key
+     card   wider screens, opened from anywhere else: the same card in the middle of the screen
+   The note travels in the page's own Webflow Form Block, which js/returning.js moves into the panel (.rc-wf): it takes no
+   room unless Cloudflare's spam check shows a box to tick, and its "done" and "failed" blocks are never shown.
+   Colours are the site's own: teal #037887, teal-dark #025965, deep #0f3438, gold #D4A853, ink #1f2324, char #424143. */
+
+.rc {
+  position: fixed; z-index: 9990; left: 0; top: var(--rc-top, 0px); width: 100%; height: var(--rc-h, 100%);
+  margin: 0; padding: 0; border: 0; background: none;
+  font-family: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px; font-weight: 400; font-style: normal; line-height: 1.5; letter-spacing: normal; text-transform: none;
+  text-align: left; color: #424143; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+.rc[hidden], .rc [hidden] { display: none !important; }
+.rc:not(.is-open) { pointer-events: none; }   /* while the panel slides away, a tap already reaches the page */
+.rc, .rc *, .rc *::before, .rc *::after { box-sizing: border-box; }
+/* the host page's rules for bare tags (a plain page of the site styles h2, p, a, label, button, form and the form
+   fields; Webflow's own stylesheet gives .w-form a margin) stop here. This weighs one class and one tag; every rule below
+   is written with two classes, so it wins over this. */
+.rc :is(h2, p, a, b, span, div, form, label, button, input, textarea) {
+  margin: 0; padding: 0; border: 0; min-width: 0; min-height: 0; max-width: none; background: none; box-shadow: none;
+  font: inherit; color: inherit; letter-spacing: inherit; text-transform: none; text-decoration: none; text-align: inherit;
+  text-shadow: none; float: none; opacity: 1;
+}
+.rc svg { display: block; flex: none; max-width: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The box above follows the part of the screen the visitor can see (a phone's keyboard takes the lower half). The dim
+   layer reaches past it on purpose: iOS 27 draws its form bar over the page between that part and the keys, and the
+   bare page must not show there (seen in the Simulator, 2026-12-10). */
+.rc .rc-scrim { position: absolute; left: 0; right: 0; top: -100vh; bottom: -100vh; background: rgba(15, 52, 56, .58); opacity: 0; transition: opacity .22s ease; }
+.rc.is-open .rc-scrim { opacity: 1; }
+.rc[data-rc-layout="pop"] .rc-scrim { background: transparent; }   /* the card under the key: the page stays as it is, a click on it closes the card */
+
+/* ---------- the panel ---------- */
+.rc .rc-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: calc(100% - 16px);
+  background: #FFFDFA; border-top: 3px solid #D4A853; border-radius: 24px 24px 0 0;
+  box-shadow: 0 -14px 44px rgba(15, 52, 56, .3); outline: none;
+  transform: translateY(102%); transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+}
+.rc.is-open .rc-panel { transform: none; }
+/* and the sheet's paper carries on below its lower edge, so that strip reads as the sheet, not as the page behind */
+.rc[data-rc-layout="sheet"] .rc-panel::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 100vh; background: #FFFDFA; }
+/* Safari on iOS 26 and later colours the strip under its own address bar from whatever is pinned along the lower edge of
+   the screen, and it can take that colour while the sheet is still sliding in (the strip then stayed a shade off the
+   sheet; Simulator, 2026-12-10). This sliver of paper lies on that edge from the first frame, above everything else. */
+.rc .rc-edge { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #FFFDFA; pointer-events: none; }
+.rc.is-open[data-rc-layout="sheet"] .rc-edge { display: block; }
+/* A phone's keyboard can slide the page so far that the strip between the sheet and the keys lies below the lower edge of
+   the page area. Nothing that is pinned to the screen is drawn there (iOS 27 showed the bare page in that strip;
+   Simulator, 2026-12-10), so this piece of paper lies on the page itself, a sibling of .rc on <body>, and
+   js/returning.js keeps it right under the sheet. It is never longer than the page, so the page does not grow. */
+.rc-under { position: absolute; z-index: 9989; left: 0; top: 0; width: 100%; height: 0; margin: 0; padding: 0; border: 0; background: #FFFDFA; pointer-events: none; }
+.rc-under[hidden] { display: none !important; }
+.rc .rc-scroll {
+  min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 10px 18px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: inherit;
+}
+/* the handle and the sliver above take no taps: either one lying over the middle of a field would count as covering it,
+   and an iPhone's keyboard arrows skip a covered field (js/returning.js, settle()) */
+.rc .rc-grab { position: absolute; z-index: 2; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: #DCD3C2; pointer-events: none; transition: opacity .15s ease; }
+/* once the sheet's own content has been scrolled, the handle would lie over it, so it steps aside (js/returning.js sets
+   .is-scrolled) */
+.rc .rc-panel.is-scrolled .rc-grab { opacity: 0; }
+.rc .rc-arrow { display: none; }
+
+.rc[data-rc-layout="pop"] .rc-panel, .rc[data-rc-layout="card"] .rc-panel {
+  left: var(--rc-x, 12px); right: auto; top: var(--rc-y, 80px); bottom: auto; width: 404px; max-width: calc(100% - 24px);
+  max-height: calc(100% - var(--rc-y, 80px) - 12px); border-top: 0; border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(15, 52, 56, .3), 0 0 0 1px rgba(31, 35, 36, .07);
+  opacity: 0; transform: translateY(-6px); transition: transform .18s ease, opacity .18s ease;
+}
+.rc[data-rc-layout="card"] .rc-panel { left: 50%; top: 50%; max-height: calc(100% - 32px); transform: translate(-50%, calc(-50% + 8px)); }
+.rc.is-open[data-rc-layout="pop"] .rc-panel { opacity: 1; transform: none; }
+.rc.is-open[data-rc-layout="card"] .rc-panel { opacity: 1; transform: translate(-50%, -50%); }
+.rc[data-rc-layout="pop"] .rc-scroll, .rc[data-rc-layout="card"] .rc-scroll { padding: 22px; }
+.rc[data-rc-layout="pop"] .rc-grab, .rc[data-rc-layout="card"] .rc-grab { display: none; }
+.rc[data-rc-layout="pop"] .rc-arrow {
+  display: block; position: absolute; top: -7px; left: var(--rc-ax, 50%); width: 14px; height: 14px; margin-left: -7px;
+  background: #FFFDFA; transform: rotate(45deg); box-shadow: -1px -1px 0 rgba(31, 35, 36, .07); border-radius: 2px 0 0 0;
+}
+
+/* the panel's parts, top to bottom: the greeting, the note, the other ways, and "Thanks" once a note has gone */
+.rc .rc-view, .rc .rc-top, .rc .rc-other, .rc .rc-sent { display: flex; flex-direction: column; gap: 14px; }
+.rc[data-rc-layout="sheet"] .rc-view { padding-top: 16px; }
+
+/* ---------- the round button: close ---------- */
+.rc .rc-icon-btn {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px;
+  border-radius: 50%; background: #FFFDFA; color: #424143; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.rc .rc-icon-btn:hover { background: #F1EBDF; color: #1F2324; }
+.rc .rc-icon-btn svg { width: 22px; height: 22px; stroke-width: 2.2; }
+.rc .rc-x { position: absolute; z-index: 3; top: 10px; right: 10px; }
+.rc[data-rc-layout="pop"] .rc-x, .rc[data-rc-layout="card"] .rc-x { top: 8px; right: 8px; }
+
+/* ---------- head: the gold key, "Returning client", "Welcome back." (a teal tick and "Note sent" once it has gone) ---------- */
+.rc .rc-head { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
+.rc .rc-key-disc {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 56px; height: 56px; border-radius: 50%;
+  background: #D4A853; color: #1F2324; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55), inset 0 -4px 0 rgba(31, 35, 36, .14);
+}
+.rc .rc-key-disc svg { width: 28px; height: 28px; stroke-width: 2.2; }
+.rc .rc-key-disc.is-done { background: #037887; color: #FFFFFF; }
+.rc .rc-key-disc.is-done svg { stroke-width: 2.6; }
+.rc .rc-head-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rc .rc-eyebrow { font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: #037887; }
+.rc .rc-title { font-size: 31px; font-weight: 800; line-height: 1.08; letter-spacing: -.035em; color: #1F2324; overflow-wrap: anywhere; outline: none; }
+.rc .rc-p { font-size: 16px; line-height: 1.5; color: #424143; text-wrap: pretty; }   /* no one word alone on the last line, where the browser can help it */
+.rc .rc-p.is-big { font-size: 17px; }
+.rc[data-rc-layout="pop"] .rc-head, .rc[data-rc-layout="card"] .rc-head { gap: 12px; }
+.rc[data-rc-layout="pop"] .rc-key-disc, .rc[data-rc-layout="card"] .rc-key-disc { width: 48px; height: 48px; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55), inset 0 -3px 0 rgba(31, 35, 36, .14); }
+.rc[data-rc-layout="pop"] .rc-key-disc svg, .rc[data-rc-layout="card"] .rc-key-disc svg { width: 24px; height: 24px; }
+.rc[data-rc-layout="pop"] .rc-eyebrow, .rc[data-rc-layout="card"] .rc-eyebrow { font-size: 12.5px; }
+.rc[data-rc-layout="pop"] .rc-title, .rc[data-rc-layout="card"] .rc-title { font-size: 26px; line-height: 1.1; }
+
+/* ---------- the office hours line ---------- */
+.rc .rc-status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.35; color: #55545A; }
+.rc .rc-status::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #8B8778; }
+.rc .rc-status[data-state="open"] { color: #056D5F; }
+.rc .rc-status[data-state="open"]::before { border: 0; background: #056D5F; }
+.rc .rc-status[data-state="hours"]::before { display: none; }
+
+/* ---------- the note ---------- */
+.rc .rc-form { --rc-gap: 13px; display: flex; flex-direction: column; gap: var(--rc-gap); }
+.rc .rc-field { display: flex; flex-direction: column; gap: 6px; }
+.rc .rc-label { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: #1F2324; }
+.rc .rc-input {
+  display: block; width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid #CFC6B5; border-radius: 12px;
+  background: #FFFFFF; font-size: 16px; font-weight: 400; line-height: 1.4; color: #1F2324; -webkit-appearance: none; appearance: none;
+}
+.rc textarea.rc-input { height: 92px; padding: 12px 14px; resize: none; overflow: auto; overscroll-behavior: contain; }
+.rc .rc-input::placeholder { color: #6E6C72; opacity: 1; }
+.rc .rc-input:focus { outline: 3px solid #025965; outline-offset: 2px; border-color: #037887; }
+.rc .rc-input[aria-invalid="true"] { border-color: #A3271F; }
+.rc .rc-hint { font-size: 13px; line-height: 1.4; color: #55545A; }
+.rc .rc-err { font-size: 14px; font-weight: 600; line-height: 1.4; color: #A3271F; }
+.rc .rc-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; line-height: 1.3; color: #1F2324; cursor: pointer; }
+.rc .rc-check input {
+  flex: none; width: 24px; height: 24px; border: 2px solid #8B8778; border-radius: 7px; background: #FFFFFF;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+}
+.rc .rc-check input:checked {
+  border-color: #037887;
+  background: #037887 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+.rc .rc-check input:focus-visible { outline: 3px solid #025965; outline-offset: 2px; }
+.rc .rc-send {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 22px;
+  border-radius: 999px; background: #D4A853; color: #1F2324; font-size: 16px; font-weight: 700; line-height: 1.2;
+  text-align: center; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.rc .rc-send:hover { background: #dfb766; }
+.rc .rc-send.is-busy, .rc .rc-send.is-busy:hover { background: #E6CF9E; cursor: progress; }
+.rc .rc-fine { font-size: 13px; line-height: 1.45; text-align: center; color: #55545A; }
+.rc .rc-link {
+  display: inline-flex; align-items: center; justify-content: center; align-self: center; min-height: 44px; padding: 0 10px;
+  font-size: 14px; font-weight: 600; line-height: 1.3; color: #025965; text-align: center; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.rc .rc-link:hover { color: #0F3438; }
+.rc .rc-forget { margin-top: -8px; }
+.rc .rc-nw { white-space: nowrap; }
+/* name and number: one over the other on a phone, side by side on a card */
+.rc .rc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rc[data-rc-layout="sheet"] .rc-pair { grid-template-columns: minmax(0, 1fr); gap: var(--rc-gap); }
+/* "Remember me" and Send: in a row on a card; on a phone the tick box over a full-width button */
+.rc .rc-sendrow { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+.rc .rc-sendrow .rc-send { width: auto; min-height: 46px; margin-left: auto; font-size: 15px; }
+.rc .rc-sendrow .rc-send:only-child, .rc .rc-sendrow .rc-check[hidden] + .rc-send { flex: 1 1 auto; }
+.rc[data-rc-layout="sheet"] .rc-sendrow { flex-direction: column; align-items: stretch; gap: var(--rc-gap); }
+.rc[data-rc-layout="sheet"] .rc-sendrow .rc-send { width: 100%; min-height: 54px; margin-left: 0; font-size: 16px; }
+.rc[data-rc-layout="pop"] .rc-form, .rc[data-rc-layout="card"] .rc-form { --rc-gap: 10px; padding-top: 2px; }
+.rc[data-rc-layout="pop"] .rc-input, .rc[data-rc-layout="card"] .rc-input { height: 44px; padding: 0 12px; border-radius: 10px; }
+.rc[data-rc-layout="pop"] textarea.rc-input, .rc[data-rc-layout="card"] textarea.rc-input { height: 76px; padding: 10px 12px; }
+.rc[data-rc-layout="pop"] .rc-check, .rc[data-rc-layout="card"] .rc-check { font-size: 14px; gap: 8px; }
+.rc[data-rc-layout="pop"] .rc-check input, .rc[data-rc-layout="card"] .rc-check input { width: 22px; height: 22px; border-radius: 6px; }
+.rc[data-rc-layout="pop"] .rc-fine, .rc[data-rc-layout="card"] .rc-fine { text-align: left; }
+.rc[data-rc-layout="pop"] .rc-forget, .rc[data-rc-layout="card"] .rc-forget { align-self: flex-start; padding-left: 0; padding-right: 0; }
+/* The page's Webflow Form Block that carries the note (js/returning.js, adopt()). It holds hidden fields and, once
+   Cloudflare's spam check has run, the check's own box, which is empty unless Cloudflare wants a tick. Its pull-up
+   cancels the gap above it, so an empty one takes no room at all. Webflow's "done" and "failed" blocks never show: the
+   panel says what happened, and the site's own web_form_success counter (it watches the "done" block) never counts a
+   returning client's note as a new lead. */
+.rc .rc-wf { margin: calc(var(--rc-gap) * -1) 0 0; }
+.rc .rc-wf form { display: flex; justify-content: center; }
+.rc .rc-wf > .w-form-done, .rc .rc-wf > .w-form-fail { display: none !important; }
+/* words only a screen reader needs (a card names its fields by placeholder, as the design does) */
+.rc .rc-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ---------- the other ways on a phone: three small buttons and the email line ---------- */
+.rc .rc-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid #E7DFD0; }
+.rc .rc-mini {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 60px; padding: 6px 4px;
+  border: 1.5px solid #E7DFD0; border-radius: 14px; background: #FDF9F2; font-size: 13px; font-weight: 700; line-height: 1.2;
+  color: #1F2324; text-align: center;
+}
+.rc .rc-mini:hover { border-color: #037887; }
+.rc .rc-mini svg { width: 20px; height: 20px; color: #037887; }
+.rc .rc-mail { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: -6px; font-size: 15px; font-weight: 600; line-height: 1.3; color: #025965; }
+.rc .rc-mail:hover { color: #0F3438; }
+.rc .rc-mail:hover span { text-decoration: underline; }
+.rc .rc-mail svg { width: 20px; height: 20px; }
+
+/* ---------- the other ways anywhere else: the number and the address to copy, and the Client Hub ---------- */
+.rc .rc-rows { display: flex; flex-direction: column; border: 1.5px solid #E7DFD0; border-radius: 14px; background: #FDF9F2; overflow: hidden; }
+.rc .rc-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 6px 8px 6px 14px;
+  border-top: 1px solid #E7DFD0; font-size: 15px; line-height: 1.3; color: #1F2324;
+}
+.rc .rc-row:first-child { border-top: 0; }
+.rc .rc-row b { flex: none; font-weight: 700; color: #1F2324; }
+.rc .rc-row > span { font-weight: 600; color: #025965; text-align: right; }
+.rc a.rc-row { padding-right: 14px; }
+.rc a.rc-row:hover { background: #F7F0E2; }
+.rc a.rc-row:hover > span { text-decoration: underline; }
+.rc .rc-row .rc-val { margin-left: auto; color: #1F2324; -webkit-user-select: all; user-select: all; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc .rc-copy {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 72px; min-height: 34px; padding: 0 12px;
+  border: 1.5px solid #037887; border-radius: 999px; background: #FFFDFA; color: #025965; font-size: 14px; font-weight: 700;
+  line-height: 1.2; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.rc .rc-copy:hover { background: #EEF3F1; }
+@media (pointer: coarse) { .rc .rc-copy { min-height: 44px; } }   /* a tablet's finger */
+
+/* ---------- after Send: "Thanks" ---------- */
+.rc .rc-sent .rc-p a { color: #025965; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.rc .rc-kept { display: flex; align-items: center; gap: 10px; align-self: stretch; padding: 12px 14px; border: 1.5px solid #E7DFD0; border-radius: 14px; background: #FDF9F2; font-size: 14px; line-height: 1.4; text-align: left; color: #424143; }
+.rc .rc-kept .rc-key-disc { width: 30px; height: 30px; box-shadow: none; }
+.rc .rc-kept .rc-key-disc svg { width: 16px; height: 16px; }
+.rc .rc-done {
+  display: flex; align-items: center; justify-content: center; align-self: stretch; min-height: 50px; padding: 0 22px;
+  border: 2px solid #037887; border-radius: 999px; background: #FFFDFA; color: #025965; font-size: 15px; font-weight: 700;
+  line-height: 1.2; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.rc .rc-done:hover { background: #EEF3F1; }
+
+/* ---------- focus rings (the form fields have their own) ---------- */
+.rc a:focus-visible, .rc button:focus-visible { outline: 3px solid #025965; outline-offset: 2px; }
+.rc .rc-title:focus, .rc .rc-panel:focus { outline: none; }
+
+/* ---------- short screens (a phone on its side): the sheet is a centred column that scrolls inside itself ---------- */
+@media (max-height: 500px) {
+  .rc[data-rc-layout="sheet"] .rc-panel { left: 50%; right: auto; width: 560px; max-width: 100%; margin-left: max(-280px, -50%); max-height: calc(100% - 8px); }
+}
+/* the narrowest phones: a little less air */
+@media (max-width: 359px) {
+  .rc[data-rc-layout="sheet"] .rc-scroll { padding-left: 14px; padding-right: 14px; }
+  .rc[data-rc-layout="sheet"] .rc-title { font-size: 27px; }
+  .rc[data-rc-layout="sheet"] .rc-head .rc-key-disc { width: 48px; height: 48px; }
+  .rc[data-rc-layout="sheet"] .rc-head .rc-key-disc svg { width: 24px; height: 24px; }
+}
+
+/* ---------- no motion ---------- */
+html.motion-off .rc .rc-scrim, html.motion-off .rc .rc-panel, html.motion-off .rc .rc-grab { transition: none; }
+@media (prefers-reduced-motion: reduce) { .rc .rc-scrim, .rc .rc-panel { transition: none; } }

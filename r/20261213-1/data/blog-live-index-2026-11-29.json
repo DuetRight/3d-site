@@ -1,0 +1,342 @@
+{
+ "read_at": "2026-11-29 11:55 PT by Sky",
+ "source": "https://www.duetright.com/blog (index, no pagination) + /sitemap.xml cross-check",
+ "rules": [
+  "Titles, dates and URLs exactly as below; every card links to its live URL; nothing copied from post bodies; no photos or excerpts",
+  "Two titles are shortened (title_note) so no client is named; never restore the names",
+  "Live titles keep the word Remodel (live SEO titles); our own copy says renovation",
+  "Groups: Jev batch 31 rows (TypeSafe, public titles, names scrubbed); labels are Sky's reading for Angelo to change"
+ ],
+ "count": 31,
+ "all_urls_http_200": true,
+ "groups": [
+  {
+   "id": "leaks",
+   "label": "Leaks and mold",
+   "count": 6
+  },
+  {
+   "id": "shower",
+   "label": "A new shower",
+   "count": 5
+  },
+  {
+   "id": "microcement",
+   "label": "Microcement",
+   "count": 3
+  },
+  {
+   "id": "tile",
+   "label": "Tile",
+   "count": 2
+  },
+  {
+   "id": "bathroom",
+   "label": "A whole bathroom",
+   "count": 10
+  },
+  {
+   "id": "kitchen",
+   "label": "Kitchens",
+   "count": 1
+  },
+  {
+   "id": "contractor",
+   "label": "Choosing a contractor",
+   "count": 1
+  },
+  {
+   "id": "team",
+   "label": "From our team",
+   "count": 3
+  }
+ ],
+ "posts": [
+  {
+   "id": "p01",
+   "url": "/blog/mushroom-in-shower-wood-mat-shower-pan",
+   "title": "Mushroom in the Shower? What a Wood Mat Did to the Pan",
+   "date": "November 27, 2026",
+   "group": "leaks",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p02",
+   "url": "/blog/microcement-shower-pan-over-mosaic-tile",
+   "title": "Resurfacing a Seattle Mosaic Shower Pan With Microcement",
+   "date": "November 23, 2026",
+   "group": "microcement",
+   "jev_confidence": 0.86,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p03",
+   "url": "/blog/shower-smell-thermal-camera-floor-slope",
+   "title": "Failing Shower Pan? What Odor, Pooling and Loose Grout Mean",
+   "date": "November 9, 2026",
+   "group": "leaks",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p04",
+   "url": "/blog/west-seattle-bathroom-remodel-checklist",
+   "title": "Bathroom Remodel Checklist for West Seattle Homeowners",
+   "date": "October 24, 2026",
+   "group": "bathroom",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p05",
+   "url": "/blog/shower-niche-guide",
+   "title": "Shower Niche Guide: Sizes, Placement, Waterproofing and Cost",
+   "date": "October 24, 2026",
+   "group": "shower",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p06",
+   "url": "/blog/we-werent-born-to-work",
+   "title": "We Weren't Born to Work",
+   "date": "September 27, 2026",
+   "group": "team",
+   "jev_confidence": 0.89,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p07",
+   "url": "/blog/the-singularity-needs-a-general-contractor",
+   "title": "The Singularity Needs a General Contractor",
+   "date": "September 27, 2026",
+   "group": "team",
+   "jev_confidence": null,
+   "group_note": "Jev said choosing_contractor 0.78 (under 0.8); Sky read the live description (an essay on robots in a real business) and put it under From our team",
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p08",
+   "url": "/blog/west-seattle-bathroom-renovation-three-bathrooms",
+   "title": "Three Bathrooms, One West Seattle Home",
+   "date": "September 24, 2026",
+   "group": "bathroom",
+   "jev_confidence": 1,
+   "title_note": "live title shortened: client first name left out",
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p09",
+   "url": "/blog/choosing-the-right-contractor-mutual-fit",
+   "title": "How to Choose the Right Contractor in Seattle: It Goes Both Ways",
+   "date": "August 15, 2026",
+   "group": "contractor",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p10",
+   "url": "/blog/does-smaller-tile-cost-more-to-install",
+   "title": "Does Smaller Tile Cost More to Install? 3x6 vs. 3x12",
+   "date": "August 15, 2026",
+   "group": "tile",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p11",
+   "url": "/blog/mold-and-your-health-seattle-home",
+   "title": "Mold and Your Health in a Seattle Home: What's Real, What's Hype",
+   "date": "August 2, 2026",
+   "group": "leaks",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p12",
+   "url": "/blog/how-long-does-a-bathroom-remodel-take-in-seattle",
+   "title": "How Long Does a Bathroom Remodel Take in Seattle? (2026 Timeline)",
+   "date": "August 2, 2026",
+   "group": "bathroom",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p13",
+   "url": "/blog/jimothy-fan-page-snack-run",
+   "title": "We Built a Fan Page for a Raccoon (and a Game Too)",
+   "date": "August 2, 2026",
+   "group": "team",
+   "jev_confidence": 1,
+   "sitemap": "not in sitemap.xml (listed on /blog)",
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p14",
+   "url": "/blog/capitol-hill-condo-kitchen-renovation",
+   "title": "Why We Moved the Doorway in a Capitol Hill Condo Kitchen",
+   "date": "July 27, 2026",
+   "group": "kitchen",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p15",
+   "url": "/blog/tub-to-shower-conversion-seattle",
+   "title": "Tub-to-Shower Conversion in Seattle: What It Costs and What to Expect",
+   "date": "July 24, 2026",
+   "group": "shower",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p16",
+   "url": "/blog/4-week-capitol-hill-bathroom-renovation",
+   "title": "A Four-Week Bathroom Renovation in a 1928 Capitol Hill Condo",
+   "date": "July 6, 2026",
+   "group": "bathroom",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p17",
+   "url": "/blog/microcement-over-tile",
+   "title": "Can You Put Microcement Over Tile?",
+   "date": "June 11, 2026",
+   "group": "microcement",
+   "jev_confidence": 0.97,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p18",
+   "url": "/blog/microcement-tub-to-shower-conversion-west-seattle",
+   "title": "A Magical Microcement Tub-to-Shower Conversion in West Seattle",
+   "date": "March 5, 2026",
+   "group": "shower",
+   "jev_confidence": 0.69,
+   "group_note": "Jev under 0.8; Jev pick kept",
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p19",
+   "url": "/blog/reimagining-a-kirkland-bathroom-with-microcement",
+   "title": "Reimagining a Kirkland Bathroom With Microcement",
+   "date": "December 4, 2025",
+   "group": "microcement",
+   "jev_confidence": 0.95,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p20",
+   "url": "/blog/small-bathroom-remodel-in-queen-anne",
+   "title": "Queen Anne Condo Bathroom Remodel",
+   "date": "September 4, 2025",
+   "group": "bathroom",
+   "jev_confidence": 1,
+   "title_note": "live title shortened: client first name left out",
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p21",
+   "url": "/blog/when-shower-tile-failure-signals-hidden-mold",
+   "title": "Mold Behind Shower Tiles? Warning Signs, Risks & What Fixing It Costs",
+   "date": "September 1, 2025",
+   "group": "leaks",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p22",
+   "url": "/blog/top-7-bathroom-upgrades",
+   "title": "Our Top 7 Bathroom Upgrades That Don't Require a Complete Overhaul",
+   "date": "August 8, 2025",
+   "group": "bathroom",
+   "jev_confidence": 0.99,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p23",
+   "url": "/blog/thinking-about-a-one-day-shower-install",
+   "title": "One-Day Shower Installation in Seattle: What It Includes",
+   "date": "August 5, 2025",
+   "group": "shower",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p24",
+   "url": "/blog/spanish-tile-staircase-renovation",
+   "title": "Spanish Tile Front Steps for a Madison Park Home",
+   "date": "July 9, 2025",
+   "group": "tile",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p25",
+   "url": "/blog/can-you-renovate-a-bathroom-for-under-10k-in-seattle",
+   "title": "Can You Renovate a Bathroom For Under $10k In Seattle?",
+   "date": "June 17, 2025",
+   "group": "bathroom",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p26",
+   "url": "/blog/green-lake-bathroom-remodel-dual-shower",
+   "title": "A Green Lake Bathroom Renovation With Two Shower Stations",
+   "date": "May 12, 2025",
+   "group": "bathroom",
+   "jev_confidence": 0.91,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p27",
+   "url": "/blog/do-i-need-a-permit-to-remodel-a-bathroom-in-seattle",
+   "title": "Seattle Bathroom Renovation Permits: 2027 Rules and Fees",
+   "date": "February 27, 2025",
+   "group": "bathroom",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p28",
+   "url": "/blog/seattle-bathroom-remodel-cost",
+   "title": "How Much Does a Bathroom Remodel Cost in Seattle? (2026 Guide)",
+   "date": "January 13, 2025",
+   "group": "bathroom",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p29",
+   "url": "/blog/walk-in-shower-remodel",
+   "title": "From Tub to Walk-In Shower in a West Seattle Bathroom",
+   "date": "December 10, 2024",
+   "group": "shower",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p30",
+   "url": "/blog/one-week-shower-remodel",
+   "title": "Loose Shower Tile in West Seattle: A One-Week Rebuild",
+   "date": "September 25, 2024",
+   "group": "leaks",
+   "jev_confidence": 0.68,
+   "group_note": "Jev under 0.8; Jev pick kept",
+   "live_post_ends_with_start_button": true
+  },
+  {
+   "id": "p31",
+   "url": "/blog/protect-your-shower",
+   "title": "How to Spot Water Getting Behind Your Shower Tile",
+   "date": "August 21, 2024",
+   "group": "leaks",
+   "jev_confidence": 1,
+   "live_post_ends_with_start_button": true
+  }
+ ],
+ "live_posts_end_with_start_button": "31 of 31 (button \"Start Your Project\" to /start after the article, before Explore Recent Posts; checked 2026-11-29)"
+}
