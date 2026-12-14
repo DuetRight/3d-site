@@ -358,9 +358,14 @@
       const promptText = askPrompt();
       const ask = (window.DRASK = window.DRASK || {});
       ask.pendingPrefill = promptText;
-      if (typeof ask.open === 'function') { ask.open(askBtn, { prefill: promptText }); return; }
+      if (typeof ask.open === 'function') { ask.open(askBtn, { prefill: promptText, gesture: e.isTrusted }); return; }
       const opener = document.querySelector('.header-ask[data-ask-open]') || document.querySelector('[data-ask-open]');
-      if (opener) { opener.click(); ask.held = askBtn; }
+      if (opener) {
+        opener.click();
+        // The delegated header click is synthetic. Preserve the original quiz press.
+        ask.held = askBtn;
+        ask.heldGesture = ask._heldGesture = e.isTrusted;
+      }
       else if (askBtn.href) location.href = askBtn.href;
     });
   }

@@ -18,17 +18,19 @@
   const header = document.querySelector('.site-header');
   const menuBtn = document.querySelector('.menu-btn');
   if (header && menuBtn) {
-    const setOpen = (open) => {
+    const setOpen = (open, fromGesture = false) => {
+      const was = header.classList.contains('open');
       header.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
       menuBtn.textContent = open ? 'Close' : 'Menu';
+      if (fromGesture && was !== open) window.DRSound?.play?.(open ? 'slide' : 'settle');
     };
-    menuBtn.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+    menuBtn.addEventListener('click', (e) => setOpen(!header.classList.contains('open'), e.isTrusted));
     // keyboard (test 2026-11-29): Escape closes the open menu; Tab from Close goes into the menu, not to the page behind
     // it (the links come before the button in the page, so a plain Tab skipped them)
     const menuLinks = () => [...header.querySelectorAll('#nav a, #nav button')].filter((el) => el.offsetParent !== null);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && header.classList.contains('open')) { setOpen(false); menuBtn.focus(); }
+      if (e.key === 'Escape' && header.classList.contains('open')) { setOpen(false, e.isTrusted); menuBtn.focus(); }
     });
     menuBtn.addEventListener('keydown', (e) => {
       if (e.key !== 'Tab' || e.shiftKey || !header.classList.contains('open')) return;
@@ -42,9 +44,9 @@
       if (list.length && e.target === list[list.length - 1]) { e.preventDefault(); menuBtn.focus(); }
     });
     // test 2026-12-03: a tap outside the open menu, a menu link, and coming Back to the page (back/forward cache) close it
-    document.addEventListener('pointerdown', (e) => { if (header.classList.contains('open') && !header.contains(e.target)) setOpen(false); });
-    header.querySelectorAll('#nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-    window.addEventListener('pageshow', (e) => { if (e.persisted) setOpen(false); });
+    document.addEventListener('pointerdown', (e) => { if (header.classList.contains('open') && !header.contains(e.target)) setOpen(false, e.isTrusted); });
+    header.querySelectorAll('#nav a').forEach((a) => a.addEventListener('click', () => setOpen(false, false)));
+    window.addEventListener('pageshow', (e) => { if (e.persisted) setOpen(false, false); });
   }
 
   // ---------- skip links: focus the target here, so a site-wide smooth-scroll handler cannot delay it ----------
@@ -108,13 +110,19 @@
     // divider, which stays under the finger. Up and down still scrolls the page (touch-action: pan-y): the drag starts
     // only after 6 px sideways and more sideways than up or down. A mouse there drags from the press, as the range
     // does. Presses on Before / After stay button presses. The range's 'input' event keeps the buttons and keys in step.
-    const put = (v) => { range.value = v; range.dispatchEvent(new Event('input', { bubbles: true })); };
+    const put = (v, trusted) => {
+      const prev = Number(range.value);
+      range.value = v;
+      const num = Number(range.value);
+      range.dispatchEvent(new Event('input', { bubbles: true }));
+      if (trusted && ((prev < 50 && num >= 50) || (prev > 50 && num <= 50))) window.DRSound?.play('wipe');
+    };
     const at = (e) => { const r = frame.getBoundingClientRect(); return Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)); };
     let drag = null;
     frame.addEventListener('pointerdown', (e) => {
       if ((drag && drag.on) || e.target === range || e.target.closest('[data-ba-set]') || (e.pointerType === 'mouse' && e.button !== 0)) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: e.pointerType === 'mouse' };
-      if (drag.on) { try { frame.setPointerCapture(e.pointerId); } catch (_) { /* pointer gone */ } put(at(e)); }
+      if (drag.on) { try { frame.setPointerCapture(e.pointerId); } catch (_) { /* pointer gone */ } put(at(e), e.isTrusted); }
     });
     frame.addEventListener('pointermove', (e) => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -124,7 +132,7 @@
         drag.on = true;
         try { frame.setPointerCapture(e.pointerId); } catch (_) { /* pointer gone */ }
       }
-      put(at(e));
+      put(at(e), e.isTrusted);
     });
     const end = (e) => { if (drag && e.pointerId === drag.id) drag = null; };
     frame.addEventListener('pointerup', end);
@@ -583,15 +591,25 @@
       if (asked || rc.open) return;
       asked = true;
       const s = document.createElement('script');
-      s.src = BASE + 'js/returning.js?v=d534cf8d';
+      s.src = BASE + 'js/returning.js?v=f77b2146';
       s.onerror = () => { asked = false; s.remove(); const k = rc.held; rc.held = null; if (k && k.href) location.href = k.href; };
       document.head.appendChild(s);
+    };
+    // Preserve the triggering gesture through the asynchronous Ask -> Returning handoff.
+    rc.fromAsk = (key, gesture) => {
+      if (rc.open) return rc.open(key, { gesture });
+      rc.held = key; rc.heldGesture = gesture; load();
     };
     if (document.querySelector('[data-rc-open]') || linked()) {
       document.addEventListener('click', (e) => {
         const k = keyOf(e);
         if (!k || rc.open || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-        e.preventDefault(); rc.held = k; load();
+        e.preventDefault(); rc.held = k; rc.heldGesture = e.isTrusted; load();
+      });
+      document.addEventListener('keydown', (e) => {
+        const k = e.key === ' ' && keyOf(e);
+        if (!k || rc.open) return;
+        e.preventDefault(); rc.held = k; rc.heldGesture = e.isTrusted; load();
       });
       const warm = (e) => { if (keyOf(e)) load(); };
       ['pointerdown', 'pointerover', 'focusin'].forEach((t) => document.addEventListener(t, warm, { passive: true }));
@@ -613,16 +631,21 @@
       if (asked || aq.open) return;
       asked = true;
       const s = document.createElement('script');
-      s.src = BASE + 'js/ask.js?v=f6d036ed';
+      s.src = BASE + 'js/ask.js?v=2c1c1e15';
       s.onerror = () => { asked = false; s.remove(); const k = aq.held; aq.held = null; if (k && k.href) location.href = k.href; };
       document.head.appendChild(s);
     };
     const askOf = (e) => (e.target && e.target.closest ? e.target.closest('[data-ask-open]') : null);
+    document.addEventListener('keydown', (e) => {
+      const k = e.key === ' ' && askOf(e);
+      if (!k || aq.open) return;
+      e.preventDefault(); aq.held = k; aq.heldGesture = aq._heldGesture = e.isTrusted; load();
+    });
     document.addEventListener('pointerdown', (e) => { if (askOf(e)) load(); }, { passive: true });
     document.addEventListener('click', (e) => {
       const k = askOf(e);
       if (!k || aq.open || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-      e.preventDefault(); aq.held = k; load();
+      e.preventDefault(); aq.held = k; aq.heldGesture = aq._heldGesture = e.isTrusted; load();
     });
   }
 })();

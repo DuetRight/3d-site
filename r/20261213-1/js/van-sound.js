@@ -51,6 +51,10 @@
   let held = false;                     // a panel (Ask a question, Returning client) is open over the page
   const buf = {}, loops = {}, said = new Set(), shots = [], log = [];
   const on = () => state === 'on' && !held;
+  const syncHold = () => {
+    if (on()) window.DRSound?.hold('van-tour');
+    else window.DRSound?.release('van-tour');
+  };
   const now = () => ctx.currentTime;
   const ramp = (p, v, s) => { const t = now(), a = p.value; p.cancelScheduledValues(t); p.setValueAtTime(a, t); p.linearRampToValueAtTime(v, t + s); };
   const note = (name) => { log.push({ name, t: +(performance.now() / 1000).toFixed(3), clock: D.clock == null ? null : +D.clock.toFixed(3), beat: D.beat }); };
@@ -196,6 +200,7 @@
     const first = state === 'ask';
     if (first && !lead) load();
     state = 'on'; session('playback');                      // iPhone: plays with the ring switch on silent, like a video
+    syncHold();
     ctx.resume();
     ramp(master.gain, 1, 0.1);
     levels(2);
@@ -213,7 +218,7 @@
     tell('van_sound', { state, beat: D.beat, first, how });
   }
   function tap(how) {
-    if (state === 'on') { state = 'off'; keep(true); hush(); ramp(master.gain, 0, 0.25); shown(how, false); return; } // quiet within 0.25 s
+    if (state === 'on') { state = 'off'; syncHold(); keep(true); hush(); ramp(master.gain, 0, 0.25); shown(how, false); return; } // quiet within 0.25 s
     if (!ctx) { try { build(); } catch (e) { btn.hidden = true; lift('quiet'); return; } }
     keep(false); start(how);
   }
@@ -279,15 +284,15 @@
   section.addEventListener('click', (e) => { if (e.detail) touched(e); }, true);     // detail 0: the keyboard, or our own click()
 
   // a hidden tab or a locked phone: everything stops and waits for the next tap
-  function pauseAll() { if (state !== 'on') return; hush(); state = 'off'; master.gain.cancelScheduledValues(0); master.gain.value = 0; ctx.suspend(); paint(); }
+  function pauseAll() { if (state !== 'on') { syncHold(); return; } hush(); state = 'off'; syncHold(); master.gain.cancelScheduledValues(0); master.gain.value = 0; ctx.suspend(); paint(); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); else if (may) byItself(); else askNow(); });
   addEventListener('pagehide', () => { gone = true; pauseAll(); });   // Back can bring this very page back: then nothing starts by itself
   // a panel over the page (it can listen and speak itself): the page goes quiet and gives the microphone back
   if (main) new MutationObserver(() => {
     const h = !!main.closest('[inert]');   // on the live site the panel marks a parent of #main, not #main itself
     if (!ctx || h === held) return;
-    if (h) { if (state === 'on') hush(); held = true; ctx.suspend(); session('auto'); }
-    else { held = false; if (state === 'on') { session('playback'); ctx.resume(); } }
+    if (h) { if (state === 'on') hush(); held = true; syncHold(); ctx.suspend(); session('auto'); }
+    else { held = false; syncHold(); if (state === 'on') { session('playback'); ctx.resume(); } }
   }).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['inert'] });
 
   const api = D.sound = {

@@ -2,7 +2,7 @@
 // with or without WebGL. Owns the story beats (rest + one per problem group), the chip row and window.__dr; the 3D
 // (js/page-blog.js) only listens. The posts are never copied: every card is a plain link to its live duetright.com URL.
 (() => {
-  const BASE = ((document.currentScript && document.currentScript.src) || (document.querySelector('script[src*="/js/"]') && document.querySelector('script[src*="/js/"]').src) || 'https://duetright.github.io/3d-site/r/20261213-1/js/site.js?v=648f796b').replace(/\/js\/[^/]+(?:\?.*)?$/, '/');
+  const BASE = ((document.currentScript && document.currentScript.src) || (document.querySelector('script[src*="/js/"]') && document.querySelector('script[src*="/js/"]').src) || 'https://duetright.github.io/3d-site/r/20261213-1/js/site.js?v=2c6a2f3a').replace(/\/js\/[^/]+(?:\?.*)?$/, '/');
   const section = document.querySelector('[data-v2-story]');
   if (!section) return;
   const q = (s) => section.querySelector(s);
@@ -97,7 +97,7 @@
   // (Start-here guides first, every post), and js/ui-blog-mix.js adds Newest, New tags and the Bathroom fold at load.
   // ?next=1 keeps the tested "as posts keep coming" view; ?v=today puts back the page from before, for comparison.
   const load = (src) => { const s = document.createElement('script'); s.src = src; document.body.appendChild(s); };
-  if (Q.get('next') === '1') load(BASE + 'js/ui-blog-next.js?v=5e766ca1');
+  if (Q.get('next') === '1') load(BASE + 'js/ui-blog-next.js?v=15f10027');
   else if (Q.get('v') === 'today') {
     // today's page: every group newest first (ties in the list's order, which is the post id order), no Start-here tags
     section.querySelectorAll('.newest, .news-line').forEach((el) => el.remove());   // and no Newest row or news line
@@ -107,7 +107,7 @@
         .forEach((li) => ul.appendChild(li));
       ul.querySelectorAll('.post-tags').forEach((t) => t.remove());
     });
-  } else load(BASE + 'js/ui-blog-mix.js?v=303387ee');                            // the default, and ?mix=1
+  } else load(BASE + 'js/ui-blog-mix.js?v=56d249c3');                            // the default, and ?mix=1
 
   // deep links (blog.html#leaks or #g-leaks)
   const h = location.hash.slice(1).replace(/^g-/, '');

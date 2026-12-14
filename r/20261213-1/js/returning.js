@@ -252,7 +252,7 @@
     root.addEventListener('click', (e) => {
       const t = e.target.closest('[data-rc-close], [data-rc-act], [data-rc-forget], [data-rc-send], [data-rc-copy]');
       if (!t) return;
-      if (t.hasAttribute('data-rc-close')) close();
+      if (t.hasAttribute('data-rc-close')) close({ gesture: e.isTrusted });
       else if (t.hasAttribute('data-rc-act')) track(t.getAttribute('data-rc-act'));          // a real link: the browser does the rest
       else if (t.hasAttribute('data-rc-forget')) forget();
       else if (t.hasAttribute('data-rc-send')) send();
@@ -574,7 +574,8 @@
   };
   const dress = (k) => { if (k.getAttribute('role') === 'button') return; k.setAttribute('role', 'button'); k.setAttribute('aria-haspopup', 'dialog'); k.setAttribute('aria-expanded', 'false'); };
 
-  function open(from) {
+  function open(from, opts = {}) {
+    const gesture = Boolean(opts?.gesture);
     if (isOpen || busy) return;
     busy = true;
     const from0 = from && from.nodeType === 1 ? from : null;
@@ -595,7 +596,9 @@
       if (!sending) errOut();                                        // an old "did not go through" belongs to the last visit
       lastW = window.innerWidth; layout = pickLayout();
       root.hidden = false;
-      render(); lock(true); fit();
+      render();
+      if (gesture) window.DRSound?.play('slide', { allowInert: true });
+      lock(true); fit();
       if (opener) { dress(opener); opener.setAttribute('aria-expanded', 'true'); }
       void root.offsetWidth;                                         // the first frame is the closed state, so the panel slides in
       root.classList.add('is-open');
@@ -603,13 +606,14 @@
       track('open');
     });
   }
-  function close() {
+  function close(opts = {}) {
     if (!isOpen) return;
     isOpen = false;
     if (view === 'sent') { view = 'home'; thanks = null; }          // the "Thanks" has been seen; next time the panel starts at the note
     root.classList.remove('is-open');
     under.hidden = true;
     lock(false);
+    if (opts.gesture && !opts.silent) window.DRSound?.play('settle', { delayOkMs: 120 });
     hideT = setTimeout(() => { root.hidden = true; }, 320);         // the parts stay built: what was typed is there next time
     if (opener) opener.setAttribute('aria-expanded', 'false');
     if (/^#(returning|again)$/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the address keeps its #returning */ } }
@@ -624,10 +628,10 @@
     if (!isOpen) {
       // a key is a link dressed as a button, so Space opens it too
       const k = e.key === ' ' && e.target.closest ? e.target.closest('[data-rc-open]') : null;
-      if (k) { e.preventDefault(); open(k); }
+      if (k) { e.preventDefault(); open(k, { gesture: e.isTrusted }); }
       return;
     }
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close({ gesture: e.isTrusted }); return; }
     if (e.key === 'Tab') {
       const f = [...panel.querySelectorAll('a[href], button:not([disabled]), input, textarea')].filter(shown);
       if (!f.length) return;
@@ -646,7 +650,7 @@
     const k = e.target.closest ? e.target.closest('[data-rc-open]') : null;
     if (!k || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
-    open(k);
+    open(k, { gesture: e.isTrusted });
   });
   window.addEventListener('resize', fit);
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); window.visualViewport.addEventListener('scroll', fit); }
@@ -654,13 +658,13 @@
 
   // a link or a QR code can open the panel: any page with #returning (and #again on the public site)
   const asked = () => location.hash === '#returning' || (location.hash === '#again' && html.classList.contains('public'));
-  window.addEventListener('hashchange', () => { if (asked()) open(null); });
+  window.addEventListener('hashchange', () => { if (asked()) open(null, { gesture: navigator.userActivation?.isActive }); });
 
   doc.querySelectorAll('[data-rc-open]').forEach(dress);
   rc.open = open;
   rc.close = close;
   rc.office = office;                                     // for the checks: the hours line for any moment
-  const held = rc.held;
-  rc.held = null;
-  if (held) open(held); else if (asked()) open(null);
+  const held = rc.held, gesture = rc.heldGesture === true;
+  rc.held = null; rc.heldGesture = false;
+  if (held) open(held, { gesture }); else if (asked()) open(null);
 })();

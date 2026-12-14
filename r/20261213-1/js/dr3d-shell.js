@@ -5,10 +5,10 @@ const ASSETS = {
   'css/site.css': BASE + 'css/site.css?v=5f52a892',
   'css/v2.css': BASE + 'css/v2.css?v=54779341',
   'css/dr3d-shell.css': BASE + 'css/dr3d-shell.css?v=9f5095f8',
-  'js/ask.js': BASE + 'js/ask.js?v=f6d036ed',
-  'js/returning.js': BASE + 'js/returning.js?v=d534cf8d',
-  'js/site.js': BASE + 'js/site.js?v=648f796b',
-  'js/site-sfx.js': BASE + 'js/site-sfx.js?v=ee796ac7',
+  'js/ask.js': BASE + 'js/ask.js?v=2c1c1e15',
+  'js/returning.js': BASE + 'js/returning.js?v=f77b2146',
+  'js/site.js': BASE + 'js/site.js?v=2c6a2f3a',
+  'js/site-sfx.js': BASE + 'js/site-sfx.js?v=a816e81f',
 };
 const BLOG_AUDIO_SRC = 'https://duetright-blog-audio.netlify.app/embed/blog-audio-player.js';
 const doc = typeof document !== 'undefined' ? document : null;
@@ -33,7 +33,7 @@ function loadStyles() {
 
 function loadClassic(name) {
   const api = name === 'ask' ? 'DRASK' : name === 'returning' ? 'DRRC' : name === 'site' ? 'DR' : name === 'site-sfx' ? 'DRSFX' : '';
-  const ready = () => (name === 'site' ? Boolean(window.DR) : name === 'site-sfx' ? Boolean(window.DRSFX) : Boolean(api && window[api]?.open));
+  const ready = () => (name === 'site' ? Boolean(window.DR) : name === 'site-sfx' ? Boolean(window.DRSFX || window.DRSound?.hostOwned) : Boolean(api && window[api]?.open));
   if (ready()) return Promise.resolve();
   const src = ASSETS['js/' + name + '.js'] || (BASE + 'js/' + name + '.js');
   const baseSrc = src.split(/[?#]/)[0];
@@ -200,7 +200,7 @@ function bindLateChrome({ header, footer }) {
       if (window[api]?.open) return; // the panel itself delegates clicks
       e.preventDefault();
       e.stopPropagation();
-      loadClassic(ask ? 'ask' : 'returning').then(() => window[api].open(a)).catch(() => location.assign(a.href));
+      loadClassic(ask ? 'ask' : 'returning').then(() => window[api].open(a, { gesture: e.isTrusted })).catch(() => location.assign(a.href));
     });
   }
 }

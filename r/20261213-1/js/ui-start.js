@@ -331,21 +331,35 @@
   // validation runs before the browser validates; a submit that skipped the buttons is held here, before
   // site.js's handler; the prototype sends nothing
   document.querySelectorAll('button[type="submit"], input[type="submit"]').forEach((btn) => {
-    btn.addEventListener('click', () => { if (btn.form === form) check(); if (btn.form === again) checkAgain(); });
+    if (btn.form !== form && btn.form !== again) return;
+    btn.addEventListener('click', (e) => {
+      if (btn.form === form) check(); else checkAgain();
+      if (e.isTrusted) window.DRSound?.play(btn.form.checkValidity() ? 'set' : 'knock');
+    });
   });
+  for (const current of [form, again]) {
+    // Native validation can prevent submit entirely, including on Enter.
+    current.addEventListener('invalid', (e) => {
+      if (e.isTrusted || navigator.userActivation?.isActive) window.DRSound?.play('knock');
+    }, true);
+    current.addEventListener('submit', (e) => {
+      if (current === form) check(); else checkAgain();
+      if (current.checkValidity()) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.DRSound?.play('knock');
+      current.reportValidity();
+    }, true);
+  }
   form.addEventListener('submit', (e) => {
-    check();
-    if (!form.checkValidity()) { e.preventDefault(); e.stopImmediatePropagation(); form.reportValidity(); }
-  }, true);
-  again.addEventListener('submit', (e) => {
-    checkAgain();
-    if (!again.checkValidity()) { e.preventDefault(); e.stopImmediatePropagation(); again.reportValidity(); }
-  }, true);
-  form.addEventListener('submit', (e) => { e.preventDefault(); go('sent'); });
+    e.preventDefault();
+    go('sent');
+    window.DRSound?.play('chime', { delayOkMs: 120 });
+  });
   again.addEventListener('submit', (e) => {
     e.preventDefault();
     keep(A.remember.checked ? { first: val(A.name).split(/\s+/)[0], contact: val(A.contact) } : null);
     go('back-sent');
+    window.DRSound?.play('chime', { delayOkMs: 120 });
   });
   check(); checkAgain(); ticks(); renderPhotos();
 })();

@@ -13,7 +13,7 @@
 //   - "More from us": posts with no group, same rule; nothing is drawn while it is empty
 // &sample=1 adds the sample post #32 (off here: the mix is the page as it would be today).
 (() => {
-  const BASE = ((document.currentScript && document.currentScript.src) || (document.querySelector('script[src*="/js/"]') && document.querySelector('script[src*="/js/"]').src) || 'https://duetright.github.io/3d-site/r/20261213-1/js/site.js?v=648f796b').replace(/\/js\/[^/]+(?:\?.*)?$/, '/');
+  const BASE = ((document.currentScript && document.currentScript.src) || (document.querySelector('script[src*="/js/"]') && document.querySelector('script[src*="/js/"]').src) || 'https://duetright.github.io/3d-site/r/20261213-1/js/site.js?v=2c6a2f3a').replace(/\/js\/[^/]+(?:\?.*)?$/, '/');
   const section = document.querySelector('[data-v2-story]');
   if (!section) return;
   const LIST = BASE + 'data/blog-live-index-2026-11-29.json';

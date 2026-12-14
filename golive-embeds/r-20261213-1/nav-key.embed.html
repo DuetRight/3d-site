@@ -98,14 +98,14 @@ if (asked || rc.open) return;
 asked = true;
 var c = d.createElement('link'); c.rel = 'preload'; c.as = 'style'; c.href = BASE + 'css/returning.css?v=8cc4d6a5'; d.head.appendChild(c);
 var s = d.createElement('script');
-s.src = BASE + 'js/returning.js?v=d534cf8d';
+s.src = BASE + 'js/returning.js?v=f77b2146';
 s.onerror = function () { asked = false; s.remove(); var k = rc.held; rc.held = null; if (k && k.href) location.href = k.href; };
 d.head.appendChild(s);
 }
 d.addEventListener('click', function (e) {
 var k = keyOf(e);
 if (!k || rc.open || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-e.preventDefault(); rc.held = k; load();
+e.preventDefault(); rc.held = k; rc.heldGesture = e.isTrusted; load();
 });
 ['pointerdown', 'pointerover', 'focusin'].forEach(function (t) { d.addEventListener(t, function (e) { if (keyOf(e)) load(); }, { passive: true }); });
 w.addEventListener('hashchange', function () { if (linked()) load(); });

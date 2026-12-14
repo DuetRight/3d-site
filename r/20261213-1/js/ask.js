@@ -247,8 +247,10 @@
     const c = conv; conv = null; onFirst = null;
     if (c) { try { Promise.resolve(c.endSession()).catch(() => {}); } catch (e) { /* already gone */ } }
     if (root) { setWaiting(false); voiceUi(null); }
+    window.DRSound?.release?.('ask-voice');
   }
   function connect(kind) {
+    if (kind === 'text' && mode === 'voice') { if (root) voiceUi(null); window.DRSound?.release?.('ask-voice'); }
     const mine = ++turn;
     mode = kind; sentAny = false;
     const live = () => mine === turn;
@@ -292,6 +294,7 @@
     const was = waiting, spoke = mode === 'voice';
     conv = null; turn++;
     setWaiting(false); voiceUi(null);
+    window.DRSound?.release?.('ask-voice');
     if (was || d.reason === 'error') unavailable('dropped');
     else line(spoke ? 'The call has ended. You can keep typing here.' : 'This chat has ended. Send another message to start a new one.');
   }
@@ -301,6 +304,7 @@
   async function send() {
     const text = input.value.trim();
     if (waiting || !text) { if (!text) input.focus({ preventScroll: true }); return; }
+    if (mode === 'voice' && !conv) drop();
     const off = log.querySelector('.aq-off'); if (off) off.remove();
     const mine = bubble('you', text);
     input.value = ''; grow(); setWaiting(true);
@@ -329,8 +333,10 @@
   async function talk() {
     if (mode === 'voice' && (conv || !voiceBar.hidden)) return;
     drop();
+    mode = 'voice';
     const off = log.querySelector('.aq-off'); if (off) off.remove();
     voiceUi('wait'); voiceBar.querySelector('button').focus({ preventScroll: true });
+    window.DRSound?.hold?.('ask-voice');
     const at = turn + 1;
     let mic = null;
     const letGo = () => { if (mic) mic.getTracks().forEach((t) => t.stop()); mic = null; };
@@ -378,11 +384,11 @@
     root.addEventListener('click', (e) => {
       const t = e.target.closest('[data-aq-close], [data-aq-send], [data-aq-talk], [data-aq-end], [data-aq-note]');
       if (!t) return;
-      if (t.hasAttribute('data-aq-close')) close();
+      if (t.hasAttribute('data-aq-close')) close({ gesture: e.isTrusted });
       else if (t.hasAttribute('data-aq-send')) send();
       else if (t.hasAttribute('data-aq-talk')) { track('talk'); talk(); }
       else if (t.hasAttribute('data-aq-end')) hangUp();
-      else note();
+      else note(e.isTrusted);
     });
     // a press on Send must not take the cursor (and a phone's keyboard) away from the box
     sendBtn.addEventListener('pointerdown', (e) => { if (doc.activeElement === input) e.preventDefault(); });
@@ -459,6 +465,7 @@
     input.focus({ preventScroll: true });
   }
   function open(from, opts = {}) {
+    const gesture = Boolean(opts?.gesture);
     const pre = plain(
       (opts && typeof opts.prefill === 'string' && opts.prefill)
       || (typeof api.pendingPrefill === 'string' && api.pendingPrefill) || ''
@@ -484,6 +491,7 @@
       lastW = window.innerWidth; layout = pickLayout();
       root.setAttribute('data-aq-layout', layout);
       root.hidden = false;
+      if (gesture) window.DRSound?.play('slide', { allowInert: true });
       lock(true); fit();
       if (log.querySelector('.aq-msg')) toEnd();
       if (opener) { opener.setAttribute('role', 'button'); opener.setAttribute('aria-haspopup', 'dialog'); opener.setAttribute('aria-expanded', 'true'); }
@@ -499,7 +507,7 @@
       track('open');
     });
   }
-  function close() {
+  function close(opts = {}) {
     if (!isOpen) return;
     isOpen = false;
     if (mode === 'voice') drop();                         // nobody is listened to behind a closed panel
@@ -507,6 +515,7 @@
     root.classList.remove('is-open', 'is-keys');
     under.hidden = true;
     lock(false);
+    if (opts.gesture && !opts.silent) window.DRSound?.play('settle', { delayOkMs: 120 });
     hideT = setTimeout(() => { root.hidden = true; }, 320);
     if (opener) opener.setAttribute('aria-expanded', 'false');
     const back = [opener, barAsk(), doc.querySelector('.menu-btn')].find(shown);
@@ -526,20 +535,34 @@
   }
   // "Already a client?": the returning-client panel takes over. Pressing the gold key works whether js/returning.js is
   // there yet or not (the loader in js/site.js holds the press until it is).
-  function note() {
+  function note(gesture) {
     track('note');
-    close();
+    close({ silent: true });
     const key = [...doc.querySelectorAll('.site-header [data-rc-open]'), ...doc.querySelectorAll('[data-rc-open]')].find(shown) || doc.querySelector('[data-rc-open]');
-    if (key) key.click();
+    if (!key) return;
+    // Removing inert resumes the audio context asynchronously. Give it a frame
+    // before the next panel locks the page again. Never block navigation on audio.
+    const deadline = performance.now() + 120;
+    function handoff() {
+      const state = gesture && window.DRSound?.getState?.();
+      if (state?.enabled && state.contextState === 'suspended' && performance.now() < deadline) {
+        setTimeout(handoff, 12);
+        return;
+      }
+      if (window.DRRC?.fromAsk) window.DRRC.fromAsk(key, gesture);
+      else if (window.DRRC?.open) window.DRRC.open(key, { gesture });
+      else key.click();
+    }
+    handoff();
   }
 
   doc.addEventListener('keydown', (e) => {
     if (!isOpen) {
       const k = e.key === ' ' && e.target.closest ? e.target.closest('[data-ask-open]') : null;
-      if (k) { e.preventDefault(); open(k); }
+      if (k) { e.preventDefault(); open(k, { gesture: e.isTrusted }); }
       return;
     }
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close({ gesture: e.isTrusted }); return; }
     if (e.key === 'Tab') {
       const f = [...panel.querySelectorAll('a[href], button, textarea, .aq-log')].filter(shown);
       const a = doc.activeElement, inside = panel.contains(a);
@@ -555,7 +578,7 @@
     const k = e.target.closest ? e.target.closest('[data-ask-open]') : null;
     if (!k || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
-    open(k);
+    open(k, { gesture: e.isTrusted });
   });
   window.addEventListener('resize', fit);
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); window.visualViewport.addEventListener('scroll', fit); }
@@ -564,5 +587,9 @@
 
   api.open = open;
   api.close = close;
-  if (api.held) { const k = api.held; api.held = null; open(k); }
+  if (api.held) {
+    const k = api.held, gesture = api._heldGesture === true;
+    api.held = null; api.heldGesture = api._heldGesture = false;
+    open(k, { gesture });
+  }
 })();

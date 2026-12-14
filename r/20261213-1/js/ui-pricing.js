@@ -1,7 +1,7 @@
 // js/ui-pricing.js: Pricing's HTML state (DESIGN-R3 2). Classic script, works without WebGL. State { level, view }.
 // Beats: 'before', a level, 'play-<level>'. Owns window.__dr; the only thing that dispatches dr:beat.
 (() => {
-  const BASE = ((document.currentScript && document.currentScript.src) || (document.querySelector('script[src*="/js/"]') && document.querySelector('script[src*="/js/"]').src) || 'https://duetright.github.io/3d-site/r/20261213-1/js/site.js?v=648f796b').replace(/\/js\/[^/]+(?:\?.*)?$/, '/');
+  const BASE = ((document.currentScript && document.currentScript.src) || (document.querySelector('script[src*="/js/"]') && document.querySelector('script[src*="/js/"]').src) || 'https://duetright.github.io/3d-site/r/20261213-1/js/site.js?v=2c6a2f3a').replace(/\/js\/[^/]+(?:\?.*)?$/, '/');
   const sec = document.querySelector('.selector'), tl = sec.querySelector('[data-v2-tabs]'), tabs = DR.tabs(tl);
   const LV = ['walkin', 'curbless', 'full', 'upscale'];
   const beats = ['before', ...LV, ...LV.map((l) => 'play-' + l)];
