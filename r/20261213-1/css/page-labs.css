@@ -360,3 +360,54 @@
   .page-labs .labs-tracker { grid-template-columns: 1fr; }
   .page-labs .labs-proof { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- 9-card rack grid & DuetRight Studios 5-bench showcase ---------- */
+.page-labs .labs-sec,
+.page-labs .labs-studios { scroll-margin-top: 92px; }
+.page-labs .labs-grid.is-rack { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+
+.page-labs .labs-studios { margin-top: 42px; padding-top: 34px; border-top: 1px solid var(--hair); }
+.page-labs .labs-studios-head { max-width: 46em; margin-bottom: 20px; }
+.page-labs .labs-studios-head .eyebrow { color: var(--teal-dark); }
+.page-labs .labs-studios-head h3 { font-size: clamp(22px, 2.5vw, 30px); line-height: 1.2; margin: 4px 0 8px; }
+.page-labs .labs-studios-head p { font-size: 16.5px; line-height: 1.55; color: var(--char); margin: 0; }
+.page-labs .labs-studios-grid {
+  display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  margin: 0; padding: 0; list-style: none;
+}
+.page-labs .labs-studio-index {
+  font: 700 12px/1.3 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--teal-dark);
+}
+.page-labs .labs-studio-card h4 { font-size: 18px; line-height: 1.25; margin: 2px 0; color: var(--ink); }
+.page-labs .labs-studio-rig { font-size: 13.5px; font-weight: 600; color: var(--teal-dark); margin: 0 0 4px; }
+.page-labs .labs-studio-lines {
+  list-style: none; margin: 6px 0 0; padding: 10px 0 0; border-top: 1px solid var(--hair);
+  display: grid; gap: 6px; font-size: 14px; line-height: 1.45; color: var(--char);
+}
+.page-labs .labs-studio-lines strong { color: var(--ink); font-weight: 600; }
+.page-labs .labs-studios-foot {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 10px 24px; margin-top: 16px;
+}
+.page-labs .labs-studios-foot .labs-fine { margin: 0; }
+
+/* ---------- secondary SO-101 robot arm interactive playground ---------- */
+.page-labs .labs-arm-playground {
+  background: var(--paper); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+}
+.page-labs .labs-arm-frame-wrap {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 460px; max-height: 680px;
+  border-radius: 20px; overflow: hidden; border: 1px solid var(--hair);
+  background: var(--cream); box-shadow: 0 12px 30px rgba(24, 30, 34, .08);
+}
+.page-labs .labs-arm-iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+.page-labs .labs-arm-foot {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 12px 24px; margin-top: 14px;
+}
+.page-labs .labs-arm-foot .labs-fine { margin: 0; }
+
+@media (max-width: 760px) {
+  .page-labs .labs-arm-frame-wrap { aspect-ratio: auto; height: 740px; min-height: 700px; max-height: 820px; border-radius: 16px; }
+  .page-labs .labs-arm-foot { flex-direction: column; gap: 6px; }
+}

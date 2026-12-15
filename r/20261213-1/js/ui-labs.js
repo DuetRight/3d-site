@@ -242,5 +242,299 @@
   const h0 = fromHash();
   if (h0 && h0 !== beats[0]) requestAnimationFrame(() => go(h0, { snap: true }));
   window.addEventListener('hashchange', () => { const h = fromHash(); if (h && h !== cur) go(h, { snap: true }); });
+
+  // Hydrate Studio benches, AltMill MK2, updated dates and the secondary SO-101 arm embed when older static HTML is active.
+  const ARM_EMBED_URL = 'https://duetright-labs.netlify.app/arm-embed.html';
+  const LABS_WEB_URL = 'https://duetright-labs.netlify.app/';
+  const LABS_BENCH_URL = 'https://duetright-labs.netlify.app/bench#studios';
+
+  const makeNode = (tag, attrs, children) => {
+    const el = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v == null) continue;
+        if (k === 'className') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else el.setAttribute(k, String(v));
+      }
+    }
+    if (children) {
+      for (const child of children) {
+        if (child != null) el.append(typeof child === 'string' ? document.createTextNode(child) : child);
+      }
+    }
+    return el;
+  };
+
+  const BENCH_ADDITIONS = [
+    {
+      tag: 'On hand',
+      title: '55W Laser Engraver',
+      desc: 'Custom engraving on coated drinkware, layered wood and acrylic signs, slate pet portraits, coasters and gift sets.',
+    },
+    {
+      tag: 'On hand',
+      title: 'eufyMake E1 UV Printer',
+      desc: 'Raised-ink flatbed UV printer for portraits on wood, acrylic art and custom shop objects.',
+    },
+    {
+      tag: 'On hand',
+      title: 'Canon imagePROGRAF PRO-310',
+      desc: 'Fine-art printer up to 13" \u00d7 19" for photographs, artist editions and framing runs.',
+    },
+    {
+      tag: 'Ordered Nov 2026',
+      tagClass: 'labs-tag is-tracked',
+      altmill: true,
+      title: 'Sienci AltMill MK2 4\u00d74 + 2.2 kW ATC',
+      desc: '49" \u00d7 49" closed-loop auto-squaring CNC router with 12-tool rack (spindle est. early January 2027; not cutting yet).',
+    },
+  ];
+
+  const STUDIO_BENCHES = [
+    {
+      index: 'Bench 01 / 05',
+      title: '3D printing',
+      rig: 'Bambu Lab P1S & H3C',
+      lines: [
+        ['Architectural maquettes', 'Scale bathroom layouts, room models and tileable mockups'],
+        ['Home objects & made to fit', 'Custom trays, brackets, organizers and vanity inserts'],
+        ['Prototypes', 'Gripper fingers, shop jigs and test fixtures'],
+      ],
+    },
+    {
+      index: 'Bench 02 / 05',
+      title: 'Laser engraving',
+      rig: '55W Laser Engraver',
+      lines: [
+        ['Drinkware', 'Coated stainless tumblers, flasks and shop gifts'],
+        ['Wood & acrylic', 'Custom signs, ornaments, tags and inlays'],
+        ['Slate & gift sets', 'Coasters, boards and numbered editions'],
+      ],
+    },
+    {
+      index: 'Bench 03 / 05',
+      title: 'CNC woodworking',
+      rig: 'Sienci AltMill MK2 4\u00d74 + 2.2 kW ATC (ordered Nov 2026)',
+      lines: [
+        ['Signs', 'Carved hardwood house and studio plaques (spindle est. early Jan 2027)'],
+        ['Relief maps', 'Layered topographic timber and terrain studies'],
+        ['Built for a space', 'Custom trays, drawer inserts and layout templates'],
+      ],
+    },
+    {
+      index: 'Bench 04 / 05',
+      title: 'Textured UV prints',
+      rig: 'eufyMake E1 UV Printer',
+      lines: [
+        ['Portraits on wood', 'Layered matte and gloss relief directly on timber'],
+        ['Acrylic art', 'Edge-to-edge architectural studies and shop plaques'],
+        ['Custom objects', 'Raised-texture badges and sample boards'],
+      ],
+    },
+    {
+      index: 'Bench 05 / 05',
+      title: 'Fine art prints',
+      rig: 'Canon imagePROGRAF PRO-310',
+      lines: [
+        ['Photographs', 'Archival matte and baryta prints up to 13" \u00d7 19"'],
+        ['Artist editions', 'Numbered architectural and studio print series'],
+        ['Framing', 'Mounted and matted editions ready for installation'],
+      ],
+    },
+  ];
+
+  const updateDatesAndMakeBeat = () => {
+    for (const t of document.querySelectorAll('.page-labs .labs-updated time, .page-labs #labs-status time')) {
+      if (t.getAttribute('datetime') !== '2026-12-15') {
+        t.setAttribute('datetime', '2026-12-15');
+        t.textContent = 'December 15, 2026';
+      }
+    }
+    const makeCard = document.querySelector('#make .beat-card');
+    if (makeCard && makeCard.getAttribute('data-labs-studios') !== '1') {
+      makeCard.setAttribute('data-labs-studios', '1');
+      const lead = makeCard.querySelector('p:not(.labs-note):not(.more-link)');
+      if (lead) {
+        lead.textContent = 'We draw parts in Autodesk Fusion with AI help and print brackets, jigs and custom shop objects on Bambu Lab P1S and H3C printers, alongside our 55W laser, eufyMake E1 UV printer and Canon PRO-310.';
+      }
+      const note = makeCard.querySelector('p.labs-note');
+      if (note) {
+        note.replaceChildren(
+          makeNode('b', { text: 'On order & backed (not cutting yet):' }),
+          ' our Sienci AltMill MK2 4\u00d74 with a 2.2 kW ATC spindle (ordered November 2026; spindle and 12-tool rack estimated early January 2027) and the InfiMaker K1 5-axis CNC we backed on Kickstarter (estimated February 2027).'
+        );
+      }
+    }
+  };
+
+  const ensureArmPlayground = () => {
+    if (document.getElementById('labs-arm-playground')) return;
+    const anchor = document.getElementById('labs-physical');
+    const main = document.getElementById('main') || document.querySelector('.page-labs');
+    if (!anchor && !main) return;
+    const sec = makeNode('section', {
+      className: 'section tight labs-sec labs-arm-playground',
+      id: 'labs-arm-playground',
+      'aria-labelledby': 'labs-arm-h',
+    }, [
+      makeNode('div', { className: 'wrap' }, [
+        makeNode('div', { className: 'labs-head' }, [
+          makeNode('span', { className: 'eyebrow', text: 'Interactive 3D' }),
+          makeNode('h2', { id: 'labs-arm-h', text: 'Play with the SO-101 arm on our bench' }),
+          makeNode('p', { text: 'Drag the 3D bench to orbit, switch between Live 3D and Blender Cycles 4K, test Tasks (Cap pickup, Pen trace, Kitting, Safety zone), or test the simulated E-STOP.' }),
+        ]),
+        makeNode('div', { className: 'labs-arm-frame-wrap' }, [
+          makeNode('iframe', {
+            className: 'labs-arm-iframe',
+            id: 'labs-arm-iframe',
+            src: ARM_EMBED_URL,
+            title: 'Interactive 3D SO-101 robot arm on our Seattle bench',
+            loading: 'lazy',
+            allow: 'fullscreen',
+          }),
+        ]),
+        makeNode('div', { className: 'labs-arm-foot' }, [
+          makeNode('p', { className: 'labs-fine', text: 'Same hardware rack shown inside the full DuetRight Labs workcell.' }),
+          makeNode('a', { className: 'text-link', href: LABS_WEB_URL, rel: 'noopener', text: 'Open full Labs workcell' }),
+        ]),
+      ]),
+    ]);
+    if (anchor) anchor.insertAdjacentElement('afterend', sec);
+    else main.append(sec);
+  };
+
+  const buildStudioCard = (bench) => makeNode('li', { className: 'labs-card labs-studio-card' }, [
+    makeNode('span', { className: 'labs-studio-index', text: bench.index }),
+    makeNode('h4', { text: bench.title }),
+    makeNode('p', { className: 'labs-studio-rig', text: bench.rig }),
+    makeNode('ul', { className: 'labs-studio-lines' }, bench.lines.map(([label, detail]) => makeNode('li', null, [
+      makeNode('strong', { text: label }),
+      ' \u2014 ' + detail,
+    ]))),
+  ]);
+
+  const ensureBenchStudiosAndCnc = () => {
+    const benchSec = document.getElementById('labs-bench');
+    if (!benchSec) return;
+    const grid = benchSec.querySelector('ul.labs-grid');
+    if (grid && !grid.querySelector('[data-labs-altmill="1"]')) {
+      grid.classList.remove('five');
+      grid.classList.add('is-rack');
+      let infimakerCard = null;
+      for (const li of grid.querySelectorAll('li.labs-card')) {
+        const h3 = li.querySelector('h3');
+        if (!h3) continue;
+        if (h3.textContent.trim() === 'Bambu Lab P1S') {
+          h3.textContent = 'Bambu Lab P1S & H3C';
+          const p = li.querySelector('p');
+          if (p) p.textContent = 'Enclosed 3D printers for brackets, grippers, architectural maquettes and home objects made to fit.';
+        } else if (h3.textContent.trim() === 'InfiMaker K1') {
+          infimakerCard = li;
+        }
+      }
+      for (const item of BENCH_ADDITIONS) {
+        const card = makeNode('li', {
+          className: 'labs-card',
+          'data-labs-altmill': item.altmill ? '1' : null,
+        }, [
+          makeNode('span', { className: item.tagClass || 'labs-tag', text: item.tag }),
+          makeNode('h3', { text: item.title }),
+          makeNode('p', { text: item.desc }),
+        ]);
+        if (infimakerCard) infimakerCard.before(card);
+        else grid.append(card);
+      }
+    }
+
+    const wrap = benchSec.querySelector('.wrap');
+    if (wrap && !wrap.querySelector('[data-labs-studios="1"]')) {
+      const studiosBlock = makeNode('div', {
+        className: 'labs-studios',
+        id: 'labs-studios',
+        'data-labs-studios': '1',
+      }, [
+        makeNode('div', { className: 'labs-studios-head' }, [
+          makeNode('span', { className: 'eyebrow', text: 'DuetRight Studios' }),
+          makeNode('h3', { text: 'Made-to-order shop work across five studio benches' }),
+          makeNode('p', { text: 'Alongside our Seattle bathroom renovations, DuetRight Studios runs five digital fabrication benches \u2014 custom home objects, signage, textured prints and framing built to order in West Seattle.' }),
+        ]),
+        makeNode('ul', { className: 'labs-studios-grid' }, STUDIO_BENCHES.map(buildStudioCard)),
+        makeNode('div', { className: 'labs-studios-foot' }, [
+          makeNode('p', { className: 'labs-fine', text: 'Every studio bench shares the same West Seattle hardware rack logged here.' }),
+          makeNode('a', { className: 'text-link', href: LABS_BENCH_URL, rel: 'noopener', text: 'See full Studio bench notes' }),
+        ]),
+      ]);
+      const cncHeading = document.getElementById('labs-cnc-h');
+      if (cncHeading) cncHeading.before(studiosBlock);
+      else wrap.append(studiosBlock);
+    }
+
+    const table = benchSec.querySelector('table.labs-table');
+    const tbody = table?.querySelector('tbody');
+    if (table && tbody && !tbody.querySelector('[data-labs-altmill="1"]')) {
+      const cap = table.querySelector('caption');
+      if (cap) cap.textContent = 'Five CNC machines on our bench and compared in 2026';
+      const altRow = makeNode('tr', { className: 'is-ours', 'data-labs-altmill': '1' }, [
+        makeNode('th', { scope: 'row', text: 'Sienci AltMill MK2 4\u00d74 + 2.2 kW ATC' }),
+        makeNode('td', { text: '3 (49" \u00d7 49")' }),
+        makeNode('td', { text: 'About $6,500 (machine + 2.2 kW ATC)' }),
+        makeNode('td', { text: 'Closed-loop shop router, auto-squaring' }),
+        makeNode('td', { text: 'Ordered November 2026 for DuetRight Studios woodworking. ATC spindle, 12-tool rack and dust shoe estimated early January 2027; not cutting yet.' }),
+      ]);
+      tbody.prepend(altRow);
+      const fine = benchSec.querySelector('.labs-table-hint + .labs-fine') || benchSec.querySelector('.labs-fine');
+      if (fine) {
+        fine.textContent = 'Prices reflect maker quotes and retail pricing verified in late 2026, and can change. A Kickstarter pledge isn\'t a store purchase, and delivery dates can slip. Neither the Sienci AltMill MK2 4\u00d74 (ordered November 2026; ATC spindle estimated early January 2027) nor the InfiMaker K1 (estimated February 2027) is cutting parts yet. We\'re not affiliated with Sienci Labs, InfiMaker, Makera, Carbide 3D, Bambu Lab, eufyMake, Canon or Autodesk.';
+      }
+    }
+  };
+
+  const bindArmIframeSound = () => {
+    const iframe = document.getElementById('labs-arm-iframe');
+    if (!iframe) return;
+    let targetOrigin = 'https://duetright-labs.netlify.app';
+    try { targetOrigin = new URL(iframe.src, location.href).origin; } catch {}
+    const pushSoundState = () => {
+      if (!iframe.contentWindow) return;
+      const toggle = document.querySelector('[data-sfx-toggle]');
+      const muted = window.DRSound ? Boolean(window.DRSound.isMuted()) : toggle?.getAttribute('aria-pressed') !== 'true';
+      try {
+        iframe.contentWindow.postMessage({ type: 'dr-sound-state', muted, enabled: !muted }, targetOrigin);
+      } catch {}
+    };
+    iframe.addEventListener('load', pushSoundState);
+    const watchToggle = (btn) => {
+      if (!btn || btn.dataset.labsSoundBound === '1') return;
+      btn.dataset.labsSoundBound = '1';
+      new MutationObserver(pushSoundState).observe(btn, { attributes: true, attributeFilter: ['aria-pressed'] });
+    };
+    const initialBtn = document.querySelector('[data-sfx-toggle]');
+    if (initialBtn) {
+      watchToggle(initialBtn);
+    } else if (typeof MutationObserver === 'function') {
+      const mo = new MutationObserver(() => {
+        const btn = document.querySelector('[data-sfx-toggle]');
+        if (btn) {
+          watchToggle(btn);
+          pushSoundState();
+          mo.disconnect();
+        }
+      });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'dr-sound' || e.key === null) pushSoundState();
+    });
+  };
+
+  const hydrateLabsExtras = () => {
+    updateDatesAndMakeBeat();
+    ensureArmPlayground();
+    ensureBenchStudiosAndCnc();
+    bindArmIframeSound();
+  };
+
+  hydrateLabsExtras();
   paint();
 })();
