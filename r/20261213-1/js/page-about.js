@@ -15,8 +15,8 @@ import { wash, surface, glass, setWash, seedWash, decal, U, watercolorize } from
 import { pnwWorld, mergeParts, T } from './world.js?v=5619d29e';
 import { cedarPlanter, waterproofSample, trackCraft } from './craft-props.js?v=0eb14605';
 
-const miniMod = await import('./minis.js?v=754e810c').catch((e) => (console.warn('[dr] minis missing', e), null));
-const homeMod = await import('./home-base.js?v=95baacd4').catch((e) => (console.warn('[dr] van missing', e), null));
+const miniMod = await import('./minis.js?v=9cb48a83').catch((e) => (console.warn('[dr] minis missing', e), null));
+const homeMod = await import('./home-base.js?v=4bee2b65').catch((e) => (console.warn('[dr] van missing', e), null));
 
 const section = document.querySelector('[data-v2-story]');
 const stageEl = section.querySelector('.stage');

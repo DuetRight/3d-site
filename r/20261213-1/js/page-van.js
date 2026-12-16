@@ -286,7 +286,7 @@ else bootNpr(canvas, () => {
   }
   // a jump in the numbers (a snap, the clock back at 0): they are where those numbers put them, now
   const crewNow = () => { crewLand = true; crewStep(0); };
-  const crewReady = world.ready.then((v) => import('./minis.js?v=754e810c').then((m) => {
+  const crewReady = world.ready.then((v) => import('./minis.js?v=9cb48a83').then((m) => {
     if (stage.disposed) return;
     crew = ['angelo', 'stan'].map((who) => {
       const fig = m.makeMini(who, { pose: 'stand', tall: true });

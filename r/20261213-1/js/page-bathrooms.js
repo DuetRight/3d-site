@@ -9,7 +9,7 @@ import { pnwWorld, mergeParts, T } from './world.js?v=5619d29e';
 import { MAT, toilet } from './bath-parts.js?v=6c43c4c7';
 
 const kitMod = await import('./shower-kit.js?v=f1312d0d').catch((e) => (console.warn('[dr] shower-kit missing', e), null));
-const miniMod = await import('./minis.js?v=754e810c').catch((e) => (console.warn('[dr] minis missing', e), null));
+const miniMod = await import('./minis.js?v=9cb48a83').catch((e) => (console.warn('[dr] minis missing', e), null));
 
 const section = document.querySelector('.selector');
 const stageEl = section.querySelector('.stage');

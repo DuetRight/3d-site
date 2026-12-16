@@ -19,7 +19,7 @@ import { THREE, ease, motionOK, clamp, lerp } from './kit.js?v=5ce0975c';
 import { NprStage, CameraRig, lookAround, bootNpr } from './npr-stage.js?v=a181e268';
 import { wash, surface, glass, glowDecal, setWash, seedWash, addHull, U } from './npr.js?v=3e922e6c';
 import { pnwWorld, mergeParts, T } from './world.js?v=5619d29e';
-import { makeMini, addMinis } from './minis.js?v=754e810c';
+import { makeMini, addMinis } from './minis.js?v=9cb48a83';
 
 const section = document.querySelector('[data-v2-story]') || document.querySelector('.labs-story');
 const stageEl = section ? section.querySelector('.stage') : null;

@@ -9,9 +9,9 @@ import { pnwWorld, mergeParts, T } from './world.js?v=5619d29e';
 import { addShowerCraft, cedarPlanter, floatingVanity, towelWarmer, trackCraft } from './craft-props.js?v=0eb14605';
 import { MAT, oldVanity, oldMirrorAndLights, toilet } from './bath-parts.js?v=6c43c4c7';
 
-import('./minis.js?v=754e810c').catch(() => {});   // M23: the figures load alongside the shower kit; the await below reuses this load
+import('./minis.js?v=9cb48a83').catch(() => {});   // M23: the figures load alongside the shower kit; the await below reuses this load
 const kitMod = await import('./shower-kit.js?v=f1312d0d').catch((e) => (console.warn('[dr] shower-kit missing', e), null));
-const miniMod = await import('./minis.js?v=754e810c').catch((e) => (console.warn('[dr] minis missing', e), null));
+const miniMod = await import('./minis.js?v=9cb48a83').catch((e) => (console.warn('[dr] minis missing', e), null));
 
 const section = document.querySelector('[data-v2-story]');
 const stageEl = section.querySelector('.stage');

@@ -3,7 +3,7 @@
 // Kit: js/minis.js. Notes: v2/notes/minis-kit.md.
 import { THREE, clamp } from './kit.js?v=5ce0975c';
 import { surface, setWash } from './npr.js?v=3e922e6c';
-import { makeMini, makeDog, makeProp, addMinis, POSES, PROPS } from './minis.js?v=754e810c';
+import { makeMini, makeDog, makeProp, addMinis, POSES, PROPS } from './minis.js?v=9cb48a83';
 
 const rad = (d) => (d * Math.PI) / 180;
 const NAMES = {

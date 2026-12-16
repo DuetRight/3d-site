@@ -7,7 +7,7 @@ import { wash, surface, glass, glowDecal, setWash, seedWash, U } from './npr.js?
 import { pnwWorld, mergeParts, T } from './world.js?v=5619d29e';
 import { cedarPlanter, linearDrain, waterproofSample, trackCraft } from './craft-props.js?v=0eb14605';
 
-const miniMod = await import('./minis.js?v=754e810c').catch((e) => (console.warn('[dr] minis missing', e), null));
+const miniMod = await import('./minis.js?v=9cb48a83').catch((e) => (console.warn('[dr] minis missing', e), null));
 
 const section = document.querySelector('.selector');
 const stageEl = section.querySelector('.stage');

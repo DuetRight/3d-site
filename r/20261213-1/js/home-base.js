@@ -44,7 +44,7 @@ function decal(tex, w, h) {
 
 const glass = () => M(0x2f3a40, { r: 0.12, m: 0.4, envI: 1.2 });
 
-// ---------- the van (BrightDrop-style electric van, dark grey) ----------
+// ---------- the van (BrightDrop-style electric van, DuetRight charcoal wrap) ----------
 export function buildVan(onTexture) {
   const g = new THREE.Group();
   const L = 6.0, W = 2.1;
@@ -56,7 +56,9 @@ export function buildVan(onTexture) {
   s.lineTo(6.02, 0.55); s.quadraticCurveTo(6.0, 0.42, 5.85, 0.42); s.closePath();
   const geo = new THREE.ExtrudeGeometry(s, { depth: W, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 3, curveSegments: 6 });
   geo.translate(-L / 2, 0, -W / 2);
-  g.add(mesh(geo, M(0x7d8084, { r: 0.38, m: 0.1 })));
+  g.add(mesh(geo, M(0x31383b, { r: 0.72, m: 0.08 })));
+  g.add(mesh(rbox(4.85, 0.075, W + 0.135, 0.015), M(0x037887, { r: 0.55, m: 0.08 }), -0.45, 1.06, 0));
+  g.add(mesh(rbox(4.2, 0.07, 1.66, 0.02), M(0x1f2426, { r: 0.78 }), -0.62, 2.71, 0));
   // windshield on the sloped nose
   const ws = new THREE.Mesh(new THREE.PlaneGeometry(1.02, W - 0.3), glass());
   const X = new THREE.Vector3(-0.593, 0.805, 0), Y = new THREE.Vector3(0, 0, 1), Z = new THREE.Vector3(0.805, 0.593, 0);
@@ -87,10 +89,10 @@ export function buildVan(onTexture) {
 // ---------- the office ----------
 function sidingTex() {
   return canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#2f3133'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#282d30'; g.fillRect(0, 0, w, h);
     for (let x = 0; x < w; x += 21) {
       g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(x, 0, 4, h);
-      g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + 4, 0, 2, h);
+      g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x + 4, 0, 2, h);
     }
   }, { repeat: [1.6, 1] });
 }
@@ -98,9 +100,9 @@ function sidingTex() {
 function office(onTexture) {
   const g = new THREE.Group();
   const W = 6.0, D = 4.2, F = 0.75, Hb = 2.75, rise = 0.4;
-  const siding = M(0xffffff, { r: 0.85, map: sidingTex() });
-  const dark = M(0x232527, { r: 0.8 }), white = M(0xf3efe7, { r: 0.55 }), wood = M(0xb7804a, { r: 0.75 });
-  g.add(mesh(new THREE.BoxGeometry(W - 0.12, F, D - 0.12), M(0x26282a, { r: 0.9 }), 0, F / 2, 0));
+  const siding = M(0xffffff, { r: 0.9, map: sidingTex() });
+  const dark = M(0x232527, { r: 0.85 }), white = M(0xf7f3ea, { r: 0.82 }), wood = M(0xc28a58, { r: 0.85 });
+  g.add(mesh(new THREE.BoxGeometry(W - 0.12, F, D - 0.12), M(0x26282a, { r: 0.92 }), 0, F / 2, 0));
   g.add(mesh(new THREE.BoxGeometry(W, Hb, D), siding, 0, F + Hb / 2, 0));
   const wedge = new THREE.Shape(); wedge.moveTo(-D / 2, 0); wedge.lineTo(D / 2, 0); wedge.lineTo(D / 2, rise); wedge.closePath();
   const wg = new THREE.ExtrudeGeometry(wedge, { depth: W, bevelEnabled: false });
@@ -130,7 +132,7 @@ function office(onTexture) {
   const sign = decal(logoTexture(onTexture), 3.0, 0.79);
   sign.position.set(0.95, F + 2.72, front + 0.03);
   g.add(sign);
-  g.add(mesh(rbox(0.36, 0.26, 0.16, 0.03), M(0x8a5a32, { r: 0.6 }), dx + 0.95, F + 1.05, front + 0.09));
+  g.add(mesh(rbox(0.36, 0.26, 0.16, 0.03), M(0x037887, { r: 0.65 }), dx + 0.95, F + 1.05, front + 0.09));
   // three wooden steps and a railing up to the door
   for (let i = 0; i < 3; i++) {
     const depth = 0.32 * (3 - i);
@@ -152,10 +154,10 @@ function office(onTexture) {
 // ---------- people and dogs ----------
 // The approved home-base figure. Extra options are only used by the ?team=4 option (Austin, Mariia):
 // shirt colour, a beard, long hair and a hand-held phone; the approved two are built exactly as before.
-function person({ curly, holding, shirtColor = 0x1f2123, pantsColor = 0xb48f5c, hairColor = HAIR, skinColor = SKIN, beard, long, phone, logo = true }) {
+function person({ curly, holding, shirtColor = 0x26292c, pantsColor = 0xb48f5c, hairColor = HAIR, skinColor = SKIN, beard, long, phone, logo = true }) {
   const g = new THREE.Group();
-  const shirt = M(shirtColor, { r: 0.85 }), pants = M(pantsColor, { r: 0.85 }), boot = M(0x4e3322, { r: 0.7 });
-  const skin = M(skinColor, { r: 0.7 }), hair = M(hairColor, { r: 0.95 });
+  const shirt = M(shirtColor, { r: 0.92 }), pants = M(pantsColor, { r: 0.92 }), boot = M(0x4e3322, { r: 0.88 });
+  const skin = M(skinColor, { r: 0.85 }), hair = M(hairColor, { r: 0.95 });
   for (const sx of [-0.11, 0.11]) {
     g.add(mesh(rbox(0.15, 0.14, 0.3, 0.05), boot, sx, 0.07, 0.04));
     g.add(mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.82, 12), pants, sx, 0.55, 0));
@@ -174,6 +176,7 @@ function person({ curly, holding, shirtColor = 0x1f2123, pantsColor = 0xb48f5c, 
   g.add(mesh(new THREE.CylinderGeometry(0.06, 0.065, 0.12, 10), skin, 0, 1.6, 0));
   const head = mesh(new THREE.SphereGeometry(0.12, 20, 16), skin, 0, 1.75, 0.01); head.scale.y = 1.1; g.add(head);
   for (const ex of [-0.042, 0.042]) g.add(mesh(new THREE.SphereGeometry(0.012, 8, 6), M(0x1a1412, { r: 0.4 }), ex, 1.77, 0.118, false, false));
+  g.add(mesh(new THREE.TorusGeometry(0.022, 0.0045, 4, 8, Math.PI * 0.65).rotateZ(-Math.PI / 2 - Math.PI * 0.325), M(0x1a1412, { r: 0.6 }), 0, 1.738, 0.124, false, false));
   if (curly) {
     const r = (a, b) => a + rand() * (b - a);
     for (let i = 0; i < 22; i++) {

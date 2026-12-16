@@ -9,7 +9,7 @@ import {
 } from './kit.js?v=5ce0975c';
 import { makeIcons } from './process-icons.js?v=fee72587';
 import { addProcessCraft } from './page-process.js?v=5b0fc0c3';
-import { buildHomeBase, buildVan, mergeStatic } from './home-base.js?v=95baacd4';
+import { buildHomeBase, buildVan, mergeStatic } from './home-base.js?v=4bee2b65';
 
 const section = document.querySelector('[data-stage="route"]');
 const canvas = section && section.querySelector('canvas');
@@ -233,7 +233,25 @@ async function init(data, hImg, mapImg) {
   // a lost GPU context (E9) leaves a blank stage: show the static route picture instead, as without WebGL
   // (kept after a restore too: three.js does not re-upload this scene's textures, so the picture is the safe twin)
   canvas.addEventListener('webglcontextlost', () => { section.classList.add('ctx-lost'); }, false);
-  scene.fog = new THREE.Fog(FINISH ? 0xfbf7ef : 0xf4efe6, 400, 800);
+  scene.fog = new THREE.Fog(FINISH ? 0xfffdfa : 0xf4efe6, 400, 800);
+  const inkLineMat = new THREE.LineBasicMaterial({ color: 0x2c2b2e, transparent: true, opacity: 0.42 });
+  const addInkEdges = (root, threshold = 26) => {
+    const targets = [];
+    root.traverse((o) => {
+      if (!o.isMesh || o.userData.noInk || o.material?.transparent || o.geometry?.type === 'PlaneGeometry' || o.geometry?.type === 'CircleGeometry') return;
+      targets.push(o);
+    });
+    for (const o of targets) {
+      const eg = new THREE.EdgesGeometry(o.geometry, threshold);
+      if (eg.attributes.position && eg.attributes.position.count > 0) {
+        const lines = new THREE.LineSegments(eg, inkLineMat);
+        lines.renderOrder = (o.renderOrder || 0) + 1;
+        o.add(lines);
+      } else {
+        eg.dispose();
+      }
+    }
+  };
 
   // ---------- the drawn map: watercolor washes on a relief of the peninsula ----------
   // the painting was requested in boot(), with the data; the stage stays hidden until it is in (or failed)
@@ -425,16 +443,16 @@ async function init(data, hImg, mapImg) {
   // ---------- trees (instanced low-poly firs in the parks and greenbelts) ----------
   {
     const parts = hi ? [
-      [new THREE.CylinderGeometry(0.04, 0.06, 0.3, 5, 1, true).translate(0, 0.15, 0), 0x7a5c44],
-      [new THREE.ConeGeometry(0.27, 0.62, 6, 1, true).translate(0, 0.52, 0), 0x5f7f6c],
-      [new THREE.ConeGeometry(0.19, 0.48, 6, 1, true).translate(0, 0.88, 0), 0x6a8a72],
-    ] : [[new THREE.ConeGeometry(0.25, 1.05, 6, 1, true).translate(0, 0.62, 0), 0x628270]];   // W5: one cone, 6 triangles
+      [new THREE.CylinderGeometry(0.04, 0.06, 0.3, 5, 1, true).translate(0, 0.15, 0), 0x755942],
+      [new THREE.ConeGeometry(0.27, 0.62, 6, 1, true).translate(0, 0.52, 0), 0x4b6b5c],
+      [new THREE.ConeGeometry(0.19, 0.48, 6, 1, true).translate(0, 0.88, 0), 0x5b7c68],
+    ] : [[new THREE.ConeGeometry(0.25, 1.05, 6, 1, true).translate(0, 0.62, 0), 0x527362]];   // W5: one cone, 6 triangles
     const geo = mergeColored(parts);
     const all = data.trees;
     const keep = hi ? 1 : lo ? 0.2 : 0.25;
     const idx = [];
     for (let k = 0; k < all.length; k += 3) if (rand() < keep && clearOfHome(all[k], all[k + 1])) idx.push(k);
-    const inst = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, flatShading: true }), idx.length);
+    const inst = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, flatShading: true }), idx.length);
     const m4 = new THREE.Matrix4(), qn = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), cc = new THREE.Color();
     const up = new THREE.Vector3(0, 1, 0);
     idx.forEach((k, i) => {
@@ -453,8 +471,8 @@ async function init(data, hImg, mapImg) {
     const keep = hi ? 1 : lo ? 0.22 : 0.3;
     const idx = [];
     for (let k = 0; k < all.length; k += 7) if (rand() < keep && clearOfHome(all[k], all[k + 1])) idx.push(k);
-    const palette = ['#f1e9da', '#e8dcc6', '#dfe5dc', '#efe3d0', '#e3d2bc', '#ead8c8', '#d6e1de', '#e7d7bf', '#d9c9b1', '#cfdcd8', '#efe6d8'].map((h) => new THREE.Color(h));
-    const inst = new THREE.InstancedMesh(hi ? softBlockGeometry() : plainBlockGeometry(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), idx.length);
+    const palette = ['#f4ede0', '#eae0cd', '#dee6df', '#f1e6d4', '#e4d5c0', '#d7e3e0', '#ece4d6', '#d4e0dc', '#e9dcc7', '#f6f1e6', '#d9d0c1'].map((h) => new THREE.Color(h));
+    const inst = new THREE.InstancedMesh(hi ? softBlockGeometry() : plainBlockGeometry(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.93 }), idx.length);
     const m4 = new THREE.Matrix4(), qn = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
     const up = new THREE.Vector3(0, 1, 0);
     idx.forEach((k, i) => {
@@ -471,10 +489,10 @@ async function init(data, hImg, mapImg) {
   // ---------- the twelve stops ----------
   const builders = makeIcons(() => stage.invalidate());
   addProcessCraft(builders);
-  const paperM = M(0xfbf7ef, { r: 0.6 }), postM = M(0x3d4a4c, { r: 0.5 });
+  const paperM = M(0xfffdfa, { r: 0.88 }), postM = M(0x3d4a4c, { r: 0.72 });
   const sprites = [];
   // the discs, posts and soft shadows never move: one group for all twelve, merged below (fewer draw calls)
-  const stopBase = new THREE.Group(), phaseM = PHASE.map((c) => M(c, { r: 0.5 }));
+  const stopBase = new THREE.Group(), phaseM = PHASE.map((c) => M(c, { r: 0.75 }));
   let shadowM = null;
   const stops = data.stops.map((st, i) => {
     const s = S[i];
@@ -489,6 +507,7 @@ async function init(data, hImg, mapImg) {
     stopBase.add(mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 8), postM, gx, gy + 0.33, gz));
     const icon = mergeStatic(builders[i]());
     icon.position.y = 0.72;
+    addInkEdges(icon, 26);
     g.add(icon);
     const sh = contactShadow(0.7, 0.7, 0.35); sh.position.set(gx, gy + 0.004, gz);
     if (shadowM) sh.material = shadowM; else shadowM = sh.material;
@@ -504,7 +523,9 @@ async function init(data, hImg, mapImg) {
     // stop 01's house is a deep box: with Stan at its door (FINISH minis) it rides higher, so his head shows under it
     return { g, icon, s, street: st.street, lift: FINISH && i === 0 ? 0.1 : 0 };
   });
-  scene.add(mergeStatic(stopBase));
+  const stopBaseMerged = mergeStatic(stopBase);
+  addInkEdges(stopBaseMerged, 28);
+  scene.add(stopBaseMerged);
   await nextTask();
 
   // ---------- home base: the office on 32nd Ave SW (position from the OpenStreetMap address points) ----------
@@ -514,6 +535,7 @@ async function init(data, hImg, mapImg) {
   home.position.set(HX, HY, HZ);
   home.rotation.y = Math.PI / 2;                      // the office faces east, onto 32nd Ave SW
   home.scale.setScalar(DIO);
+  addInkEdges(home, 26);
   scene.add(home);
   home.updateMatrixWorld(true);
   const homePin = new THREE.Group();                  // a gold pin that marks it from far away
@@ -540,6 +562,7 @@ async function init(data, hImg, mapImg) {
   // the van: parked at home base, then it drives the route
   const van = buildVan(() => stage.invalidate());
   van.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  addInkEdges(van, 24);
   scene.add(van);
   const vs = homeBase.vanSpot;
   const vanParkedAt = home.localToWorld(new THREE.Vector3(vs.x, vs.y, vs.z));
@@ -588,10 +611,10 @@ async function init(data, hImg, mapImg) {
   scene.add(pulse);
 
   // ---------- light ----------
-  scene.add(new THREE.HemisphereLight(0xfff8ee, 0xd9cdb6, 0.8));
-  const key = new THREE.DirectionalLight(0xfff0dc, 2.2);
+  scene.add(new THREE.HemisphereLight(0xfff9f0, 0xd8ccb5, 0.92));
+  const key = new THREE.DirectionalLight(0xfff4e2, 1.95);
   scene.add(key, key.target);
-  const camFill = new THREE.DirectionalLight(0xf3f7ff, 0.55);   // soft light from the viewer's side, so the near faces never go black
+  const camFill = new THREE.DirectionalLight(0xdce9ec, 0.52);   // soft light from the viewer's side, so the near faces never go black
   scene.add(camFill, camFill.target);
   if (renderer.shadowMap.enabled) {
     key.castShadow = true;
@@ -836,7 +859,7 @@ async function init(data, hImg, mapImg) {
 const STOP_MINIS = { 1: ['stan', 'hold-tablet'], 2: ['austin', 'hold-tablet'], 3: ['austin', 'hold-tablet'], 5: ['angelo', 'hold-folder'],
   7: ['austin', 'hold-phone'], 8: ['austin', 'hold-phone'], 9: ['austin', 'hold-tablet'] };
 async function addStopMinis(stage, stops, S, headingAt) {
-  const mod = await import('./minis.js?v=754e810c').catch((e) => (console.warn('[dr] minis missing', e), null));
+  const mod = await import('./minis.js?v=9cb48a83').catch((e) => (console.warn('[dr] minis missing', e), null));
   if (!mod) return;
   const who = { ...STOP_MINIS };
   if (PARAMS.get('stop10') === 'stan') who[10] = ['stan', 'point'];

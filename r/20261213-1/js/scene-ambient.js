@@ -530,7 +530,7 @@ function seattleMap(stage, group, controls, initialArea) {
 }
 
 async function founderPortrait(stage, group, controls, initialWho) {
-  const { makeMini, makeDog, addMinis } = await import('./minis.js?v=754e810c');
+  const { makeMini, makeDog, addMinis } = await import('./minis.js?v=9cb48a83');
   if (stage.disposed) return;
   const plinth = painted([
     box(0, 0.05, 0, 2.2, 0.10, 1.35, 0xcab89c),

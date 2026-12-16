@@ -9,7 +9,7 @@ import { pnwWorld, mergeParts, T } from './world.js?v=5619d29e';
 import { addShowerCraft, floatingVanity, trackCraft } from './craft-props.js?v=0eb14605';
 
 const kitMod = await import('./shower-kit.js?v=f1312d0d').catch((e) => (console.warn('[dr] shower-kit missing', e), null));
-const miniMod = await import('./minis.js?v=754e810c').catch((e) => (console.warn('[dr] minis missing', e), null));
+const miniMod = await import('./minis.js?v=9cb48a83').catch((e) => (console.warn('[dr] minis missing', e), null));
 
 const section = document.querySelector('[data-v2-story]');
 const stageEl = section.querySelector('.stage');
@@ -476,7 +476,7 @@ bootNpr(canvas, async () => {
   };
   const POSE = {
     // phone: a little wider and higher than before so Stan at the table is whole in the first screen (decision 5)
-    table: { t: [0.05, 0.8, 0.02], tPhone: [0.1, 0.95, -0.2], yaw: -14, pitch: 31, phone: [2.8, 1.9], desk: [4.4, 2.5] },
+    table: { t: [0.05, 0.94, 0.02], tPhone: [0.1, 0.95, -0.2], yaw: -14, pitch: 31, phone: [2.8, 1.9], desk: [4.65, 2.65] },
     scan: { t: [RC.x, 0.92, RC.z], yaw: -20, pitch: 27, phone: [1.38, 1.0], desk: [3.5, 2.0] },
     model: { t: [RC.x, 0.92, RC.z], yaw: -20, pitch: 27, phone: [1.38, 1.0], desk: [2.3, 1.32] },   // desk: closer (round 3)
     // turn stop 1 ("looking into the shower"): the camera also comes in to the shower (round 3)

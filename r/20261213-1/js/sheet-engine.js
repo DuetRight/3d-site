@@ -8,7 +8,7 @@ import {
   MAT, panel, panelWithHole, newVanity, toilet, rainHead, valveTrim, glassPanel, tileField, floorTiles,
   studWall, pipe, niche, freestandingTub, oldTub, plant,
 } from './bath-parts.js?v=6c43c4c7';
-import { buildHomeBase, buildVan } from './home-base.js?v=95baacd4';
+import { buildHomeBase, buildVan } from './home-base.js?v=4bee2b65';
 
 const rad = (d) => (d * Math.PI) / 180;
 const strip = ({ color, ...rest }) => rest;

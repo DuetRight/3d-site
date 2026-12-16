@@ -430,7 +430,7 @@ async function start() {
     document.head.append(map);
   }
   try {
-    const { mountAmbient } = await import('./scene-ambient.js?v=cb1f26c4');
+    const { mountAmbient } = await import('./scene-ambient.js?v=91a87903');
     await mountAmbient(banner);
     loadClassic('site-sfx').catch(() => {});
   } catch (error) { console.warn('[dr] Keeping the watercolor still', error); }

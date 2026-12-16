@@ -293,8 +293,8 @@ function hairParts(cfg, add) {
     // UX round 2: at a 30 to 36 px head the old level shell in near-black read as a cap (the crew figure's sign).
     // Now a hairline (temples, short sideburns in front of the ears, lifted over them) in a clear brown, and the
     // quiff raised in the same shell above the brow (a separate lobe drew an ink ring: a beret on top).
-    add(scalpGeo(0.114, 1.07, [[0, 0.933], [0.32, 0.936], [0.62, 0.946], [1.0, 0.912], [1.3, 0.868], [1.45, 0.866], [1.62, 0.892], [1.95, 0.872], [2.5, 0.83], [PI, 0.80]],
-                 { r0: 0.107, bumps: [[-0.06, 0.7, 0.72, 0.045, 0.45], [0.22, 0.92, 0.25, 0.015, 0.55]] }),     // the quiff, up off the brow, then volume behind it
+    add(scalpGeo(0.114, 1.07, [[0, 0.936], [0.32, 0.938], [0.62, 0.942], [1.0, 0.912], [1.3, 0.868], [1.45, 0.866], [1.62, 0.892], [1.95, 0.872], [2.5, 0.83], [PI, 0.80]],
+                 { r0: 0.107, bumps: [[0.04, 0.88, 0.44, 0.026, 0.68], [0.0, 0.98, 0.10, 0.018, 0.85]] }),     // the quiff, up off the brow, then smooth crown volume behind it
         T(0, cy, 0), hc, 14, 'hair');
     nape(0.111);
   } else if (cfg.hair === 'short') {
