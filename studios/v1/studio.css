@@ -98,3 +98,5 @@ dialog{overflow-y:auto;max-height:92dvh;scroll-padding-block:36px}
 @media(max-width:380px){.brand{gap:4px}.brand .mark{width:84px}.brand .tag{height:22px}header .primary{padding:9px 11px;gap:6px}}
 @media(max-width:340px){.brand .mark{width:76px}.brand .tag{height:20px;margin-top:2px}header .primary{padding:8px 9px;gap:5px}}
 @media(max-aspect-ratio:4/5) and (max-height:640px){.hero .eyebrow{display:none}#stage{--hero-y:-22}.caption.hero{bottom:11%}}
+/* Studios stands alone (Angelo, 2026-12-18): hide the contracting "Need a bathroom remodel?" section */
+.bridge{display:none!important}
