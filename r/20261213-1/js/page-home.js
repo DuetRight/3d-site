@@ -47,6 +47,7 @@ const MATS = {
   mirror: surface('mirror', { cast: 0 }),
   lamp: surface('lamp', { cast: 0 }),
   towel: surface('fabric', { color: 0x037887, cast: 0, bands: [0.42, 0.8], mottle: 0.8, gaps: 0.2 }),
+  bathMat: surface('fabric', { color: 0xdfd4c0, cast: 0, bands: [0.42, 0.8], mottle: 0.45, gaps: 0.1 }),
 };
 // the toilet turned three-quarters to the camera, so tank, seat and bowl read (H6; was -PI/2, side-on)
 const LOO_TURN = -Math.PI / 2 + 0.75;
@@ -67,6 +68,7 @@ function buildHouse() {
   // foundation: recessed 0.05 under the bay room
   const stone = [B(0, 6, 0, 0.25, -5, 0), B(0, 6, 0.25, 0.3, -5, -2.02), B(0, 0.12, 0.25, 0.3, -2.02, 0), B(2.58, 6, 0.25, 0.3, -2.02, 0), B(0.12, 2.58, 0.25, 0.3, -0.12, 0)];
   stone.push(B(4.3, 4.9, 3.6, 5.6, -3.7, -3.1));                                      // chimney
+  stone.push(B(4.24, 4.96, 5.52, 5.6, -3.76, -3.04));                                 // chimney cap
   for (const x of [3.5, 5.8]) stone.push(B(x - 0.21, x + 0.21, 0.3, 1.1, 1.09, 1.51)); // porch piers
   stone.push(B(3.35, 5.95, 0, 0.26, 0.05, 1.45));                                     // porch skirt
   house.add(mesh(stone, MATS.stone, { step: 0 }));
@@ -92,6 +94,9 @@ function buildHouse() {
     ...frame(2.75, 3.25, 3.6, 4.1, 0.07, 0, 0.03),
     B(3.3, 6, 0.26, 0.3, 0, 1.5), B(4.05, 4.95, 0.1, 0.2, 1.5, 1.8), B(4.05, 4.95, 0, 0.1, 1.8, 2.1), B(4.05, 4.95, 0, 0.1, 1.5, 1.8),
     B(3.3, 6, 2.5, 2.68, 1.21, 1.39),
+    B(3.65, 4.05, 0.9, 0.96, 1.26, 1.34), B(3.65, 4.05, 0.38, 0.43, 1.26, 1.34),
+    B(4.95, 5.65, 0.9, 0.96, 1.26, 1.34), B(4.95, 5.65, 0.38, 0.43, 1.26, 1.34),
+    ...[3.79, 3.94, 5.08, 5.23, 5.38, 5.53].map((x) => B(x - 0.02, x + 0.02, 0.43, 0.9, 1.28, 1.32)),
     B(-0.05, 6.05, 2.95, 3.03, -0.14, 0.03),                                                   // band under the gable
   ];
   for (const x of [3.5, 5.8]) trim.push({ geo: new THREE.CylinderGeometry(0.141, 0.198, 1.4, 4, 1), matrix: T(x, 1.8, 1.3, Math.PI / 4) });
@@ -114,9 +119,23 @@ function buildHouse() {
   roof.push({ geo: new THREE.BoxGeometry(3.1, 0.08, Math.hypot(2, 0.28)), matrix: T(4.65, 2.9, 0.9, 0, pb, 0) });
   house.add(mesh(roof, MATS.roof, { step: 3 }));
 
-  // door, lit window, attic pane
-  house.add(mesh([B(4.05, 4.95, 0.3, 2.35, -0.08, -0.04)], MATS.door, { step: 2 }));
-  house.add(mesh([B(5.15, 5.85, 1.2, 2.3, -0.07, -0.04)], MATS.lit, { step: 2, cast: false }));
+  // door, lit window, attic pane, porch lantern
+  house.add(mesh([
+    B(4.05, 4.95, 0.3, 2.35, -0.08, -0.04),
+    B(4.39, 4.42, 1.7, 2.15, -0.032, -0.024),
+    B(4.58, 4.61, 1.7, 2.15, -0.032, -0.024),
+    B(4.18, 4.82, 1.66, 1.7, -0.04, -0.015),
+  ], MATS.door, { step: 2 }));
+  house.add(mesh([B(5.15, 5.85, 1.2, 2.3, -0.07, -0.04), B(4.22, 4.78, 1.7, 2.15, -0.042, -0.032)], MATS.lit, { step: 2, cast: false }));
+  house.add(mesh([
+    B(4.8, 4.89, 1.18, 1.24, -0.04, 0.02),       // front-door lever handle
+    B(3.74, 3.84, 1.82, 1.98, 0, 0.03),          // porch lantern backplate
+    B(3.77, 3.81, 1.92, 1.96, 0.03, 0.13),       // porch lantern arm
+    B(3.7, 3.88, 1.96, 2.0, 0.07, 0.21),         // porch lantern cap
+    B(3.72, 3.86, 1.72, 1.76, 0.09, 0.19),       // porch lantern base
+  ], MATS.black, { step: 2, cast: false }));
+  house.add(mesh([B(3.73, 3.85, 1.76, 1.96, 0.1, 0.18)], MATS.lamp, { step: 2, cast: false }));
+  const gPorch = glowDecal(0xf4c474, 0.42, 0.52); gPorch.position.set(3.79, 1.86, 0.04); house.add(gPorch);
   house.add(mesh([B(2.75, 3.25, 3.6, 4.1, -0.03, 0.005)], MATS.atticGlass, { step: 3, cast: false }));
   const g1 = glowDecal(0xf2c476, 0.5, 0.8); g1.position.set(5.5, 1.75, 0.03); house.add(g1);
 
@@ -175,6 +194,8 @@ function buildNewFurniture() {
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.16, 20), MATS.lamp); shade.position.set(0, 0.02, 0.08);
   sconceG.add(plate, shade); sconceG.position.set(2.5, 1.9, -2.02);
   const glow = glowDecal(0xf2c476, 1.1, 1); glow.position.set(2.42, 1.9, -2.012);
+  const mirrorGlow = glowDecal(0xf4c77b, 0.86, 0.86); mirrorGlow.position.set(2.14, 1.85, -2.014);
+  const bathMat = mesh([B(0.62, 1.42, 0.3, 0.315, -1.04, -0.54)], MATS.bathMat, { cast: false });
   const loo = wc(toilet('new')); loo.position.set(2.26, 0.3, -0.7); loo.rotation.y = LOO_TURN;
   for (const m of [disc, rim, plate, shade]) { m.castShadow = false; m.receiveShadow = true; }
   // Keep the teal hand towel (H2) over the cotton bath towel on the dry side of the vanity.
@@ -184,7 +205,7 @@ function buildNewFurniture() {
   const cloth = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.285, 0.024), MATS.towel);
   cloth.position.set(-0.024, 0.379, 0.117);
   towel.add(cloth);
-  return { vanity, mirror, sconce: sconceG, glow, loo, towel };
+  return { vanity, mirror, sconce: sconceG, glow, mirrorGlow, loo, towel, bathMat };
 }
 
 // a stand-in when a kit is missing (DESIGN-SPEC 2.4): a grey box with the footprint
@@ -259,18 +280,19 @@ bootNpr(canvas, () => {
   }
   const OF = buildOldFurniture(), NF = buildNewFurniture();
   const oldFurn = new THREE.Group(); oldFurn.add(OF.vanity, OF.mirror, OF.loo); house.add(oldFurn);
-  const newFurn = new THREE.Group(); newFurn.add(NF.vanity, NF.mirror, NF.sconce, NF.glow, NF.loo, NF.towel); house.add(newFurn);
+  const newFurn = new THREE.Group(); newFurn.add(NF.vanity, NF.mirror, NF.sconce, NF.glow, NF.mirrorGlow, NF.loo, NF.towel, NF.bathMat); house.add(newFurn);
 
-  // miniatures: Angelo and Stan on the lawn (children of the house, so they share its 0.8), Stan at the tub
-  let angelo = null, stanLawn = null, stanKneel = null, minis = null;
+  // miniatures: Angelo, Stan and Chopper on the lawn (children of the house, so they share its 0.8), Stan at the tub
+  let angelo = null, stanLawn = null, stanKneel = null, chopper = null, minis = null;
   if (miniMod) {
     // side by side on the lawn, so each has his own height (minis.js `tall`: Stan is the taller one, Angelo 2026-12-10);
     // at the tub Stan kneels alone and is the standard figure
     angelo = miniMod.makeMini('angelo', { pose: 'stand', tall: true }); angelo.position.set(-1.0, 0, 0.6); angelo.rotation.y = rad(-16);
     stanLawn = miniMod.makeMini('stan', { pose: 'hold-tablet', tall: true }); stanLawn.position.set(-0.2, 0, 1.1); stanLawn.rotation.y = rad(-22);
     stanKneel = miniMod.makeMini('stan', { pose: 'kneel', prop: 'tape' }); stanKneel.position.set(1.38, 0.3, -0.92); stanKneel.rotation.y = Math.PI + 0.75;
-    house.add(angelo, stanLawn, stanKneel);
-    minis = miniMod.addMinis(stage, [angelo, stanLawn, stanKneel], { seconds: 10 });
+    chopper = miniMod.makeDog('chopper', { pose: 'sit', scale: 0.72 }); chopper.position.set(0.65, 0, 1.45); chopper.rotation.y = rad(-26);
+    house.add(angelo, stanLawn, stanKneel, chopper);
+    minis = miniMod.addMinis(stage, [angelo, stanLawn, stanKneel, chopper], { seconds: 10 });
   } else standins.push('minis');
 
   // the six demo chunks (old room), each flies as one piece
@@ -284,7 +306,7 @@ bootNpr(canvas, () => {
   const NP = newK ? newK.parts : {};
   const fixtures = [NP.head, NP.valve, NP.niche, NP.grabBar].filter(Boolean);
   const finishWalls = [NP.walls, NP.caps, NP.floor, NP.curb, NP.drain].filter(Boolean);
-  const furniture = [NF.vanity, NF.mirror, NF.loo, NF.sconce, NF.towel];
+  const furniture = [NF.vanity, NF.mirror, NF.loo, NF.sconce, NF.towel, NF.bathMat];
 
   // ---------- camera (DESIGN-SPEC 2.3 pose(); 3.1 table) ----------
   const rig = new CameraRig(stage);
@@ -373,7 +395,7 @@ bootNpr(canvas, () => {
     const i = BEATS.indexOf(name);
     setWash(house, 1);
     pivot.rotation.y = i === 0 ? 0 : rad(100);
-    vis([angelo, stanLawn], i === 0 && !lawnOff); washTo([angelo, stanLawn], 1);
+    vis([angelo, stanLawn, chopper], i === 0 && !lawnOff); washTo([angelo, stanLawn, chopper], 1);
     vis(stanKneel, i === 1); washTo(stanKneel, 1);
     resetChunks();
     vis([oldG, oldFurn], i <= 1); vis(vinyl, i <= 1);
@@ -389,6 +411,7 @@ bootNpr(canvas, () => {
     }
     washTo(furniture, i >= 4 ? 1 : 0);
     NF.glow.userData.wash = i >= 4 ? 1 : 0;
+    NF.mirrorGlow.userData.wash = i >= 4 ? 1 : 0;
     stage.shadowsDirty(); stage.invalidate();
   }
 
@@ -396,7 +419,7 @@ bootNpr(canvas, () => {
   const PLAY = {
     hero() {                                                   // the opener: ink first, then paint (house only)
       washTo(house, 0);
-      const meshes = house.children.filter((c) => c.isMesh || c.userData.step != null || c === pivot || c === angelo || c === stanLawn);
+      const meshes = house.children.filter((c) => c.isMesh || c.userData.step != null || c === pivot || c === angelo || c === stanLawn || c === chopper);
       tw(0.15, 0.95, (k) => {
         for (const m of meshes) setWash(m, easeOut(clamp01(k * 1.25 - (m.userData.step || 0) * 0.08)));
         if (k >= 1) setState('hero');
@@ -404,10 +427,10 @@ bootNpr(canvas, () => {
     },
     close() {
       setState('tub');
-      vis([angelo, stanLawn], true); washTo([angelo, stanLawn], 0);
+      vis([angelo, stanLawn, chopper], !lawnOff); washTo([angelo, stanLawn, chopper], 0);
       tw(0, 0.7, (k) => { pivot.rotation.y = rad(100) * (1 - easeOut(k)); });
       tw(0, 0.3, (k) => { washTo(stanKneel, 1 - k); if (k >= 1) vis(stanKneel, false); });
-      tw(0.25, 0.45, (k) => { washTo([angelo, stanLawn], k); if (k >= 1) setState('hero'); });
+      tw(0.25, 0.45, (k) => { washTo([angelo, stanLawn, chopper], k); if (k >= 1) setState('hero'); });
     },
     tub() {
       setState('hero');
@@ -415,14 +438,14 @@ bootNpr(canvas, () => {
       washTo([oldG, oldFurn], 0); vis(stanKneel, true); washTo(stanKneel, 0);
       tw(0, 0.9, (k) => { pivot.rotation.y = rad(100) * easeOut(k); });
       tw(0.3, 0.6, (k) => washTo([oldG, oldFurn, vinyl], k));
-      tw(0, 0.3, (k) => { washTo([angelo, stanLawn], 1 - k); if (k >= 1) vis([angelo, stanLawn], false); });
+      tw(0, 0.3, (k) => { washTo([angelo, stanLawn, chopper], 1 - k); if (k >= 1) vis([angelo, stanLawn, chopper], false); });
       tw(0.3, 0.6, (k) => washTo(stanKneel, k));
     },
     open() {
       setState('tub');
       vis(newG, true); vis(newFurn, true);
       if (newK) { newK.setBuild('rough'); washTo([NP.rough, NP.layers && NP.layers.framing], 0); washTo(fixtures, 0); washTo(NP.pony, 0); }
-      washTo(furniture, 0); NF.glow.userData.wash = 0;
+      washTo(furniture, 0); NF.glow.userData.wash = 0; NF.mirrorGlow.userData.wash = 0;
       tw(0, 0.3, (k) => { washTo(stanKneel, 1 - k); if (k >= 1) vis(stanKneel, false); });
       chunks.forEach((c, n) => tw(n * 0.08, 0.5, (k) => {
         const e = easeOut(k);
@@ -456,7 +479,7 @@ bootNpr(canvas, () => {
       tw(0.3, 0.5, (k) => washTo(NP.pony, k));
       tw(0.6, 0.4, (k) => washTo(fixtures, k));
       tw(0.8, 0.4, (k) => washTo(furniture, k));
-      tw(1.0, 0.4, (k) => { NF.glow.userData.wash = k; });
+      tw(1.0, 0.4, (k) => { NF.glow.userData.wash = k; NF.mirrorGlow.userData.wash = k; });
       tw(1.0, 0.01, () => { if (newK) newK.ring(true); });
     },
   };
@@ -486,7 +509,7 @@ bootNpr(canvas, () => {
   }
 
   // one seed for every wash, with the whole model at rest (DESIGN-SPEC 2.4)
-  setState('reveal'); vis([oldG, oldFurn, vinyl, angelo, stanLawn, stanKneel], true);
+  setState('reveal'); vis([oldG, oldFurn, vinyl, angelo, stanLawn, stanKneel, chopper], true);
   seedWash(house);
   setState('hero');
 
@@ -599,6 +622,7 @@ bootNpr(canvas, () => {
         // nothing moves: the hands are up and the bubbles are there (these two's idle switch goes off first, so no
         // wave is played and none idles)
         for (const p of who) { const m = p.fig.userData.mini; m.setIdle(false); m.setPose(p.wave, { t: 0 }); p.el.classList.add('is-on'); }
+        if (chopper) chopper.userData.mini.setIdle(false);
         place(); stage.shadowsDirty(); stage.invalidate();
         return;
       }
