@@ -100,3 +100,5 @@ dialog{overflow-y:auto;max-height:92dvh;scroll-padding-block:36px}
 @media(max-aspect-ratio:4/5) and (max-height:640px){.hero .eyebrow{display:none}#stage{--hero-y:-22}.caption.hero{bottom:11%}}
 /* Studios stands alone (Angelo, 2026-12-18): hide the contracting "Need a bathroom remodel?" section */
 .bridge{display:none!important}
+/* Studios stands alone (Angelo, 2026-12-18): hide the "DuetRight home" links in the menu and footer */
+dialog a[href="https://www.duetright.com/"],footer a[href="https://www.duetright.com/"]{display:none!important}
