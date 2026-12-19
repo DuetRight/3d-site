@@ -1,0 +1,224 @@
+/* css/page-financing.css: DuetRight Financing page (r/20261213-1). Loaded after css/site.css and css/v2.css. */
+
+.page-financing .fin-hero {
+  padding: clamp(32px, 5vw, 60px) 0 clamp(36px, 5vw, 64px);
+  background:
+    radial-gradient(900px 520px at 85% 20%, rgba(212, 168, 83, .12), transparent 62%),
+    radial-gradient(760px 460px at 10% 10%, rgba(3, 120, 135, .08), transparent 60%),
+    var(--paper);
+  border-bottom: 1px solid var(--hair);
+}
+.page-financing .fin-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.page-financing .fin-hero h1 {
+  font-size: clamp(34px, 4.6vw, 56px);
+  margin-bottom: 14px;
+}
+.page-financing .fin-hero .lede {
+  margin-bottom: 0;
+  max-width: 36em;
+}
+.page-financing .fin-meta {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.page-financing .fin-meta strong { color: var(--ink); }
+
+.page-financing .fin-band-card {
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 30px);
+  box-shadow: var(--shadow);
+}
+.page-financing .fin-band-card h2 {
+  font-size: clamp(20px, 2vw, 24px);
+  margin: 0 0 6px;
+}
+.page-financing .fin-band-sub {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.page-financing .fin-tiers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.page-financing .fin-tiers li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  font-size: 15px;
+  color: var(--ink);
+}
+.page-financing .fin-tiers li.is-highlight {
+  background: var(--mist);
+  border-color: rgba(3, 120, 135, .32);
+}
+.page-financing .fin-tiers b {
+  font-weight: 800;
+  color: var(--deep);
+  white-space: nowrap;
+}
+.page-financing .fin-tiers-note {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.page-financing .fin-tiers-note a {
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+
+.page-financing .fin-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.page-financing .fin-card {
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.page-financing .fin-range {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--mist);
+  color: var(--teal-dark);
+  font: 700 13px/1.2 var(--font);
+  letter-spacing: .01em;
+}
+.page-financing .fin-card h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.page-financing .fin-card p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--char);
+}
+.page-financing .fin-card .arrow-link {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 14.5px;
+  color: var(--teal-dark);
+}
+
+.page-financing .fin-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+  list-style: none;
+  padding: 0;
+}
+.page-financing .fin-step {
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.page-financing .fin-step .step-num {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+.page-financing .fin-step h3 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+.page-financing .fin-step p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.page-financing .fin-direct {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  background: var(--mist);
+  border: 1px solid rgba(3, 120, 135, .2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  justify-content: space-between;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+.page-financing .fin-direct p { margin: 0; }
+.page-financing .fin-direct .person-row { margin: 0; font-size: 14.5px; }
+
+.page-financing .fin-faq-wrap { max-width: 900px; }
+.page-financing .fin-legal {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.page-financing .fin-legal p { margin: 0 0 8px; }
+.page-financing .fin-legal p:last-child { margin-bottom: 0; }
+.page-financing .fin-legal a { color: var(--teal-dark); word-break: break-word; }
+
+.page-financing .fin-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 16px;
+  font-size: 15px;
+}
+.page-financing .fin-links-row a {
+  color: var(--teal-dark);
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .page-financing .fin-hero-grid,
+  .page-financing .fin-grid-3,
+  .page-financing .fin-steps {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .page-financing .fin-hero .btn-row .btn {
+    flex: 1 1 100%;
+  }
+  .page-financing .fin-tiers li {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+  .page-financing .fin-direct {
+    align-items: flex-start;
+  }
+}

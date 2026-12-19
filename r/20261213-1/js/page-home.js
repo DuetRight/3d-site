@@ -262,7 +262,7 @@ bootNpr(canvas, () => {
   const newFurn = new THREE.Group(); newFurn.add(NF.vanity, NF.mirror, NF.sconce, NF.glow, NF.loo, NF.towel); house.add(newFurn);
 
   // miniatures: Angelo and Stan on the lawn (children of the house, so they share its 0.8), Stan at the tub
-  let angelo = null, stanLawn = null, stanKneel = null, minis = null, idleOpen = true;
+  let angelo = null, stanLawn = null, stanKneel = null, minis = null;
   if (miniMod) {
     // side by side on the lawn, so each has his own height (minis.js `tall`: Stan is the taller one, Angelo 2026-12-10);
     // at the tub Stan kneels alone and is the standard figure
@@ -270,9 +270,7 @@ bootNpr(canvas, () => {
     stanLawn = miniMod.makeMini('stan', { pose: 'hold-tablet', tall: true }); stanLawn.position.set(-0.2, 0, 1.1); stanLawn.rotation.y = rad(-22);
     stanKneel = miniMod.makeMini('stan', { pose: 'kneel', prop: 'tape' }); stanKneel.position.set(1.38, 0.3, -0.92); stanKneel.rotation.y = Math.PI + 0.75;
     house.add(angelo, stanLawn, stanKneel);
-    minis = miniMod.addMinis(stage, [angelo, stanLawn, stanKneel], { seconds: 5 });
-    // idle motion stops 5 s after the model is on screen (WCAG 2.2.2; ux-principles E2)
-    world.ready.then(() => setTimeout(() => { idleOpen = false; for (const f of [angelo, stanLawn, stanKneel]) f.userData.mini.setIdle(false); stage.invalidate(); }, 5000));
+    minis = miniMod.addMinis(stage, [angelo, stanLawn, stanKneel], { seconds: 10 });
   } else standins.push('minis');
 
   // the six demo chunks (old room), each flies as one piece
@@ -399,10 +397,17 @@ bootNpr(canvas, () => {
     hero() {                                                   // the opener: ink first, then paint (house only)
       washTo(house, 0);
       const meshes = house.children.filter((c) => c.isMesh || c.userData.step != null || c === pivot || c === angelo || c === stanLawn);
-      tw(0.4, 1.2, (k) => {
+      tw(0.15, 0.95, (k) => {
         for (const m of meshes) setWash(m, easeOut(clamp01(k * 1.25 - (m.userData.step || 0) * 0.08)));
         if (k >= 1) setState('hero');
       });
+    },
+    close() {
+      setState('tub');
+      vis([angelo, stanLawn], true); washTo([angelo, stanLawn], 0);
+      tw(0, 0.7, (k) => { pivot.rotation.y = rad(100) * (1 - easeOut(k)); });
+      tw(0, 0.3, (k) => { washTo(stanKneel, 1 - k); if (k >= 1) vis(stanKneel, false); });
+      tw(0.25, 0.45, (k) => { washTo([angelo, stanLawn], k); if (k >= 1) setState('hero'); });
     },
     tub() {
       setState('hero');
@@ -460,15 +465,24 @@ bootNpr(canvas, () => {
     if (!BEATS.includes(name)) return Promise.resolve();
     const i = BEATS.indexOf(name), j = BEATS.indexOf(cur);
     const first = cur === null;
-    const animate = motion() && !snap && ((first && name === 'hero') || (!first && i === j + 1));
     flush();
     cur = name;
     if (name !== 'hero') { if (hello) hello.leave(); } else if (!first) greet();      // back at the top: they say hello again
     if (world.layers.front) world.layers.front.visible = name === 'hero';   // r/20261204-1: phone too (go-live DEFECTS 1)
-    if (!animate) { setState(name); rig.set(poseFor(name), true); return Promise.resolve(); }
-    PLAY[name]();
+    if (!motion() || snap) { setState(name); rig.set(poseFor(name), true); return Promise.resolve(); }
+    if ((first && name === 'hero') || (!first && i > j)) {
+      PLAY[name]();
+      rig.set(poseFor(name), first);
+      return run();
+    }
+    if (!first && i === 0 && j > 0) {
+      PLAY.close();
+      rig.set(poseFor('hero'), false);
+      return run();
+    }
+    setState(name);
     rig.set(poseFor(name), first);
-    return run();
+    return Promise.resolve();
   }
 
   // one seed for every wash, with the whole model at rest (DESIGN-SPEC 2.4)
@@ -481,7 +495,7 @@ bootNpr(canvas, () => {
   world.ready.then(() => {
     if (!angelo || !motion() || lawnOff) return;
     angelo.userData.mini.setPose('wave'); minis.wake(3);
-    loadWave = setTimeout(() => { loadWave = 0; angelo.userData.mini.setPose('stand'); }, 2400);
+    loadWave = setTimeout(() => { loadWave = 0; if (!hello || !hello.on) angelo.userData.mini.setPose('stand'); }, 2400);
   });
 
   // ---------- hello (Angelo, 2026-12-10): as the visitor scrolls, the two on the lawn wave and say who they are ----------
@@ -498,7 +512,7 @@ bootNpr(canvas, () => {
     // px: bubble to hair, tail length and foot, corner radius, how far a head sits in from its bubble's inner end (and
     // the least a tail's tip may), the space kept between the two bubbles, and to the picture's edge
     const GAP = 4, TAIL = 8, TAIL_W = 10, R = 10, INSET = 20, TIP = 6, APART = 4, EDGE = 4;
-    let layer = null, on = false, stale = false, sized = false, timers = [];
+    let layer = null, on = false, stale = false, sized = false, timers = [], wakeClock = 0;
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
     const stop = () => { for (const t of timers) clearTimeout(t); timers = []; };
     const build = () => {
@@ -567,15 +581,20 @@ bootNpr(canvas, () => {
       }
     };
     stage.beforeDraw(place);
+    stage.onFrame((dt) => {
+      if (!on || cur !== 'hero' || !motion() || stage.disposed) return false;
+      wakeClock += dt;
+      if (wakeClock >= 2.5) { wakeClock = 0; minis.wake(4); }
+      return false;
+    });
     const play = () => {
       if (on) return;
       if (!layer) build();
       stop();
       if (loadWave) { clearTimeout(loadWave); loadWave = 0; }
-      on = true;
+      on = true; wakeClock = 0;
       const [a, s] = who;
-      if (stale) for (const p of who) p.fig.userData.mini.setPose(p.rest, { t: 0 });   // back from another beat: they were left as they stood
-      stale = false;
+      if (stale) stale = false;   // returning from another beat: blend straight into waving
       if (!motion()) {
         // nothing moves: the hands are up and the bubbles are there (these two's idle switch goes off first, so no
         // wave is played and none idles)
@@ -583,31 +602,28 @@ bootNpr(canvas, () => {
         place(); stage.shadowsDirty(); stage.invalidate();
         return;
       }
-      // a played wave needs the figure's idle switch on at the moment it starts (minis.js setPose); Home turns idles off
-      // 5 s after load, so it is put back for that moment only
-      const wave = (p) => { const m = p.fig.userData.mini; m.setIdle(true); m.setPose(p.wave, { t: 0.3 }); if (!idleOpen) m.setIdle(false); stage.invalidate(); };
-      const rest = (p) => { p.fig.userData.mini.setPose(p.rest, { t: 0.45 }); stage.invalidate(); };
+      // Keep Angelo and Stan waving while the visitor stays on the hero beat; leave() fades them out when the bay opens.
+      const wave = (p) => { const m = p.fig.userData.mini; m.setIdle(true); m.setPose(p.wave, { t: 0.3 }); minis.wake(12); stage.invalidate(); };
       place();
       wave(a); later(150, () => a.el.classList.add('is-on'));
       later(450, () => wave(s)); later(600, () => s.el.classList.add('is-on'));
-      later(3800, () => rest(a)); later(4250, () => rest(s));       // the stage clock runs at 0.6 (kit PACE): a 2 s wave is 3.3 s on the wall
     };
     const leave = () => {
       if (!on) return;
       stop();
-      on = false; stale = true;
+      on = false; stale = true; wakeClock = 0;
       for (const p of who) p.el.classList.remove('is-on');
     };
     return { play, leave, place, get on() { return on; }, who };
   })();
-  // live: the painted world is on screen and the opener has played. asked: the visitor has scrolled (or came back to
+  // live: the painted world is on screen. asked: the visitor has scrolled (or came back to
   // the hero beat) before that, so the greeting is owed.
   let live = false, asked = false;
   function greet() { asked = true; if (hello && live && !stage.disposed && cur === 'hero') hello.play(); }
   window.addEventListener('scroll', () => { if (hello && !hello.on && cur === 'hero' && window.scrollY > 2) greet(); }, { passive: true });
 
   // a slow phone that has already dropped everything gets the stills (DESIGN-SPEC 2.3)
-  stage.onFrame(() => { if (stage.degraded === 2 && stage.slowFrames > 45) { DR.useStills(stageEl); stage.dispose(); } return false; });
+  stage.onFrame(() => { if (stage.frames > 180 && stage.degraded === 2 && stage.slowFrames > 120) { DR.useStills(stageEl); stage.dispose(); } return false; });
 
   // r/20261204-3 (feel-3D items 2 and 3): while a beat's card scrolls past, the camera drifts +-3 deg and dollies 3%
   // (a look-offset, so it never fights the beat's pose); desktop mouse: the view leans toward the pointer, and a sideways
@@ -633,7 +649,7 @@ bootNpr(canvas, () => {
 
   Object.assign(window.__dr, { stage, world, rig, kit: newK, kits: { old: oldK, new: newK }, standins, ready: world.ready, house, hello, fit: () => ({ free: freeRect(), box: lastFit, W: stage.width, H: stage.height }) });
   section.addEventListener('dr:beat', (e) => e.detail.wait(show(e.detail.name, e.detail.snap)));
-  const opened = show(window.__dr.beat, false);
-  Promise.all([world.ready, opened]).then(() => { live = true; if (asked) greet(); });
+  show(window.__dr.beat, false);
+  world.ready.then(() => { live = true; if (asked || window.scrollY > 2) greet(); });
   return stage;
 });

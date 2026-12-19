@@ -18,7 +18,7 @@
   if (!section) return;
   const LIST = BASE + 'data/blog-live-index-2026-11-29.json';
   const PICKS = BASE + 'data/blog-start-here.json';
-  const NEWEST = 3, CAP_FROM = 8, CAP = 6, NEW_DAYS = 30, DAY = 864e5;
+  const NEWEST = 3, CAP_FROM = 999, CAP = 6, NEW_DAYS = 30, DAY = 864e5;
   const Q = new URLSearchParams(document.documentElement.classList.contains('public') ? '' : location.search);   // public mode: no test switch
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -38,7 +38,9 @@
       + (isNew(p) ? '<span class="tag-new">New</span>' : '');
     const grp = withGroup && labels[p.group]
       ? `<span class="post-g"><i style="background:${COLOR[p.group]}" aria-hidden="true"></i>${esc(labels[p.group])}</span>` : '';
-    const meta = `<span class="post-m"><span class="post-when">${grp}<time datetime="${iso(p.when)}">${esc(fmt(p.when))}</time></span>`
+    const shownDate = p.updated && p.updated > p.when ? p.updated : p.when;
+    const dateLabel = p.updated && p.updated > p.when ? `Updated ${fmt(p.updated)}` : fmt(p.when);
+    const meta = `<span class="post-m"><span class="post-when">${grp}<time datetime="${iso(shownDate)}">${esc(dateLabel)}</time></span>`
       + (p.sample ? '<span class="post-none">Not a real post</span>' : '<span class="post-go">Read the post</span>') + '</span>';
     const title = `<span class="post-t">${tags ? `<span class="post-tags">${tags}</span>` : ''}${esc(p.title)}</span>`;
     return p.sample
@@ -100,14 +102,14 @@
   // A post already in the JSON keeps its group (matched by slug); a new one gets its group from Problem, then its tags,
   // then its title; with no match it goes to "More from us". Every post is in Newest by date; none is dropped.
   const GROUP_WORDS = [
-    ['leaks', /\b(leak|leaks|mold|mould|rot|water damage|shower pan|behind (the )?tile|odor|smell)\b/i],
+    ['leaks', /\b(leak(?:s|ing|ed)?|ceiling|mold|mould|rot|water damage|shower pan|behind (the )?tile|odor|smell)\b/i],
     ['microcement', /\bmicro-?cement\b/i],
     ['shower', /\b(shower|walk-?in|curbless|tub[- ]to[- ]shower|niche)\b/i],
     ['tile', /\btiles?\b/i],
     ['kitchen', /\bkitchens?\b/i],
     ['bathroom', /\b(bathroom|bath|remodel|renovation|permit|cost)\b/i],
     ['contractor', /\bcontractors?\b/i],
-    ['team', /\b(team|duetright|company|news|our story)\b/i],
+    ['team', /\b(team|duetright|company|news|our story|claude|quickbooks|monty|deck|alley gate)\b/i],
   ];
   const slugOf = (u) => (String(u || '').split('#')[0].split('?')[0].replace(/\/+$/, '').split('/').pop() || '').toLowerCase();
   const parseAny = (s) => { const t = (s || '').trim(); const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(t); if (iso) return new Date(+iso[1], +iso[2] - 1, +iso[3]); const d = parse(t); if (d) return d; const m = /^([A-Za-z]{3})[a-z]* (\d{1,2}), (\d{4})$/.exec(t); const mo = m ? MONTHS.findIndex((x) => x.startsWith(m[1])) : -1; return mo < 0 ? null : new Date(+m[3], mo, +m[2]); };
@@ -133,7 +135,8 @@
         if (!group) for (const [g, re] of GROUP_WORDS) if (tags.some((t) => re.test(t))) { group = g; break; }
         if (!group) for (const [g, re] of GROUP_WORDS) if (re.test(title)) { group = g; break; }
       }
-      out.push({ id: k ? k.id : 'cms-' + slugOf(url), url, title: k && k.title_note ? k.title : title, when, group, cms: !k });
+      const updated = parseAny(q('updated')?.textContent) || (k && k.updated ? parse(k.updated) : null);
+      out.push({ id: k ? k.id : 'cms-' + slugOf(url), url, title: k && k.title_note ? k.title : title, when, updated, group, cms: !k });
     }
     return out.length ? out : null;
   }
@@ -141,7 +144,7 @@
   function render([data, pickFile]) {
     const labels = Object.fromEntries(((data && data.groups) || []).map((g) => [g.id, g.label]));
     const fromCms = cmsPosts(data, labels);
-    const posts = fromCms || data.posts.map((p) => ({ id: p.id, url: p.url, title: p.title, when: parse(p.date), group: p.group })).filter((p) => p.when);
+    const posts = fromCms || data.posts.map((p) => ({ id: p.id, url: p.url, title: p.title, when: parse(p.date), updated: p.updated ? parse(p.updated) : null, group: p.group })).filter((p) => p.when);
     if (Q.get('sample') === '1') posts.push(SAMPLE);
     const order = new Map(posts.map((p, i) => [p.id, i]));
     posts.sort((a, b) => (b.when - a.when) || (order.get(a.id) - order.get(b.id)));

@@ -107,7 +107,7 @@
         .forEach((li) => ul.appendChild(li));
       ul.querySelectorAll('.post-tags').forEach((t) => t.remove());
     });
-  } else load(BASE + 'js/ui-blog-mix.js?v=56d249c3');                            // the default, and ?mix=1
+  } else load(BASE + 'js/ui-blog-mix.js?v=54959077');                            // the default, and ?mix=1
 
   // deep links (blog.html#leaks or #g-leaks)
   const h = location.hash.slice(1).replace(/^g-/, '');
