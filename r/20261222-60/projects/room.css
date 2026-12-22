@@ -1,0 +1,83 @@
+/* The 3D room on a project page. Everything stays inside .room3d, so the page around it keeps its own style. build.py adds the guided tour's own styles below this. */
+.project-opening:has(>.room3d){grid-template-columns:minmax(250px,.5fr) minmax(0,1.5fr);gap:clamp(22px,3.2vw,52px);padding-block:clamp(20px,2.4vw,36px)}
+.project-opening>.room3d{grid-column:2;grid-row:1/3;align-self:start;min-width:0;scroll-margin-top:94px}
+.room3d{--teal:#037887;--teal-dark:#025965;--deep:#0f3438;--gold:#D4A853;--paper:#FFFDFA;--char:#424143;--mist:#eef3f1;color:#1f2324;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.room3d *{box-sizing:border-box}.room3d p{margin:0}
+.room3d .stage{position:relative;height:clamp(400px,62vh,620px)}
+.room3d #model{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:3px}.room3d #model.is-dragging{cursor:grabbing}.room3d #model.wc-wait{opacity:0}.room3d #model.wc-ready{opacity:1;transition:opacity .8s}
+.room3d .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s .35s;pointer-events:none}.room3d .ready .poster{opacity:0}.room3d .gone .poster{display:none}
+.room3d .nogl{display:none;font-size:14px;color:var(--char);margin-top:8px}.no-webgl .room3d .nogl{display:block}.no-webgl .room3d #model{display:none}
+.room3d .rows{display:grid;gap:10px;margin-top:10px}.room3d .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.room3d .row>b{width:52px;font-size:14px;color:var(--deep)}
+.room3d .stage~.rows button{font:600 15px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:44px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--teal-dark);background:var(--paper);color:var(--teal-dark);cursor:pointer;margin:0;letter-spacing:0;text-transform:none}
+.room3d .stage~.rows button:hover{background:#e9f3f2}.room3d .stage~.rows button[aria-pressed=true]{background:var(--teal-dark);color:var(--paper)}.room3d .rows button:focus-visible{outline:3px solid #FFBB2F;outline-offset:2px}
+.room3d .lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:stretch}
+.room3d .stage~.rows button.go{background:var(--teal);border-color:var(--teal);color:#fff;padding:12px 24px;font-size:17px;font-weight:700}.room3d .stage~.rows button.go:hover{background:var(--teal-dark)}.room3d button.go small{display:block;font-size:13px;font-weight:500;margin-top:5px}
+.room3d .tell{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:10px;border-radius:12px;background:var(--mist)}.room3d .tell p{font-size:15px;line-height:1.45}.room3d .tell strong{display:block;color:var(--deep);font-size:17px;line-height:1.35}.room3d .stage~.rows .tell button{font-size:22px;padding:0;height:44px}
+.room3d #acts{display:flex;gap:8px;flex-wrap:wrap;flex:1}.room3d .stage~.rows button.z{min-width:44px;padding:9px}
+.room3d .hint{font-size:14px;color:var(--char);margin-right:6px}.room3d .src{font-size:13px;line-height:1.5;color:#4c5553;margin-top:2px;max-width:86ch}.room3d .src summary{cursor:pointer;display:inline-block;padding:10px 0;font-weight:600;color:var(--teal-dark)}
+.room-photo{margin-top:22px}.room-photo .compare-stage{border-radius:8px}.room-photo.tall{max-width:560px}
+.room-photo .compare-stage .compare-images img{object-fit:cover}
+.opening-copy .to-photo{margin-top:18px}
+@media(max-width:1000px) and (min-width:761px){.project-opening:has(>.room3d){grid-template-columns:.62fr 1.38fr}}
+@media(max-width:760px){.project-opening:has(>.room3d){grid-template-columns:minmax(0,1fr);gap:14px}.project-opening>.room3d{grid-column:1;grid-row:2}
+.room3d .stage{height:min(400px,64vh);margin:0 -8px}.room3d .lead{grid-template-columns:minmax(0,1fr)}.room3d .row>b{width:100%}.room3d #acts{flex:1 1 100%}.room3d .stage~.rows button{padding:9px 12px}.room3d .stage~.rows button.go{padding:13px 16px}.room3d button.go small{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.room3d .poster,.room3d #model.wc-ready{transition:none}}
+.signature-note{margin:14px 0 0;padding:2px 0 2px 14px;border-left:3px solid #D4A853;max-width:34ch;font-size:1rem;line-height:1.5;color:#1f2324}
+@media(min-width:761px){.project-opening:has(>.room3d) .opening-title h1{font-size:clamp(2.1rem,3.5vw,4rem);line-height:1.05}}
+@media(min-width:900px){.paired-study:has(>.room-photo.tall){display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-content:start}.paired-study>.room-photo.tall{grid-column:1;grid-row:1/9;margin-top:0}.paired-study:has(>.room-photo.tall)>:not(.room-photo){grid-column:2;justify-self:start}.paired-study:has(>.room-photo.tall) .pair-reading{display:block}.paired-study:has(>.room-photo.tall) .pair-reading .line-link{margin-top:14px}.paired-study:has(>.room-photo.tall)>.line-link{margin-top:10px}}
+/* over the site's own menu, which sits at 998 */
+.room3d .stage.gt-host{z-index:2147480000!important}
+/* a photo that already says After in its corner */
+.room-photo.low .compare-stage .badge{top:auto;bottom:14px}
+.room3d button.go:disabled{opacity:.75;cursor:wait}.room3d.no-webgl [data-tour],.no-webgl .room3d [data-tour]{display:none}
+
+/* the guided tour, from the shared kit, unchanged */
+/* Guided tour: the 3D model fills the window while the tour plays. Captions and buttons have a strip of their own below it. Only the small labels that point at a part come over the picture, and only during the tour. */
+html.gt-on{overflow:hidden!important;overscroll-behavior:none}
+.gt-lift{z-index:2147480000!important}
+.gt-host{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;height:100dvh!important;max-height:none!important;z-index:5;margin:0!important;box-sizing:border-box!important;padding:env(safe-area-inset-top) 0 var(--gt-strip,130px)!important;border:0!important;border-radius:0!important;background:#142022;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.gt-host.gt-move{transition:clip-path .62s cubic-bezier(.3,.7,.1,1)}
+.gt-host canvas{touch-action:none!important}
+.gt{position:absolute;inset:0;z-index:20;pointer-events:none;font:16px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#fff;opacity:0;transition:opacity .35s .25s}
+.gt.on{opacity:1}
+.gt *{box-sizing:border-box}
+.gt button{pointer-events:auto;font:600 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;background:rgba(20,32,34,.86);border:1px solid rgba(255,255,255,.28);border-radius:22px;min-width:44px;height:44px;padding:0 14px;margin:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.gt button:hover{background:#037887}
+.gt button:disabled{opacity:.4;cursor:default;background:rgba(20,32,34,.86)}
+.gt button:focus-visible{outline:3px solid #D4A853;outline-offset:2px}
+.gt button[hidden]{display:none!important}
+.gt-card{pointer-events:auto;position:absolute;left:0;right:0;bottom:0;background:#142022;padding:9px max(18px,calc(50% - 560px)) max(5px,env(safe-area-inset-bottom))}
+.gt-row{display:flex;align-items:center;gap:8px}
+.gt-w{flex:1;min-width:0}
+.gt-t{font-size:14px;line-height:1.3;font-weight:700;color:#F0CF8A}
+.gt-t span{font-weight:500;color:#c9d5d6;margin-left:9px}
+.gt-row button{background:transparent;flex:none}
+.gt-line[hidden]{display:none}
+.gt-cap{margin:2px 0 0!important;font-size:17px!important;line-height:1.4!important;color:#aebdbf;min-height:2.8em}
+.gt-cap i{font-style:normal;transition:color .18s}
+.gt-cap i.s{color:#fff}
+.gt-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.gt-pick[hidden]{display:none!important}
+.gt-pick button[aria-pressed=true]{background:#037887;border-color:#fff}
+.gt-bar{display:flex;gap:4px;margin-top:2px}
+.gt-bar button{flex:1;min-width:0;height:20px;padding:0;border:0;background:none!important;border-radius:4px}
+.gt-bar b{display:block;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.gt-bar b::after{content:'';display:block;height:100%;background:#D4A853;width:calc(var(--f,0)*100%)}
+.gt-tags{position:absolute;inset:env(safe-area-inset-top) 0 var(--gt-strip,130px);overflow:hidden;pointer-events:none}
+.gt-tag{position:absolute;left:0;top:0;opacity:0;will-change:transform;white-space:nowrap;padding:6px 12px 7px;line-height:1.15}
+.gt-tag svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}.gt-tag path{fill:#fffdfa;stroke:#2c2b2e;stroke-width:1.5;stroke-linejoin:round}.gt-tag circle{fill:#025965;stroke:#fffdfa;stroke-width:1.5}
+.gt-tag b{position:relative;color:#025965;font-family:var(--font,inherit);font-size:16px;font-weight:800;letter-spacing:-.01em}
+.gt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:700px){
+ .gt-tag{padding:3px 8px 4px}.gt-tag b{font-size:13.5px}
+ .gt-card{padding:7px 12px max(2px,env(safe-area-inset-bottom))}
+ .gt-row{flex-wrap:wrap;gap:0 4px;justify-content:center}.gt-w{flex:1 0 100%}
+ .gt-cap{font-size:15.5px!important;line-height:1.38!important;min-height:4.14em}
+ .gt-t{font-size:13.5px}.gt-t .gt-note{display:block;margin:0;font-size:12.5px;min-height:1.3em}
+ .gt-row button{border-color:transparent;min-width:58px}
+ .gt-pick{gap:6px;margin-top:9px}.gt-pick button{flex:1 1 0;padding:0 6px;font-size:13.5px}
+}
+@media (max-height:480px) and (min-width:560px){.gt-cap{font-size:14.5px!important;min-height:0}.gt-row{flex-wrap:nowrap}.gt-w{flex:1}.gt-t .gt-note{display:inline;margin-left:9px}.gt-card{padding:5px 12px 0}.gt-bar button{height:12px}.gt-row button{min-width:44px}}
+@media (prefers-reduced-motion:reduce){.gt-host.gt-move,.gt,.gt-cap i{transition:none}}
+
+.stage.gt-host #model{height:calc(100% - var(--gt-strip,130px))}.stage.gt-host picture{display:none}
