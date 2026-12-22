@@ -1,0 +1,1 @@
+var o=[0,150,450,750,1050,1350,1500],n=[1531754,2392975,1732218,2124151,2127745,227463];function r(e,a,x=0){let t=Math.imul(e+101+x,73856093)^Math.imul(a+41,19349663);return t=Math.imul(t^t>>>16,73244475),t=(t^t>>>16)>>>0,n[t%9===0?5:t%5]}var s=e=>o.reduce((a,x,t)=>Math.abs(x-e)<Math.abs(o[a]-e)?t:a,0);export{o as a,r as b,s as c};

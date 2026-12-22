@@ -1,0 +1,65 @@
+.dr3d[data-dr-page="microcement-vs-tile"]{
+  & .hero{padding:72px 18px 20px;text-align:center}
+  & .eyebrow{justify-content:center}
+  & h1{margin:auto;max-width:1200px}
+  & .hero>p{margin:18px auto 4px;max-width:62ch;text-wrap:balance}
+  & .elevation{position:relative;margin:8px auto;max-width:1040px}
+  & .sheet{aspect-ratio:2}
+  & .bob{position:absolute;top:var(--plumb-y);left:var(--plumb-x);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--teal-d);background:var(--teal-d);color:white;cursor:ew-resize;touch-action:none}
+  & .bob::before{position:absolute;content:"↔";inset:0;display:grid;place-items:center;font-size:23px}
+  & .bob::after{content:"";position:absolute;top:100%;left:50%;margin-left:-4px;border-inline:4px solid transparent;border-top:6px solid var(--teal-d)}
+  & .decisions{display:flex;flex-direction:column;gap:10px;align-items:center}
+  & .divider{display:grid;grid-template-columns:1fr var(--wall,240px) 1fr;gap:24px;align-items:center;width:100%;font-size:14px;font-weight:600;color:var(--teal-d);transform:translateX(var(--shift,0px))}
+  & .divider>span:first-child{text-align:right}
+  & .divider>span:last-child{text-align:left}
+  & .track{display:flex;position:relative;align-items:center;height:44px}
+  & .track::before{content:"";position:absolute;inset-inline:0;height:6px;background:var(--teal-d);border-radius:6px}
+  & .track input{position:absolute;left:-14px;width:calc(100% + 28px);height:44px;appearance:none;background:transparent;accent-color:var(--teal-d)}
+  & .track input::-webkit-slider-runnable-track{height:6px;background:transparent}
+  & .track input::-webkit-slider-thumb{appearance:none;box-sizing:border-box;width:28px;height:28px;background:var(--teal-d);border:2px solid var(--paper);outline:1.5px solid var(--teal-d);margin-top:-11px;border-radius:50%;transform:translateX(var(--snap,0px))}
+  & .track input::-moz-range-track{height:6px;background:transparent}
+  & .track input::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px;background:var(--teal-d);border:2px solid var(--paper);outline:1.5px solid var(--teal-d);border-radius:50%;transform:translateX(var(--snap,0px))}
+  & .more{display:flex;gap:18px;align-items:center;justify-content:center}
+  /* with the finish stripped off, the finish choices wait: they dim until the switch goes back */
+  & .choices input:disabled+span{opacity:.45;cursor:default}
+  & .divider:has(input:disabled){opacity:.45}
+  & .under{gap:10px}
+  & .under::before{content:"";border:2px solid currentColor;width:14px;height:14px;border-radius:50%}
+  & .under[aria-checked=true]{background:var(--teal-d);color:white}
+  & .under[aria-checked=true]::before{content:"✓";border:0}
+  & .ledger .wrap{max-width:940px;text-align:center}
+  & .edge{max-width:720px;margin:30px auto 36px;font-size:14px}
+  & .edge figcaption{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  & .edge p{color:var(--rust);font-weight:700;margin:12px auto}
+  & table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left}
+  & th,& td{padding:14px 22px;vertical-align:top;text-align:left;width:50%}
+  & thead th{font-size:1.3rem;text-align:center;color:var(--teal-d)}
+  & tbody th{font-size:14px;background:var(--mist);text-align:center}
+  & td+td,& th+th{border-left:1px solid var(--hair)}
+  @media(max-width:860px){
+    & .hero{padding-top:22px}
+    & .hero>p{margin-top:12px}
+    & .hero>.eyebrow{margin-bottom:11px}
+    & .sheet{aspect-ratio:1}
+    & .bob{display:none}
+    & .decisions{flex-direction:column;gap:10px}
+    & .divider{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:0}
+    & .track{grid-row:1;grid-column:span 2;margin-inline:14px}
+    & .divider>span:first-child{text-align:left}
+    & .divider>span:last-child{text-align:right}
+    & .choices{flex-direction:row;width:100%}
+    & .choices label{flex:1 1 0}
+    & .layouts label:nth-child(2){flex-grow:1.5}
+    & .more{flex-direction:column;gap:10px;width:100%}
+    & .under{width:100%}
+    & th,& td{font-size:15px;padding:12px 7px}
+    & thead th{font-size:17px}
+  }
+  /* three choices share one row on a phone, so the tick gives its room to the words and the fill alone marks the choice */
+  @media(max-width:480px){
+    & .choices span{font-size:12px;padding:6px 4px;gap:3px}
+  }
+  @media(max-width:420px){
+    & .choices span::before{display:none}
+  }
+}
