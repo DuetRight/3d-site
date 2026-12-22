@@ -33,15 +33,19 @@ const CYL = (r, h, seg = 16) => new THREE.CylinderGeometry(r, r, h, seg);
 const CACHE = new Map();
 const once = (k, f) => { if (!CACHE.has(k)) CACHE.set(k, f()); return CACHE.get(k); };
 const SUBWAY = { mottle: 0.4, gran: 0.5, scale: 0.4, pool: 0.7, gaps: 0.4, settle: 0.4, bleed: 0.6, hatch: { axis: [1, 0, 0], axis2: [0, 0.305 / 0.076, 0], perUnit: 1 / 0.305, alpha: 0.24, width: 0.7, wobble: 0.02 } };
+const SUBWAY_OFFSET = { ...SUBWAY, hatch: { ...SUBWAY.hatch, brick: 0.5 } };
 const MICRO = () => ({ ...strip(SURFACE.microcement), mottle: 0.7, gran: 0.6, scale: 0.35, streak: [1, 0.5], settle: 0.6 });
 const COLOR = { black: 0x3d3a38, cap: 0x34363a, metal: 0xb9c1c1, display: 0x24474c, glassEdge: 0x4e6a6c, teak: 0xc8ac88, gold: 0xd4a853 };
 export const FINISH = {
   // white 3 x 12 subway, stacked: joints every 0.305 along the wall and 0.076 up it (object-space hatch)
   subway: () => once('subway', () => wash(0xf3efe6, SUBWAY)),
+  // the same tile laid offset: every other course starts half a tile along (opts.tileLay: 'offset')
+  subwayOffset: () => once('subwayOffset', () => wash(0xf3efe6, SUBWAY_OFFSET)),
   microcement: () => once('microcement', () => wash(0xd8cab4, MICRO())),
   // the pony wall's face: one step darker than the walls behind it, with a drawn edge, so the half wall reads
   // apart from the back wall on a phone (review 5)
   ponySubway: () => once('ponySubway', () => wash(0xe2dacb, { ...SUBWAY, edge: [1.6, 0.85, 0.6] })),
+  ponySubwayOffset: () => once('ponySubwayOffset', () => wash(0xe2dacb, { ...SUBWAY_OFFSET, edge: [1.6, 0.85, 0.6] })),
   ponyMicro: () => once('ponyMicro', () => wash(0xc6b497, { ...MICRO(), edge: [1.6, 0.85, 0.6] })),
   floorTile: () => once('floorTile', () => surface('floorTile', { color: 0xd3cbbb, hatch: { axis: [1, 0, 0], axis2: [0, 0, 1], perUnit: 1 / 0.3, alpha: 0.3, width: 0.8, wobble: 0.02 } })),
   roomFloor: () => once('roomFloor', () => surface('floorTile', { color: 0xc9bea9, mottle: 0.7 })),
@@ -69,7 +73,7 @@ export const FINISH = {
   spray: () => once('spray', () => wash(0x3f9db4, { mottle: 0.3, gran: 0.3, scale: 3, pool: 0, gaps: 0, settle: 0, ink: 1, cast: 0 })),
   ring: () => once('ring', () => wash(COLOR.gold, { mottle: 0.4, gran: 0.3, scale: 3, pool: 0, gaps: 0, glow: [0xf2c96a, 0.35], cast: 0, soft: 0.06 })),
 };
-const finishMat = (o) => (o.type === 'tub' && o.era === 'old' ? FINISH.datedTile() : o.finish === 'microcement' ? FINISH.microcement() : FINISH.subway());
+const finishMat = (o) => (o.type === 'tub' && o.era === 'old' ? FINISH.datedTile() : o.finish === 'microcement' ? FINISH.microcement() : o.tileLay === 'offset' ? FINISH.subwayOffset() : FINISH.subway());
 
 function M(geo, material, { cast = true, receive = true, name = '' } = {}) {
   const m = new THREE.Mesh(geo, material);
@@ -350,7 +354,7 @@ export function makeShower(opts = {}) {
     sh.moveTo(0, Y0); sh.lineTo(L, Y0); sh.lineTo(L, top - r); sh.quadraticCurveTo(L, top, L - r, top); sh.lineTo(0, top); sh.lineTo(0, Y0);
     // front face 2 mm behind the front line: flush with the curb's front face it z-fought (ragged ink at the foot)
     const bodyGeo = new THREE.ExtrudeGeometry(sh, { depth: th, bevelEnabled: false, curveSegments: 10 }).translate(0, 0, D - th - 0.002);
-    const body = M(bodyGeo, o.finish === 'microcement' ? FINISH.ponyMicro() : FINISH.ponySubway(), { name: 'pony-body' });
+    const body = M(bodyGeo, o.finish === 'microcement' ? FINISH.ponyMicro() : o.tileLay === 'offset' ? FINISH.ponySubwayOffset() : FINISH.ponySubway(), { name: 'pony-body' });
     addHull(body, 1.3);                                  // its outline on the low tier (extrusions get no drawn box edges)
     const capMesh = M(mergeParts([
       box(0, PONY.capLen, top, PONY.capTop, zP - PONY.capW / 2, zP + PONY.capW / 2, o.finish === 'microcement' ? COLOR.teak : 0xece7dd, 1),

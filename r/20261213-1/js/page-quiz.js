@@ -51,6 +51,7 @@ export function optionsForState(state) {
   const accessible = s.comfort === 'accessible';
   const common = {
     finish: s.finish,
+    tileLay: 'offset',   // subway tile is drawn offset here (Angelo, 2026-12-21); other pages keep the kit's stacked default
     head: s.head,
     grabBar: accessible,
     handShower: accessible ? true : s.head === 'rain',

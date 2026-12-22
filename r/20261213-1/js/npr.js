@@ -318,6 +318,7 @@ uniform vec3 uHatchA;   // object-space axis of drawn lines (siding, grain, grou
 uniform vec3 uHatchB;   // optional second axis (grid)
 uniform vec4 uHatch;    // lines per unit, alpha, width px, wobble
 uniform vec4 uHatchUv;  // strokes per unit of u, of v, alpha, width px
+uniform float uHatchBrick; // 0 = plain grid; else each course along uHatchB shifts its uHatchA joints by this part of a tile (0.5 = offset tile)
 uniform float uSheen;   // diagonal paper streaks (glass)
 uniform vec2 uRim;      // see-through washes: a band of stronger tint inside the border (width CSS px, alpha): the green edge of a pane
 varying vec3 vWorldPos;
@@ -484,8 +485,24 @@ void main() {
   // --- drawn lines that belong to the surface (siding, wood grain, grout): ink, so they are there before the paint ---
   if (uHatch.y > 0.0) {
     float wobb = (nO.b - 0.5) * uHatch.w;
-    float ln = nprLine(dot(vObjPos, uHatchA) * uHatch.x + wobb, uHatch.z);
-    if (dot(uHatchB, uHatchB) > 0.0) ln = max(ln, nprLine(dot(vObjPos, uHatchB) * uHatch.x + wobb, uHatch.z));
+    float ln;
+    if (uHatchBrick > 0.0 && dot(uHatchB, uHatchB) > 0.0) {
+      // offset (running bond) tile: the bed joints stay where they are, the end joints of every other course shift.
+      // On a face square to uHatchA the joints run along the face instead, so return walls get end joints too.
+      float cb = dot(vObjPos, uHatchB) * uHatch.x + wobb;
+      vec3 ha = uHatchA;
+      if (abs(dot(normalize(vNormalO), normalize(ha))) > 0.7) ha = cross(normalize(uHatchB), normalize(ha)) * length(ha);
+      float course = floor(cb + 0.5);
+      float ca = dot(vObjPos, ha) * uHatch.x + wobb + uHatchBrick * mod(course, 2.0);
+      // fwidth of the shifted coordinate jumps at each bed joint; take it from the unshifted one so the joints stay crisp
+      float fwa = max(fwidth(dot(vObjPos, ha) * uHatch.x + wobb), 1.0e-5);
+      float dla = abs(fract(ca) - 0.5) / fwa / uDpr;
+      float la = (1.0 - smoothstep(uHatch.z * 0.5, uHatch.z * 0.5 + 0.9, dla)) * (1.0 - smoothstep(0.18, 0.42, fwa));
+      ln = max(la, nprLine(cb, uHatch.z));
+    } else {
+      ln = nprLine(dot(vObjPos, uHatchA) * uHatch.x + wobb, uHatch.z);
+      if (dot(uHatchB, uHatchB) > 0.0) ln = max(ln, nprLine(dot(vObjPos, uHatchB) * uHatch.x + wobb, uHatch.z));
+    }
     ln *= smoothstep(0.22, 0.5, nO2.b + (nO.g - 0.5) * 0.5);
     col = mix(col, uInk, ln * uHatch.y);
   }
@@ -598,7 +615,7 @@ function prepAlphaMap(tex) {
 //   mapRepeat [u, v] (default: the texture's own repeat and offset)
 //   edge [widthPx, alpha, wobblePx] always-on drawn border · lowEdge widthPx (drawn border on the low tier only; default 1.2, 0 = off)
 //   border 0..3 (force which face borders exist; default: read from the geometry type)
-//   erode · ground [rx, rz, softness] + groundWobble · hatch { axis:[x,y,z], axis2, perUnit, alpha, width, wobble }
+//   erode · ground [rx, rz, softness] + groundWobble · hatch { axis:[x,y,z], axis2, perUnit, alpha, width, wobble, brick (0.5 = offset tile courses) }
 //   hatchUv [perU, perV, alpha, widthPx] · sheen 0..1 · rim [widthPx, alpha] (see-through washes: stronger tint inside the border)
 //   flat (faceted shading) · mist (go into the mist beyond the painted ground: pale, no ink, then gone, at full size)
 //   wash 0..1 (start value of the paint-in) · depthWrite · polygonOffset (decals)
@@ -653,6 +670,7 @@ export function wash(color, o = {}) {
     uHatchB: { value: new THREE.Vector3(...(h && h.axis2 ? h.axis2 : [0, 0, 0])) },
     uHatch: { value: h ? new THREE.Vector4(h.perUnit ?? 8, h.alpha ?? 0.3, h.width ?? 0.9, h.wobble ?? 0.25) : new THREE.Vector4(0, 0, 0, 0) },
     uHatchUv: { value: new THREE.Vector4(...(o.hatchUv || [0, 0, 0, 0.8])) },
+    uHatchBrick: { value: h && h.brick ? +h.brick : 0 },
     uSheen: { value: o.sheen ?? 0 },
     uRim: { value: new THREE.Vector2(...(o.rim || [0, 0])) },
     uId: { value: o.id !== undefined ? o.id * 0.6180339 : (++idSeq) * 0.6180339 },
