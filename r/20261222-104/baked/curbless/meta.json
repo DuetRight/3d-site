@@ -1,0 +1,58 @@
+{
+ "variant": "curbless",
+ "size": 4096,
+ "samples": 512,
+ "atlases": {
+  "shower": {
+   "k": 16.317636489868164,
+   "objects": [
+    "Back wall above niche",
+    "Back wall below niche",
+    "Back wall left of niche",
+    "Back wall right of niche",
+    "Bathroom floor (microcement)",
+    "Head wall (microcement)",
+    "Niche back",
+    "Pony wall (microcement, rounded corner)",
+    "Shower floor (microcement, sloped)",
+    "Valve wall (entry side, microcement)"
+   ]
+  },
+  "room": {
+   "k": 16.991222381591797,
+   "objects": [
+    "Baseboard left",
+    "Baseboard right",
+    "Door wall left low",
+    "Door wall right low",
+    "Left wall low",
+    "Mirror frame",
+    "Right wall (paint)",
+    "Sink",
+    "Toilet bowl",
+    "Toilet pedestal",
+    "Toilet seat",
+    "Toilet tank",
+    "Toilet tank lid",
+    "Vanity cabinet",
+    "Vanity door L",
+    "Vanity door R",
+    "Vanity toe kick",
+    "Vanity top"
+   ]
+  }
+ },
+ "glb_bytes": 119412,
+ "seconds": 931,
+ "noexport": [
+  "Ceiling",
+  "Door casing L",
+  "Door casing R",
+  "Door casing head",
+  "Door wall header",
+  "Door wall left upper",
+  "Door wall right upper",
+  "Left wall upper",
+  "Shower floor underside"
+ ]
+}
