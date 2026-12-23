@@ -1,0 +1,347 @@
+/* The same buttons in the same place on every public 3D model. Version 1, December 22, 2026.
+   On the model: only the gold "Start the tour", bottom left. Above it: nothing. Under it, always in this order:
+   1 the view   2 what you see   3 where you look   4 try it   5 part by part   6 small text
+   Only places are set here. Colors, letters and words are the page's own. */
+
+/* ---- the gold button. The same values as start-tour-button.html */
+.ml-gold.ml-gold.ml-gold,#dr#dr .ml-gold{position:absolute;left:14px;right:auto;top:auto;bottom:14px;z-index:6;width:auto;height:auto;margin:0;padding:0;border:0;background:none;transform:none;pointer-events:none}
+.ml-gold.ml-gold.ml-gold:not(.none),#dr#dr .ml-gold:not(.none){display:block}
+.ml-gold.ml-gold.ml-gold>button,#dr#dr .ml-gold>button{pointer-events:auto;font-family:inherit;font-size:17px;font-weight:700;line-height:1;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;height:auto;min-width:0;min-height:52px;margin:0;padding:0 22px 0 18px;border:2px solid #fff;border-radius:28px;background:#D4A853;color:#1C2729;cursor:pointer;box-shadow:0 6px 20px rgba(28,39,41,.34);touch-action:manipulation}
+.ml-gold.ml-gold.ml-gold>button:hover,#dr#dr .ml-gold>button:hover{background:#D4A853;color:#1C2729;filter:brightness(1.06)}
+.ml-gold.ml-gold.ml-gold>button:focus-visible,#dr#dr .ml-gold>button:focus-visible{outline:3px solid #025965;outline-offset:2px}
+.ml-gold.ml-gold.ml-gold>button::before,.ml-gold.ml-gold.ml-gold>button::after{content:none}
+.ml-gold.ml-gold.ml-gold svg,#dr#dr .ml-gold svg{position:static;display:block;width:16px;height:18px;flex:none;fill:currentColor;stroke:none}
+/* hidden while the tour plays, and back after it */
+html.gt-on .ml-gold.ml-gold.ml-gold,html.gt-on #dr#dr .ml-gold.ml-gold{display:none}
+/* no 3D: no tour, and no line about it */
+.ml-root:has(.ml-gold.none) .ml-tour-note{display:none}
+@media(scripting:none){.ml-gold.ml-gold.ml-gold,.ml-tour-note{display:none}}
+
+/* ---- the rows */
+.ml-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:var(--ml-gap,8px);width:auto;max-width:none;min-width:0;margin:10px 0 0;padding:0;text-align:left}
+.ml-row.ml-row:not(:has(>:not([hidden]))),.ml-row.ml-row:has(>.ml-x:only-child>[hidden]:only-child){display:none}
+.ml-row>*{margin:0}
+.ml-text{margin:12px 0 0;padding:0;text-align:left;font-size:14px;line-height:1.5}
+.ml-text.ml-text.ml-text>*{margin:0;max-width:none}.ml-text.ml-text.ml-text>*+*{margin-top:4px}
+/* what the model makes for itself, in its row */
+.explore.ml-x.ml-x{display:contents}
+.explore.ml-x.ml-x label{margin:0;max-width:100%}.explore.ml-x.ml-x .row{margin:0;justify-content:flex-start;gap:var(--ml-gap,8px)}
+.explore.ml-part.ml-part{display:block;width:100%;max-width:none;margin:0;text-align:left}
+.explore.ml-part.ml-part>.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:0 12px;margin:0}
+.explore.ml-part.ml-part .part{max-width:none;min-height:3.9em;margin:0;display:flex;flex-direction:column;justify-content:center;text-align:left}
+.explore.ml-part.ml-part .count{min-width:3.6em;text-align:right;white-space:nowrap}
+[data-ml="5"]{margin:10px 0 0;min-width:0}
+.ml-end.ml-end.ml-end{margin:16px 0 0}
+/* after the tour the page hides its start button. Here it stays, so it is always in the same corner */
+.ml-gold.ml-gold.ml-gold>button[hidden]:not([data-a]){display:inline-flex!important}
+
+@media(max-width:860px){
+  .ml-gold.ml-gold.ml-gold,#dr#dr .ml-gold{left:10px;bottom:10px}
+  .ml-gold.ml-gold.ml-gold>button,#dr#dr .ml-gold>button{font-size:15.5px;min-height:46px;padding:0 17px 0 14px;gap:8px}
+  .ml-gold.ml-gold.ml-gold svg,#dr#dr .ml-gold svg{width:14px;height:16px}
+  .ml-root .ml-row.ml-row :is(button,summary,select),.ml-root .drawing-states button{min-height:44px}
+}
+@media(max-width:760px){
+  /* a longer row slides sideways. 4 px around it, so the ring around a focused button is not cut off */
+  .ml-slide.ml-slide,.ml-root .drawing-states{flex-wrap:nowrap;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;gap:var(--ml-gap,8px);padding:4px;margin-inline:-4px;margin-block:6px 0;scroll-padding:4px}
+  .ml-slide::-webkit-scrollbar,.ml-root .drawing-states::-webkit-scrollbar{display:none}
+  .ml-slide>*,.ml-slide>.ml-x>*,.ml-root .drawing-states>*{flex:none;white-space:nowrap}
+  /* ‹ name and note › with a small arrow on both sides, as the finished rooms have it */
+  .explore.ml-part.ml-part>.row{grid-template-columns:44px minmax(0,1fr) 44px;gap:0 10px}
+  .explore.ml-part.ml-part [data-step]{grid-row:1/3;width:44px;min-width:44px;padding:0}
+  .explore.ml-part.ml-part [data-step="1"]{grid-column:3;font-size:0}
+  .explore.ml-part.ml-part [data-step="1"]::after{content:"›";font-size:16px}
+  .explore.ml-part.ml-part .part{grid-area:1/2;min-height:6em}
+  .explore.ml-part.ml-part .count{grid-area:2/2;text-align:left;min-height:1.4em}
+}
+
+/* ---- the player of the project pages: kitchen, front steps, shower floor, bathroom in design, Lincoln Park */
+.project-player .ml-model{position:relative}
+.project-player.drawing-on .ml-model>.player-stage{display:none}
+@media(scripting:none){.project-player.drawing-on .ml-model>.player-stage{display:block!important}}
+.project-player:not(.expanded-player,.comparing-detail) .ml-model :is(.sheet,.player-stage){aspect-ratio:1.32}
+.project-player .compare-bar{border:0;border-top:1px solid #dce2df}
+.project-player .player-toolbar.ml-row{position:relative;justify-content:flex-start;margin:0;padding:9px 12px;gap:8px}
+.project-player .ml-row .player-tabs{margin:0 auto 0 0;gap:4px;flex:none}
+.project-player .ml-row .player-tabs button{min-height:38px;padding:8px 14px;border:1px solid transparent;border-radius:999px;background:transparent;color:#025965;font-size:.86rem;font-weight:600}
+.project-player .ml-row .player-tabs button:not([aria-pressed=true]):enabled:hover{background:#e9f2f1;border-color:transparent}
+.project-player .ml-row .player-tabs button[aria-pressed=true]{background:#037887;border-color:#037887;color:#fff}
+.project-player .ml-tools{display:flex;align-items:center;gap:var(--ml-gap,6px);min-width:0}
+.project-player .ml-tools .camera-actions:not([hidden]),.project-player .ml-tools .walk-actions:not([hidden]){display:flex;flex-wrap:nowrap;align-items:center;gap:var(--ml-gap,6px);flex:none}
+.project-player .ml-tools.ml-tools .expand-scene{margin:0}
+/* what is inside "More views" opens on a line of its own under the row, so no button jumps away */
+.project-player .ml-row .camera-more-options{position:absolute;left:12px;right:12px;bottom:9px;max-width:none;margin:0;justify-content:flex-end}
+.project-player .ml-row:has(.camera-more[open]:not([hidden])){padding-bottom:53px}
+.project-player .ml-row .scene-select-label{flex:0 1 auto;flex-wrap:nowrap}
+.project-player .ml-row .point-panel{margin:0}
+.project-player .ml-row .point-buttons{gap:var(--ml-gap,5px)}
+.project-player:has(.point-panel[hidden]) .point-note{display:none}
+/* the tabs already say "3D model" and "At eye level", so the model's own second pair stays hidden, as on today's page */
+.project-player .explore .mode,.project-player .explore.ml-part.ml-part>.mode{display:none}
+.project-player .explore button{font:650 .84rem/1.3 Inter,system-ui,sans-serif;min-height:44px;padding:8px 13px;border:1px solid #bacdc9;border-radius:6px;background:#fff;color:#025965;cursor:pointer}
+.project-player .explore button:hover{border-color:#037887;background:#f0f7f5}
+.project-player .explore :focus-visible{outline:3px solid #025965;outline-offset:2px}
+.project-player [data-ml="5"]:empty{min-height:62px}
+.project-player .ml-text{color:#4c5553;font-size:.82rem}.project-player .ml-text.ml-text>.model-notes{margin-top:6px}
+@media(pointer:coarse){.project-player .ml-row:has(.camera-more[open]:not([hidden])){padding-bottom:61px}}
+@media(max-width:760px){
+  .project-player .player-toolbar.ml-row{padding:6px 8px;gap:2px 8px}
+  .project-player .ml-row .player-tabs{flex:1 0 100%;flex-wrap:nowrap;gap:2px}
+  .project-player .ml-row .player-tabs button{min-height:44px;padding:8px 12px}
+  .project-player .ml-tools.ml-slide{flex:1 0 100%;margin-block:0}
+  .project-player .ml-row .camera-more-options{left:8px;right:8px;bottom:6px;justify-content:flex-start}
+  .project-player .ml-row:has(.camera-more[open]:not([hidden])){padding-bottom:56px}
+  .project-player .ml-slide .scene-select-label select{flex:none;width:auto;max-width:15rem}
+  .project-player .ml-slide .point-buttons{flex-wrap:nowrap}.project-player .ml-slide .point-buttons>*{flex:none}
+  /* "View" and "Inspect" have a row each. The menu keeps its width, and only the buttons of "Inspect" slide */
+  .project-player .ml-slide[data-ml="3"]{flex-wrap:wrap;overflow:visible;gap:8px;margin-inline:0;margin-block:10px 0;padding:0}
+  .project-player .ml-slide[data-ml="3"]>:is(.scene-select-label,.single-view,.point-panel){flex:0 0 100%;min-width:0;max-width:100%}
+  .project-player .ml-slide[data-ml="3"] .scene-select-label select{flex:0 1 auto;max-width:100%}
+  .project-player .ml-slide[data-ml="3"] .point-buttons{overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;gap:var(--ml-gap,8px);margin:0 -4px;padding:4px;scroll-padding:4px}
+  .project-player .ml-slide[data-ml="3"] .point-buttons::-webkit-scrollbar{display:none}
+}
+@media(max-width:600px){.project-player:not(.expanded-player,.comparing-detail) .ml-model :is(.sheet,.player-stage){aspect-ratio:4/5}}
+@media(max-width:600px){
+  /* the front steps are a tall model: more height, so the gold button stays clear of them */
+  .project-player[data-dr-model^=spanish]:not(.expanded-player,.comparing-detail) .ml-model :is(.sheet,.player-stage){aspect-ratio:.61}
+  /* Lincoln Park has no tour yet, so its model needs no room for the button */
+  .project-player:not(.drawing-on,.expanded-player,.comparing-detail) .ml-model .player-stage{aspect-ratio:1}
+}
+
+/* ---- the finished rooms */
+.room3d .rows>*{margin:0}
+.room3d .ml-row>b{width:auto}
+.room3d .rows .ml-text{font-size:14px;color:#424143}.room3d .ml-text .hint{margin:0}.room3d .rows .ml-text .src{margin-top:0}
+.room3d .ml-gold svg{order:-1}
+/* two rooms reach the bottom left corner of their picture: the picture keeps its size, and a little room below it is for the gold button */
+@media(min-width:761px){.room3d:has([src*=gl-poster]){--ml-air:56px}.room3d:has([src*=ow-poster]){--ml-air:30px}.room3d .stage:not(.gt-host){height:calc(clamp(400px,62vh,620px) + var(--ml-air,0px))}.room3d .stage:not(.gt-host) :is(#model,.poster){height:calc(100% - var(--ml-air,0px))}}
+/* on a phone the picture is taller, so the button lies below the floor */
+@media(max-width:760px){.room3d .stage:not(.gt-host){height:clamp(400px,100svh - 132px,560px)}.room3d .ml-row>b{width:auto}.room3d .ml-row.ml-row #acts{flex:none;flex-wrap:nowrap;gap:var(--ml-gap,8px)}.room3d .rows>.ml-slide{margin-block:-4px}}
+
+/* ---- the service pages: words, a drawing (.sheet) and its choices */
+.dr3d .ml-root{--ml-one:44px}
+.dr3d .ml-under{min-width:0;text-align:left}
+.dr3d .ml-root .ml-row[data-ml="1"]{display:flex;min-height:var(--ml-one)}
+.dr3d[data-dr-page] .ml-root .ml-row [data-reset]{margin:0;min-height:44px;padding:8px 12px}
+.dr3d .ml-root .ml-row:has(.mode:not([hidden])) [data-reset]{margin-left:auto}
+/* "Reset view" is there as soon as the model is, so nothing jumps when you turn it */
+.dr3d[data-live] .ml-root .ml-row [data-reset][hidden]{display:inline-flex!important}
+.dr3d[data-dr-page] .ml-root.ml-root .caption{display:block;width:auto;max-width:none;min-height:0;margin:10px 0 0;text-align:left}
+.dr3d[data-dr-page] .ml-root.ml-root .caption p{max-width:62ch;margin:0}
+.dr3d[data-dr-page] .ml-root .ml-text .chip{margin:0 0 4px}
+.dr3d .ml-root .ml-text{color:var(--muted)}
+.dr3d .ml-root .ml-in{display:contents}
+.dr3d .ml-root [data-ml="4"] label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.dr3d .ml-root .explore label{margin:0}
+
+/* microcement bathrooms: the tones stay beside the model */
+.dr3d .mineral.ml-root>:is(.ml-row,[data-ml],.ml-end){margin-right:18px}
+@media(min-width:861px){
+  .dr3d[data-dr-page] .mineral.ml-root{grid-template-rows:auto auto 1fr auto auto auto auto}
+  .dr3d[data-dr-page] .mineral.ml-root>.sheet{grid-area:1/2/4/3}
+  .dr3d .mineral.ml-root>.notes{grid-area:2/1}
+  .dr3d .mineral.ml-root>.ml-side{grid-area:3/1/8/2}
+  .dr3d .mineral.ml-root>[data-ml="1"]{grid-area:4/2}.dr3d .mineral.ml-root>[data-ml="5"]{grid-area:5/2}.dr3d .mineral.ml-root>[data-ml="6"]{grid-area:6/2}.dr3d[data-dr-page] .mineral.ml-root>.ml-end{grid-area:7/2}
+}
+@media(max-width:860px){.dr3d .mineral.ml-root>.ml-side{margin-right:18px}.dr3d[data-dr-page] .mineral.ml-root .decisions{margin-right:0}}
+
+/* microcement and tile */
+.dr3d .compare .ml-under{max-width:1040px;margin:auto}
+.dr3d[data-dr-page] .compare.ml-root .decisions{align-items:flex-start}
+.dr3d[data-dr-page] .compare.ml-root .decisions .choices{justify-content:flex-start}
+.dr3d[data-dr-page] .compare.ml-root .decisions .more{justify-content:flex-start;flex-wrap:wrap}
+
+/* on a phone the drawing fills its square, so a little room below it is for the gold button */
+@media(max-width:600px){.dr3d[data-dr-page] .compare.ml-root .sheet:not(.gt-host){aspect-ratio:auto;height:100vw}.dr3d[data-dr-page] .compare.ml-root .sheet:not(.gt-host)>:is(.drawing,.poster){height:calc(100% - 36px)}}
+
+/* waterproofing: the numbers stay on the drawing. On a phone they are a row, as before */
+.dr3d[data-dr-page] .flood.ml-root :is(.fill,.pins){margin:0}
+@media(min-width:861px){.dr3d .flood.ml-root [data-ml="3"]:not(:has(>.ml-x)){margin:0}}
+
+/* shower glass: the kinds of glass stay beside the model */
+@media(min-width:1025px){
+  .dr3d[data-dr-page] .glazing.ml-root{row-gap:0;align-items:start;grid-template-rows:auto auto auto auto auto 1fr}
+  .dr3d .glazing.ml-root>.intro{grid-area:1/1/7/2;align-self:center}
+  .dr3d .glazing.ml-root>.sheet{grid-area:1/2}
+  .dr3d .glazing.ml-root>.ml-side{grid-area:1/3/7/4;align-self:center}
+  .dr3d .glazing.ml-root>[data-ml="1"]{grid-area:2/2}.dr3d .glazing.ml-root>[data-ml="5"]{grid-area:3/2}.dr3d .glazing.ml-root>[data-ml="6"]{grid-area:4/2}.dr3d[data-dr-page] .glazing.ml-root>.ml-end{grid-area:5/2}
+}
+@media(max-width:1024px){
+  .dr3d[data-dr-page] .glazing.ml-root>*{align-self:center}
+  .dr3d[data-dr-page] .glazing.ml-root>:not(.intro){width:min(100%,420px)}
+  .dr3d[data-dr-page] .glazing.ml-root>:is([data-ml],.ml-side){margin:0}
+  .dr3d[data-dr-page] .glazing.ml-root .specs{flex-direction:column}
+  .dr3d[data-dr-page] .glazing.ml-root .specs>.decisions{order:-1}
+}
+
+/* small bathroom: door and wet zone stay beside the model */
+@media(min-width:861px){
+  .dr3d[data-dr-page] .draft.ml-root{grid-template-rows:auto auto 1fr auto auto auto auto}
+  .dr3d[data-dr-page] .draft.ml-root>.board{grid-area:1/1/4/2}
+  .dr3d .draft.ml-root>.intro{grid-area:1/2}
+  .dr3d .draft.ml-root>.ml-side{grid-area:2/2/8/3}
+  .dr3d .draft.ml-root>[data-ml="1"]{grid-area:4/1}.dr3d .draft.ml-root>[data-ml="5"]{grid-area:5/1}.dr3d .draft.ml-root>[data-ml="6"]{grid-area:6/1}.dr3d[data-dr-page] .draft.ml-root>.ml-end{grid-area:7/1}
+}
+.dr3d[data-dr-page] .draft.ml-root .tilt{margin:0;min-height:44px}
+@media(max-width:860px){.dr3d[data-dr-page] .draft.ml-root>:is([data-ml],.ml-side){width:min(100%,640px)}}
+
+/* tub to shower: the five steps lie under their pictures. Row 1 is always 54 px, so a tap on a picture still finds its step */
+.dr3d[data-dr-page] .conversion.ml-root .key{left:auto;right:24px}
+.dr3d .conversion.ml-root .ml-row[data-ml="1"]{height:44px;flex-wrap:nowrap}
+.dr3d[data-dr-page] .conversion.ml-root .film .choices:first-child label:not(:has(:checked))::after{bottom:calc(100% + 66px)}
+.dr3d[data-dr-page] .conversion.ml-root .film .choices:last-child{margin-left:0}
+@media(max-width:599px){.dr3d[data-dr-page] .conversion.ml-root .film{--h:max(290px,125vw - 9px)}}
+
+/* walk-in and dual showers: everything under the drawing */
+@media(min-width:861px){.dr3d .section-cut.ml-root>.ml-under{grid-area:2/2}}
+@media(max-width:860px){.dr3d .section-cut.ml-root>.ml-under{width:100%}}
+.dr3d[data-dr-page] .section-cut.ml-root .helper{text-align:left;margin:0}
+/* the floor joists reach the left edge, so a little room below the drawing is for the gold button. The floor line beside it keeps its height */
+.dr3d[data-dr-page] .section-cut.ml-root{--ml-air:32px}
+.dr3d[data-dr-page] .section-cut.ml-root .sheet:not(.gt-host){aspect-ratio:auto;height:calc(var(--w)*.8 + var(--ml-air))}
+.dr3d[data-dr-page] .section-cut.ml-root .sheet:not(.gt-host) .inner{height:calc(100% - var(--ml-air))}
+.dr3d[data-dr-page] .section-cut.ml-root .datum{top:calc((100% - var(--ml-air))*.72 - .5px)}
+@media(min-width:861px){.dr3d[data-dr-page] .section-cut.ml-root .intro{margin-bottom:calc(var(--w)*.224 + 28px + var(--ml-air))}.dr3d[data-dr-page] .section-cut.ml-root>.start{margin-bottom:calc(var(--w)*.224 - 72px + var(--ml-air))}}
+@media(max-width:860px){.dr3d[data-dr-page] .section-cut.ml-root{--w:calc(100vw - 32px);--ml-air:38px}}
+
+/* lighting: the switches stay beside the model. The rows are as wide as the drawing */
+.dr3d[data-dr-page] .lights.ml-root{--ml-w:min(calc(100vw - 48px),calc(clamp(340px,56svh,650px)*4/3))}
+.dr3d[data-dr-page] .lights.ml-root>:is([data-ml="1"],[data-ml="3"],[data-ml="5"],[data-ml="6"]){width:var(--ml-w);margin-top:0}
+.dr3d[data-dr-page] .lights.ml-root :is(.notes,.explore .part){text-align:left;justify-items:start}
+.dr3d[data-dr-page] .lights.ml-root .caption{color:white}
+.dr3d[data-dr-page] .lights.ml-root .ml-text{color:var(--mist)}
+@media(min-width:960px){
+  .dr3d[data-dr-page] .lights.ml-root{--ml-w:min(100%,calc(clamp(400px,calc(100svh - 236px),700px)*4/3));grid-template-rows:auto auto auto 1fr auto auto auto auto}
+  .dr3d[data-dr-page] .lights.ml-root>:is([data-ml="1"],[data-ml="3"],[data-ml="5"],[data-ml="6"]){justify-self:center}
+  .dr3d[data-dr-page] .lights.ml-root>[data-ml="1"]{grid-area:5/2;margin-top:-6px}.dr3d[data-dr-page] .lights.ml-root>[data-ml="3"]{grid-area:6/2}.dr3d[data-dr-page] .lights.ml-root>[data-ml="5"]{grid-area:7/2}.dr3d[data-dr-page] .lights.ml-root>[data-ml="6"]{grid-area:8/2}
+}
+@media(max-width:860px){.dr3d[data-dr-page] .lights.ml-root{--ml-w:calc(100% - 24px)}.dr3d[data-dr-page] .lights.ml-root>.decisions{width:var(--ml-w)}}
+/* on a phone "Next part" keeps its words and its one arrow, as on a computer */
+@media(max-width:760px){
+  .dr3d[data-dr-page] .lights.ml-root .explore.ml-part>.row{grid-template-columns:44px minmax(0,1fr) auto}
+  .dr3d[data-dr-page] .lights.ml-root .explore.ml-part [data-step="1"]{width:auto;padding:6px 12px;font-size:14px;white-space:nowrap}
+  .dr3d[data-dr-page] .lights.ml-root .explore.ml-part [data-step="1"]::after{content:none}
+}
+
+/* bathroom renovation, the wide drawing: all buttons lie under it. On a phone the page's title stands above the model, as on every other page */
+.dr3d[data-dr-page] .flagship.ml-root>.near{display:none}
+.dr3d[data-dr-page] .flagship.ml-root .ml-under .decisions.decisions.decisions{width:auto;max-width:none;margin:0;padding:0;transform:none;background:none}
+.dr3d[data-dr-page] .flagship.ml-root .ml-under .choices{justify-content:flex-start}
+.dr3d .flagship.ml-root>.ml-under{grid-column:1;min-width:0}
+@media(min-width:1025px){
+  .dr3d[data-dr-page] .flagship.ml-root{grid-template-rows:auto auto auto}
+  .dr3d .flagship.ml-root>.ml-under{grid-row:3;width:52%;margin:0 0 0 4%}
+  .dr3d[data-dr-page] .flagship.ml-root>.lead.lead.lead{display:block;grid-row:3;justify-self:end;width:min(46ch,36%);margin:18px 4% 0 0}
+}
+@media(max-width:1024px){
+  .dr3d[data-dr-page] .flagship.ml-root>.headline.headline{grid-row:1;margin:22px 18px 12px}
+  .dr3d[data-dr-page] .flagship.ml-root>.sheet{grid-row:2}
+  .dr3d .flagship.ml-root>.ml-under{grid-row:3;margin:0 18px}
+  .dr3d[data-dr-page] .flagship.ml-root>.lead.lead{grid-row:4}
+}
+
+/* the style quiz: the questions stay beside the model, on a phone below it */
+.page-quiz .qz3d.ml-root [data-ml="1"]{display:flex;min-height:44px}
+.page-quiz .qz3d.ml-root [data-ml="1"] [data-reset]{font:600 14px/1.2 var(--font);min-height:44px;padding:0 12px 0 0;border:0;background:none;color:#025965;text-decoration:underline;cursor:pointer}
+.page-quiz .qz3d[data-live].ml-root [data-ml="1"] [data-reset][hidden]{display:inline-flex!important}
+.page-quiz .qz3d.ml-root .quiz-views{margin-top:10px}
+@media(max-width:760px){.page-quiz .qz3d.ml-root .quiz-views{display:flex}.page-quiz .qz3d.ml-root .quiz-pill{flex:none}}
+
+/* ---- the signature designs: the words and choices stay beside the model */
+.sg-view.ml-root .ml-gold>.btn:hover{transform:none}
+/* the rooms stand near the bottom left corner: the picture keeps its size, and a little room below it is for the gold button */
+.sg-view.ml-root .ml-model{position:relative;padding-bottom:44px}
+.sg-view.ml-root .sg-rail .sp,.sg-view.ml-root .sg-rail [data-a=tour]{display:none}
+.sg-view.ml-root .sg-do{display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;margin-top:10px}
+.sg-view.ml-root #act.many{flex:1 1 0;padding:0;scrollbar-width:none}
+.sg-view.ml-root #act.many::-webkit-scrollbar{display:none}
+@media(max-width:860px){.sg-view.ml-root .ml-model{padding-bottom:40px}}
+@media(max-width:860px),(max-height:820px){
+  /* the model stays in view while you read, so on a small screen rows 1 and 4 share one line: the reading room is as large as before */
+  .sg-view.ml-root .ml-lines{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:7px}
+  .sg-view.ml-root :is(.sg-rail,.sg-do){margin:0}
+  .sg-view.ml-root .sg-do{min-height:0}
+  .sg-view.ml-root .sg-say{margin-top:6px}
+  .sg-view.ml-root .sg-do:has(>.many){flex:1 1 100%}
+}
+/* no 3D on this device: only the picture, no free room */
+.sg-view.ml-root:has(#off:not([hidden])) .ml-model{padding-bottom:0}.sg-view.ml-root:has(#off:not([hidden])) .ml-gold{display:none}
+
+/* ---- the rooms that fill the window (two bathrooms, Alki, Admiral, Broadview): the rows follow each other on as many lines as before, so the model keeps its size */
+.dr-room .bar.bar .vw{margin:0}
+@media(min-width:861px){.dr-room .ml-root :is(.ml-flow,.ml-set,.main){display:contents}.dr-room .ml-root .ml-flow{margin:0}
+  /* Alki: "Exploded view" stays together with the rest of row 4, on the same two lines */
+  .dr-room[data-room=alki] .ml-root .ml-set[data-ml="4"]{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+}
+@media(max-width:860px){
+  .dr-room .ml-root .ml-set[data-ml="1"]{display:flex;padding:0 12px}
+  .dr-room .ml-root .ml-flow.ml-slide{display:flex;gap:var(--ml-gap,8px);margin:4px 0 0;padding:4px 12px}
+  .dr-room .ml-root .ml-flow :is(.ml-set,.main,.strip){display:flex;flex:none;gap:var(--ml-gap,8px);margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .dr-room .ml-root .seg button{min-height:44px}
+  /* a little narrower, so "Colors" is cut at the edge and everybody sees that the row goes on */
+  .dr-room:is([data-room=alki],[data-room=admiral],[data-room=broadview]) .ml-root .ml-flow .seg button{padding:0 9px}
+}
+.dr-room .ml-gold.ml-gold.ml-gold>button,.dr-room .ml-gold.ml-gold.ml-gold>button:hover{background:var(--gold);color:var(--deep)}
+/* Admiral on a phone: its floor reaches the corner, so a little room below the picture is for the gold button */
+@media(max-width:860px){.dr-room[data-room=admiral] .ml-root .stage-wrap:not(.gt-host){height:calc(42svh + 36px);padding-bottom:36px}}
+.dr-room.flat .ml-gold.ml-gold.ml-gold{display:none}
+.dr-room .ml-root .ml-tour-note{margin:0;font-size:14px;white-space:nowrap}
+@media(max-width:860px){.dr-room .ml-root .ml-flow .ml-tour-note{flex:none;align-self:center;padding:0 4px}}
+
+/* ---- the other rooms from Our Design: the buttons stand under the picture. The picture gives up one row of buttons for it, so both stay on one screen */
+.dr-mp .ml-root .mp-stage.mp-stage{height:calc(100vh - 84px - 58px);height:calc(100svh - 84px - 58px);min-height:402px}
+.dr-mp .ml-root .mp-bar{position:static;gap:8px 24px;padding:7px clamp(16px,4vw,56px);background:#FFFDFA}
+.dr-mp .ml-root .ml-flow{display:flex;gap:var(--ml-gap,8px);margin:0}
+.dr-mp .ml-root .ml-set{display:flex;gap:var(--ml-gap,8px);flex:none}
+.dr-mp .ml-root .ml-set+.ml-set{margin-left:8px}
+.dr-mp .ml-root .ml-text{display:flex;flex:1 1 auto;align-items:center;gap:8px;margin:0}
+.dr-mp .ml-root .ml-text.ml-text.ml-text>*+*{margin-top:0}
+.dr-mp .ml-root .mp-bar .ml-text span{flex:1 1 auto}
+@media(max-width:600px){
+  .dr-mp .ml-root .mp-stage.mp-stage{height:calc(100svh - 70px - 58px)}
+  .dr-mp .ml-root .mp-bar{gap:4px 24px}
+  .dr-mp .ml-root .ml-flow.ml-slide{flex:0 1 auto;max-width:calc(100% + 8px);margin:-1px -4px;padding:4px;gap:var(--ml-gap,6px)}
+  .dr-mp .ml-root .ml-set{gap:var(--ml-gap,6px)}.dr-mp .ml-root .ml-set+.ml-set{margin-left:0}
+  .dr-mp .ml-root .ml-flow .mp-b{padding:0 10px}
+  .dr-mp .ml-root .ml-text{flex-basis:100%}
+}
+
+/* ---- Our Process: one line under the model as before, the turn button first. The step in the middle takes the free width */
+.op-side.ml-root .op-bar :is(.ml-set){display:contents}
+.op-side.ml-root .op-now{flex:1 1 0}
+.op-side.ml-root .ml-text{margin:0;flex:0 1 auto;font-size:13px;line-height:1.35}
+.op-side.ml-root .ml-text .op-hint.op-hint{margin:0!important;font-size:13px;line-height:1.35}
+.op-side.ml-root .ml-text .ml-tour-note{color:#5a6b6c}
+.op-none .op-side.ml-root .ml-gold.ml-gold.ml-gold{display:none}
+@media(min-width:861px){.op-side.ml-root .ml-text{max-width:24em}}
+@media(max-width:860px) and (min-height:561px){.op-side.ml-root .op-stage:not(.gt-host){height:calc(40svh + 30px);min-height:270px;background:none}.op-side.ml-root .op-stage:not(.gt-host) :is(canvas,.op-still){height:calc(100% - 30px);bottom:auto}}
+@media(max-width:860px){.op-side.ml-root .op-bar{flex-wrap:wrap}.op-side.ml-root .ml-text{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 10px;font-size:12.5px}.op-side.ml-root .ml-text .op-hint.op-hint{font-size:12.5px}}
+
+/* ---- the large window of the 3D models page: the model starts at the top, its buttons stand under it */
+#m3view#m3view .stagebox{grid-template-rows:minmax(0,1fr) auto}
+#m3view#m3view .vbar{justify-content:flex-start;padding:12px 18px 6px}
+#m3view#m3view .vbar [data-v=close]{margin-left:auto}
+#m3view#m3view .hint{text-align:left}
+@media(min-width:901px){#m3view#m3view[open]{grid-template-rows:minmax(0,1fr) auto}#m3view#m3view .side{grid-area:1/1/3/2}#m3view#m3view .stagebox{grid-area:1/2}#m3view#m3view .hint{grid-area:2/2}}
+@media(max-width:900px){#m3view#m3view[open]{grid-template-rows:minmax(300px,1fr) auto auto}#m3view#m3view .stagebox{order:0}#m3view#m3view .vbar{padding:8px 12px}#m3view#m3view .side{max-height:calc(47dvh - 6px)}}
+
+/* ---- the design tool on Our Design. Its choices stay beside the model */
+#dr#dr .ml-gold.ml-gold{position:relative;left:0;bottom:0;height:0;display:block}
+#dr#dr .ml-gold>button{position:absolute;left:14px;bottom:14px}
+#dr#dr #rail [data-val=tour]{display:none}
+#dr#dr:has(#plan:not([hidden])) .ml-gold.ml-gold,#dr#dr:has(#rail:is([inert],:empty)) .ml-gold.ml-gold,#dr#dr:has(#rail [data-val=tour][aria-pressed=true]) .ml-gold.ml-gold{display:none}
+#dr#dr #views{border-top:0;border-radius:0}
+#dr#dr #dr-tools:not(:empty){border-top:1px solid var(--line)}
+@media(max-width:900px){
+  #dr#dr #views{display:flex}#dr#dr #viewbtn,#dr#dr #viewer.tight #views{display:none}
+  #dr#dr .ml-gold>button{left:10px;bottom:10px}
+  #dr#dr #viewer:not(.expanded) #stage{margin-bottom:34px}
+  /* the three rooms stand under the model, in one group with "Today" and "New" */
+  #dr#dr #viewer>#sigs{border-top:1px solid var(--line)}#dr#dr #viewer>#sigs+#rail{border-top:0}
+  /* the tour makes this box taller. The browser must not move the page for it */
+  #dr#dr:has(#rail [data-val=tour][aria-pressed=true]){overflow-anchor:none}
+}
+@media print{#dr#dr .ml-gold.ml-gold{display:none}}
+
+/* the site-wide style gives every ".divider" 80px of empty space above it. This one is the slider between tile and microcement */
+[data-ml] label.divider[data-3d-only]{margin-top:10px!important;margin-bottom:10px!important}
