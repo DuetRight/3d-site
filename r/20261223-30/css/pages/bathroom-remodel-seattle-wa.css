@@ -1,0 +1,67 @@
+.dr3d[data-dr-page="bathroom-remodel-seattle-wa"]{
+  /* The title stands on the plain paper above the picture, at every width. Under the picture come the buttons
+     (their places: layout/model-layout-v1.css) and the first words of the page. */
+  & .flagship{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+  & .headline{grid-row:1;grid-column:1;margin:26px 4% 18px}
+  & .display{color:var(--ink);text-wrap:wrap;max-width:20ch}
+  & .sheet{grid-row:2;grid-column:1;height:clamp(420px,62svh,640px)}
+  & .drawing{width:auto;height:auto;inset:calc(-1 * var(--bleed,34px)) calc(-1 * var(--bleed,34px)) 0}
+  /* The still picture is as high as the drawing and never stretched. What a narrow window can't show is cut off at the sides. */
+  & .poster img{object-fit:cover;object-position:50% 100%}
+  & .ml-under{grid-row:3;grid-column:1}
+  & .ml-under>[data-ml="2"]{margin-top:10px}
+  & .decisions{width:fit-content;max-width:92%}
+  & .choices input:focus-visible+span{box-shadow:0 0 0 2px var(--paper)}
+  & .lead{grid-row:4;grid-column:1;max-width:46ch;margin:28px 4% 0}
+  & .lead>p{font-size:clamp(18px,1.45vw,22px);line-height:1.5}
+  & .caption{justify-content:flex-start}
+  /* The site's own stylesheet gives every label a bottom margin. The take-apart row is laid out without one. */
+  & .explore label{margin:0}
+  @media(min-width:1025px){
+    /* One line over the full width. The picture takes the height that is left, so the choices under it show without scrolling. */
+    & .display{max-width:none;font-size:clamp(44px,4.4vw,72px)}
+    & .sheet{height:clamp(380px,calc(100svh - 330px),640px)}
+  }
+  @media(max-width:1024px){
+    & .sheet{aspect-ratio:16/11;height:auto;width:100%}
+    & .headline,& .lead{margin-inline:18px}
+    & .display{text-wrap:balance}
+  }
+  @media(min-width:861px) and (max-width:1024px){
+    & .sheet{height:max(260px,min(68.75vw,52svh));aspect-ratio:auto}
+  }
+  /* On a phone the house gets a taller sheet, so it is large enough to read. */
+  @media(max-width:600px){& .sheet{aspect-ratio:5/4}}
+  & .proof{margin-top:32px;padding:20px 0;border-block:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  & .proof p{max-width:72ch}
+  & :is(.projects,.studio,.cases,.band:has(.team),.band:has(.steps)) .wrap{max-width:1080px}
+  & :is(.index,.team,.steps,.reading){list-style:none;padding:0}
+  & .index,& .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;counter-reset:item}
+  & .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  & .index li,& .steps li{border-top:1px solid var(--hair);counter-increment:item;padding-block:20px 10px;position:relative;padding-left:40px}
+  & .index li::before,& .steps li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:27px;font-size:14px;font-weight:600;color:var(--muted)}
+  & .index h3,& .steps h3{margin:0}
+  & .team{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  & .team p{font-size:14px}
+  & .team img{max-width:190px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  & .studio-frame{height:clamp(330px,56vw,610px);display:grid;place-items:center;background:var(--paper);position:relative;overflow:clip}
+  & .studio-frame img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute}
+  & .studio-frame button{position:absolute;bottom:8%;background:var(--teal-d);color:white}
+  & .studio-frame iframe{border:0;position:relative;width:100%;height:100%;background:var(--paper)}
+  & .studio-frame:has(iframe){height:860px}
+  & .case{display:grid;grid-template-columns:1fr 1.7fr;gap:32px;align-items:center}
+  & .cases .wrap .case+a{margin-top:12px}
+  & .thumb{max-width:330px}
+  & .drag-pair .mat{position:relative}
+  &[data-enhanced] .drag-pair img{grid-area:1/1}
+  &[data-enhanced] .drag-pair img+img{clip-path:inset(0 calc(100% - var(--share,50%)) 0 0)}
+  &[data-enhanced] .drag-pair .mat::after{content:"";position:absolute;inset:10px auto 10px calc(10px + (100% - 20px)*var(--ratio,.5));border-left:1px solid var(--line-ink);pointer-events:none}
+  & .drag-pair input{grid-area:1/1;appearance:none;position:relative;width:100%;height:100%;background:transparent;z-index:1;touch-action:pan-y}
+  & .drag-pair input::-webkit-slider-thumb{appearance:none;background:var(--teal-d);border-radius:50%;width:44px;height:44px;border:2px solid white;cursor:ew-resize}
+  & .reading li{border-top:1px solid var(--hair);padding:8px 0}
+  @media(max-width:700px){
+    & .index,& .steps,& .case{grid-template-columns:1fr;gap:12px}
+    & .team{grid-template-columns:1fr 1fr}
+    & .studio-frame{height:320px}
+  }
+}
