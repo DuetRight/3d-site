@@ -1,0 +1,88 @@
+.dr3d[data-dr-page="seattle-bathroom-lighting"] .hero{
+  --dusk:#0f3438;--glow:#f6d58a;--line:rgb(255 255 255 / 62%);
+  background:var(--dusk);color:var(--mist);display:grid;justify-items:center;gap:14px;padding:18px 0 36px;
+  & .intro{width:min(94%,1180px);display:grid;grid-template-columns:minmax(0,auto) minmax(0,45ch);gap:14px 36px;align-items:end;justify-content:space-between}
+  & .eyebrow{margin-bottom:8px;color:var(--mist)}
+  & h1{color:white}
+  & .intro p{font-size:clamp(17px,1.3vw,20px);line-height:1.45;margin:0;max-width:45ch;text-wrap:balance}
+  /* The second half of the opening says what to do, on a line of its own. */
+  & .intro p span{display:block;margin-top:.55em;color:white;font-weight:600}
+  /* The drawing keeps one shape at every width but a phone's, so its still picture always fits it. */
+  & .sheet{width:min(calc(100vw - 48px),calc(clamp(340px,56svh,650px)*4/3));aspect-ratio:4/3}
+  & .chip{background:rgb(15 52 56 / 78%);color:white;border:1px solid rgb(255 255 255 / 38%)}
+  & .decisions{width:min(94%,860px)}
+  & legend{color:white;margin:0 auto 9px;font-size:15px;text-align:center}
+  & .switch-row{justify-content:center;gap:8px 10px}
+  & [role=switch],& .all,& .utility,& .project{border:1.5px solid var(--line);background:transparent;color:white}
+  /* A switch: its name, and under the name what that light is for. */
+  & [role=switch]{border-radius:9px;padding:8px 14px;grid-template-columns:29px auto;gap:1px 10px;text-align:left;align-items:center;align-content:center;justify-content:start}
+  & [role=switch]::before,& [role=switch]::after{grid-area:1/1/3/2}
+  & [role=switch] b{grid-area:1/2;font-weight:650;font-size:15px;line-height:1.2}
+  & [role=switch] small{grid-area:2/2;font-size:12.5px;font-weight:500;line-height:1.25;opacity:.86}
+  & [role=switch][aria-checked=true]{background:var(--glow);color:var(--ink);border-color:var(--glow)}
+  & [role=switch][aria-checked=true]::after{background:var(--glow)}
+  & .all{font-size:14px;font-weight:600;padding:8px 14px;border-style:dashed}
+  & .notes{width:min(94%,860px);display:grid;justify-items:center;gap:4px;text-align:center}
+  & .caption{margin:2px 0 0;color:white;font-size:16px;line-height:1.45;min-height:calc(2lh + 2px);align-items:start}
+  & .caption p{max-width:62ch;text-wrap:balance}
+  & .utility{font-size:13px;min-height:36px;padding:4px 10px;text-decoration:none}
+  & .project{display:inline-flex;border-radius:8px;justify-content:center;text-decoration:none;padding:9px 20px;font-size:15px;margin-top:4px}
+  & :focus-visible,& .sheet:has(canvas:focus-visible){outline:2px solid white;outline-offset:2px;box-shadow:0 0 0 1px var(--dusk)}
+  /* What you tapped, in words. The shared block is made for a light page, so its colors are set again here. */
+  & .explore{color:var(--mist);margin-top:6px;width:100%}
+  & .explore .part{min-height:4.4em;margin:0 auto}
+  & .explore .part b{color:white;font-size:16px}
+  /* Before anything is tapped, the line only says what you can do. */
+  & .explore .part:has(span:empty) b{font-weight:500;font-size:14px;color:var(--mist)}
+  & .explore .part span{color:var(--mist)}
+  & .explore button{background:transparent;color:white;border:1.5px solid var(--line);font-size:14px;padding:6px 12px}
+  & .explore :focus-visible{outline:2px solid white}
+  & .explore .count{color:var(--mist)}
+  /* The site's own stylesheet gives every label a bottom margin. */
+  & .explore label{margin:0}
+  /* A wide screen: the words and the switches on the left, the room large beside them. */
+  @media(min-width:960px){
+    grid-template-columns:minmax(0,clamp(360px,34vw,440px)) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;justify-items:stretch;align-items:start;
+    column-gap:clamp(24px,3vw,48px);row-gap:16px;width:min(94%,1400px);margin-inline:auto;padding:26px 0 40px;
+    box-shadow:0 0 0 100vmax var(--dusk);clip-path:inset(0 -100vmax);
+    & .intro{grid-area:1/1;width:auto;grid-template-columns:1fr;gap:16px}
+    & h1{font-size:clamp(2.1rem,3.2vw,3rem)}
+    & .sheet{grid-area:1/2/5/3;justify-self:center;width:min(100%,calc(clamp(400px,calc(100svh - 236px),700px)*4/3))}
+    & .decisions{grid-area:2/1;width:auto}
+    & legend{text-align:left;margin-inline:0}
+    & .switch-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    & [role=switch]{padding:10px 12px}
+    & .all{grid-column:1/-1;justify-self:start}
+    & .notes{grid-area:5/2;width:auto}
+    & .project{grid-area:3/1;justify-self:start;margin-top:10px}
+  }
+  /* A narrow left column: the switches take the sizes they have on a phone. */
+  @media(min-width:960px) and (max-width:1139px){
+    & [role=switch]{padding:8px 9px;column-gap:8px}
+    & [role=switch] b{font-size:14px}
+    & [role=switch] small{font-size:12px}
+  }
+  @media(max-width:860px){
+    gap:12px;padding-top:14px;
+    & .intro{width:calc(100% - 36px);grid-template-columns:1fr;gap:10px}
+    & .intro p{max-width:57ch}
+    & .sheet{width:calc(100vw - 24px)}
+    & .decisions,& .notes{width:calc(100% - 36px)}
+    & .project{margin-top:8px}
+  }
+  @media(max-width:600px){
+    & .sheet{aspect-ratio:15/13}
+    & .switch-row{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    & [role=switch]{padding:8px 9px;column-gap:8px}
+    & [role=switch] b{font-size:14px}
+    & [role=switch] small{font-size:12px}
+    & .all{grid-column:1/-1}
+    & .caption{font-size:15px;min-height:calc(3lh + 2px)}
+  }
+}
+.dr3d[data-dr-page="seattle-bathroom-lighting"]{
+  & .four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px;margin-top:10px}
+  & .four h3{margin-top:18px}
+  & .four p{margin-top:6px}
+  @media(max-width:560px){& .four{grid-template-columns:1fr}}
+}
