@@ -25,7 +25,7 @@ function draw() {
 function card(m) {
   const b = el('button', { className: 'amc' }, el('img', { src: HERE + 'p/' + m.slug + '.jpg', alt: '', loading: 'lazy' }), el('b', { textContent: m.name }), el('span', { textContent: m.sub }))
   b.dataset.s = m.slug
-  b.onclick = () => { if (location.hash.slice(1) === m.slug) show(m.slug); else location.hash = m.slug; $('stage').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) }
+  b.onclick = () => { history.pushState({ am: 1 }, '', '#' + m.slug); route() }
   return b
 }
 const mark = () => document.querySelectorAll('.amc').forEach(c => c.dataset.s === now ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'))
@@ -34,13 +34,53 @@ $('find').oninput = e => { query = e.target.value; draw() }
 // ---- the stage
 function show(slug) {
   const m = MODELS.find(x => x.slug === slug) || MODELS.find(x => x.slug === FIRST), me = ++job
-  now = m.slug; mark(); if (three) three.clear()
+  now = m.slug; mark(); if (three) three.clear(); page(m)
   $('pic').hidden = false; $('pic').src = HERE + 'p/' + m.slug + '.jpg'; $('pic').alt = 'Picture of ' + m.name; $('view').hidden = $('turn').hidden = true; $('say').textContent = ''
   $('name').textContent = m.name; $('sub').textContent = m.sub; $('what').textContent = m.what
   $('go').replaceChildren(...m.links.map(([t, h]) => el('a', { textContent: t, href: h, target: '_blank', rel: 'noopener' })))
-  if (m.file) load(m, me)
+  if (m.file && !m.page) load(m, me)
 }
-addEventListener('hashchange', () => show(location.hash.slice(1)))
+
+// ---- a model opens over the list, right where the visitor is. Close, Back or Escape leaves the list exactly as it was
+const stage = $('stage'), hero = el('div', { hidden: true }), shut = el('button', { id: 'shut', type: 'button', textContent: 'Close' }), title = el('b', { id: 'title' }), frame3 = el('div', { id: 'own', hidden: true })
+const box = el('dialog', { id: 'box' }, el('div', { id: 'strip' }, title, shut)); box.setAttribute('aria-labelledby', 'title'); stage.before(hero); $('grid').after(box)
+let open = false, opener = null
+function route() {
+  const s = decodeURIComponent(location.hash.slice(1)), m = MODELS.find(x => x.slug === s)
+  if (m) {
+    if (!open) { open = true; opener = document.activeElement; hero.style.height = stage.offsetHeight + 'px'; hero.hidden = false; box.append(frame3, stage); document.documentElement.classList.add('am-open'); box.showModal() }
+    title.textContent = m.name; show(m.slug); box.scrollTop = 0
+  } else if (open) {
+    open = false; const y = scrollY; page(null); hero.before(stage); hero.hidden = true; box.close(); document.documentElement.classList.remove('am-open'); show(FIRST); mark()
+    opener?.focus?.({ preventScroll: true }); if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' })
+  } else show(FIRST)
+}
+if (!CSS.supports('overflow-anchor', 'auto')) { let was = 0; new ResizeObserver(() => { const h = open ? was : stage.offsetHeight; if (was && h !== was && stage.getBoundingClientRect().bottom < 0) scrollBy(0, h - was); was = h }).observe(stage) }   // Safari: the list stays put when the panel above it grows
+const close = () => { if (history.state?.am) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route() } }
+shut.onclick = close; box.addEventListener('cancel', e => { e.preventDefault(); close() }); box.addEventListener('click', e => { if (e.target === box) close() })
+addEventListener('popstate', route); addEventListener('hashchange', route)
+
+// a model that has its own page runs that page here, with its tour, voice, labels and motion
+function page(m) {
+  frame3.replaceChildren(); const on = !!(open && m && m.page); frame3.hidden = !on; stage.classList.toggle('off', on); if (!on) return
+  const f = el('iframe', { src: m.page, title: m.name, allow: 'autoplay; fullscreen; xr-spatial-tracking', allowFullscreen: true }), wait = el('p', { id: 'wait', textContent: 'Loading the model' })
+  f.onload = () => { wait.remove(); try { const d = f.contentDocument, w = f.contentWindow; if (!d) return
+    d.head.append(Object.assign(d.createElement('style'), { textContent: 'header.drb,footer.drb,.site-header,.site-footer,.nav_wrap,.footer_wrap,.cta-bar,.banner_wrap,.skip,[class*="youtube-bar"],.yt-bar{display:none!important}' }))
+    w.history.pushState = w.history.replaceState                       // Back closes the model, whatever was pressed inside it
+    d.addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a && !a.target && a.origin === w.location.origin && a.pathname !== w.location.pathname) a.target = '_top' }, true)
+    d.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.fullscreenElement && !e.defaultPrevented) close() })
+  } catch { } }
+  frame3.append(wait, f, el('div', { id: 'foot' }, el('span', { textContent: m.sub + (m.note ? '. ' + m.note : '') }), ...m.links.slice(0, 1).map(([, h]) => el('a', { textContent: 'Open its own page', href: h, target: '_blank', rel: 'noopener' }))))
+}
+
+// ---- coming back from another page: same topic, same search, same place
+const KEEP = 'am-place', nav = performance.getEntriesByType('navigation')[0]?.type
+addEventListener('pagehide', () => { try { sessionStorage.setItem(KEEP, JSON.stringify([topic, query, scrollY])) } catch { } })
+function back() {
+  if (nav !== 'back_forward' && nav !== 'reload') return
+  try { const [t, q, y] = JSON.parse(sessionStorage.getItem(KEEP)); topic = TOPICS.includes(t) ? t : ''; query = q || ''; $('find').value = query; draw(); history.scrollRestoration = 'manual'
+    const go = () => scrollTo({ top: y, behavior: 'instant' }); go(); requestAnimationFrame(go); setTimeout(go, 250) } catch { }
+}
 
 const loader = new GLTFLoader().register(p => { p.textureLoader = new T.TextureLoader(p.options.manager); return { name: 'images' } })   // pictures inside a model load as plain images, which every viewer allows
 // Each model is one JSON file with its data inside. The viewer blocks data: addresses, so unpack it here into the GLB layout the loader reads directly
@@ -103,4 +143,4 @@ function engine() {
   return three = { clear, put, frame, ctl, cam, get obj() { return obj } }
 }
 window.HUB = { get three() { return three }, show }
-draw(); show(location.hash.slice(1))
+draw(); back(); route()
