@@ -1,0 +1,57 @@
+/* duetright.com/explore-west-seattle. Everything sits under .ews; header, footer and buttons come from the site's own css. */
+.ews{padding-top:26px}
+.ews .crumbs{font-size:14px;margin:0 0 14px;color:var(--muted)}
+.ews .crumbs a{display:inline-block;padding:8px 0}
+.ews h1{font-size:clamp(38px,5vw,66px);line-height:1.05;margin:6px 0 .28em;text-wrap:balance}
+.ews .eyebrow{margin-bottom:0}
+.ews h2{text-wrap:balance}
+.ews-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(28px,4vw,64px);align-items:center;padding-bottom:clamp(28px,4vw,52px)}
+.ews-top .lede{margin:0;max-width:34em}
+.ews-top img{width:100%!important;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.ews .section{padding:clamp(40px,5.4vw,72px) 0}
+.ews-lm h2{font-size:clamp(30px,3.6vw,48px);margin:8px 0 .2em}
+.ews-lm .where{margin:0 0 6px;color:var(--muted);font-weight:600}
+.ews-lm .intro{max-width:40em;margin:0 0 20px;font-size:19px}
+.ews-pic{position:relative;border-radius:18px;overflow:hidden;background:#20282a;aspect-ratio:16/9;max-height:calc(100svh - 190px);width:100%}
+.ews-pic img,.ews-pic iframe{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;border:0;max-width:none}
+.ews-pic img{object-fit:cover}
+/* the button sits under the picture, never on the model */
+.ews-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:18px}
+.ews-go .btn{font-family:inherit;cursor:pointer;min-height:56px;font-size:18px}
+.ews-go .btn svg{width:15px;height:17px;flex:none}
+.ews-go p{flex:1 1 20em;margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.ews-bar{display:none}
+.ews-box.full{position:fixed;inset:0;z-index:2147480000;display:flex;flex-direction:column;background:#0f3438;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.full .ews-pic{flex:1 1 0;min-height:0;max-height:none;aspect-ratio:auto;border-radius:0}
+.full .ews-bar{display:flex;order:-1;flex:none;align-items:center;justify-content:space-between;gap:12px;padding:5px 14px 5px 18px;background:#037887;border-bottom:3px solid #D4A853;color:#fff;font:700 16px/1.2 var(--font)}
+.ews-bar button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;font:700 15px/1 var(--font);cursor:pointer;white-space:nowrap}
+.ews-bar button:hover{background:rgba(255,255,255,.14)}
+html.ews-still,html.ews-still body{overflow:hidden}
+html.ews-still .cta-bar{visibility:hidden}
+.ews-do{list-style:none;margin:clamp(26px,3.4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px clamp(18px,2.4vw,34px)}
+.ews-do li{border-top:3px solid var(--gold);padding-top:12px;font-size:16px;line-height:1.5}
+.ews-do b{display:block;color:var(--ink);font-size:18px;margin-bottom:3px}
+.ews-story h2,.ews-two h2,.ews-next h2{font-size:clamp(27px,3vw,42px);margin:8px 0 .5em}
+.ews-time{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(22px,3vw,46px)}
+.ews-time .y{display:block;font:800 clamp(24px,2.3vw,32px)/1.1 var(--font);letter-spacing:-.02em;color:var(--teal);margin-bottom:6px}
+.ews-time h3{font-size:19px;margin:0 0 4px}
+.ews-time p{margin:0;font-size:16px;line-height:1.55}
+.ews-note{margin:30px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:58em}
+.ews-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);align-items:center}
+.ews-two img{width:100%!important;height:auto;border-radius:18px;aspect-ratio:16/9;object-fit:cover}
+.ews-two p{max-width:36em}
+.ews-md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(28px,5vw,72px);max-width:none}
+.ews-md h3{margin:0 0 6px}
+.ews-md p{margin:0;max-width:36em}
+.ews-made{margin:22px 0 0}
+.ews-cr{margin-top:22px;border-top:1px solid var(--hair)}
+.ews-cr summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--ink);min-height:44px}
+.ews-cr p{font-size:14px;line-height:1.6;margin:0 0 12px;max-width:72em;overflow-wrap:anywhere}
+.ews-next .btn-row{margin-top:20px}
+.ews-next button.btn{font-family:inherit}
+.ews-said{font-size:15px;min-height:1.5em;margin:10px 0 0}
+@media(max-width:1000px){.ews-do{grid-template-columns:repeat(2,minmax(0,1fr))}.ews-time{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.ews{padding-top:8px}.ews h1{font-size:36px}.ews-top{grid-template-columns:1fr;gap:14px;padding-bottom:20px}.ews .lede{font-size:17px;line-height:1.45}.ews-top img{display:none}.ews-two{grid-template-columns:1fr}.ews-two .pic{order:-1}.ews-lm .intro{font-size:17px}
+.ews-hold{padding-left:0!important;padding-right:0!important}.ews-box:not(.full) .ews-pic{border-radius:0;aspect-ratio:4/3}.ews-go{padding:0 var(--pad)}.ews-go .btn{width:100%}}
+@media(max-width:620px){.ews-do,.ews-time,.ews-md{grid-template-columns:1fr}.ews-time{gap:20px}.ews-next .btn{width:100%}}
+@media(max-height:480px){.full .ews-bar{padding:0 12px}.ews-bar button{min-height:38px}}
