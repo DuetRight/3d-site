@@ -1,0 +1,33 @@
+/* All our models on duetright.com. Colors and type come from the site's own site.css. */
+.am{--teal:#037887;--deep:#0f3438;--gold:#D4A853;--ink:#1f2324;--char:#424143;--line:#d3dedc;--mist:#eef3f1;background:#FFFDFA;color:var(--char)}
+.am *{box-sizing:border-box;min-width:0}.am [hidden]{display:none!important}
+.am button,.am input{font:inherit;color:inherit}.am button{cursor:pointer}
+.am :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.am-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:22px 20px}
+.am .am-top h1{margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.05}
+.am #find{flex:1 1 200px;max-width:340px;margin-left:auto;min-height:48px;border:2px solid var(--teal);border-radius:12px;padding:0 16px;background:#fff;font-size:16px}
+.am #stage{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.am #show{position:relative;height:clamp(340px,60vh,640px);background:linear-gradient(#e4f0ef,#8fc0c4);overflow:hidden}
+.am #pic,.am #view{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;border-radius:0}
+.am #pic{object-fit:cover}.am #view{cursor:grab;touch-action:pan-y}.am #view:active{cursor:grabbing}
+.am #text{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.am #text h2{margin:0;color:#fff;font-size:clamp(27px,2.8vw,40px);line-height:1.1}.am #text p{margin:0;color:#fff;font-size:17px;line-height:1.55}
+.am #text #sub{color:#f0cf8d;font-weight:600}.am #text #say{color:#c5dcdc;font-size:15px;min-height:1.55em}
+.am #go,.am #turn{display:flex;flex-wrap:wrap;gap:8px}
+.am #go a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none}
+.am #go a:hover{background:#e0bb6e}
+.am #turn button{min-width:46px;min-height:46px;padding:0 14px;border:2px solid #7fb4b9;border-radius:12px;background:none;color:#fff;font-weight:600}
+.am #turn button:hover{background:var(--teal)}
+.am #topics{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:14px max(16px,calc((100% - 1240px)/2));position:sticky;top:67px;background:#FFFDFA;z-index:2;border-bottom:1px solid var(--line)}
+.am #topics button{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:15px}
+.am #topics button:hover{border-color:var(--teal)}.am #topics button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.am #grid{padding:4px max(16px,calc((100% - 1120px)/2)) 48px;min-height:40vh}
+.am #grid section{padding:32px 0 0}.am #grid h2{font-size:clamp(26px,2.8vw,36px);margin:0 0 18px;color:var(--ink)}
+.am .amcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px;align-items:start}
+.am .amc{border:0;background:none;padding:0;text-align:left;display:block}
+.am .amc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:var(--mist)}
+.am .amc[aria-current] img{outline:4px solid var(--gold)}
+.am .amc b{display:block;font-size:17px;font-weight:700;line-height:1.3;margin-top:10px;color:var(--ink)}.am .amc span{color:var(--char);font-size:15px;line-height:1.35;display:block;margin-top:2px}
+.am .am-note{font-size:15px;padding-block:0 48px}
+@media(max-width:760px){.am-top{padding-block:16px 14px}.am #find{max-width:none;margin:0;flex-basis:100%}.am #stage{grid-template-columns:minmax(0,1fr)}.am #show{height:44vh;min-height:270px}.am #text{justify-content:start}.am #topics{flex-wrap:nowrap;top:61px}.am .amcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.am .amc b{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.am .amc img{transition:transform .2s}.am .amc:hover img{transform:scale(1.02)}}
