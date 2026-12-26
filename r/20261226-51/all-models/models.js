@@ -3684,9 +3684,14 @@ window.MODELS=[
   "name": "The Alaska Junction",
   "topic": "West Seattle",
   "sub": "Street by street",
-  "what": "The crossing at the heart of West Seattle, with its shops, trees, people and Sunday market. Walk it by day, at night or in the rain, with a narrated tour. Its own page is not on our website yet.",
+  "what": "The crossing at the heart of West Seattle, with its shops, trees, people and Sunday market. Walk it by day, at night or in the rain, with a narrated tour.",
   "file": null,
-  "links": []
+  "links": [
+   [
+    "Explore it in 3D",
+    "https://www.duetright.com/explore-west-seattle"
+   ]
+  ]
  },
  {
   "slug": "add-ws-close",
