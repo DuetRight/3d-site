@@ -51,8 +51,8 @@ function route() {
     if (!open) { open = true; opener = document.activeElement; hero.style.height = stage.offsetHeight + 'px'; hero.hidden = false; box.append(frame3, stage); document.documentElement.classList.add('am-open'); box.showModal() }
     title.textContent = m.name; show(m.slug); box.scrollTop = 0
   } else if (open) {
-    open = false; const y = scrollY; page(null); hero.before(stage); hero.hidden = true; box.close(); document.documentElement.classList.remove('am-open'); show(FIRST); mark()
-    opener?.focus?.({ preventScroll: true }); if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' })
+    open = false; const c = [...document.querySelectorAll('.amc')].find(x => x.getBoundingClientRect().bottom > 0), y = c?.getBoundingClientRect().top; page(null); hero.before(stage); hero.hidden = true; box.close(); document.documentElement.classList.remove('am-open'); show(FIRST); mark()
+    opener?.focus?.({ preventScroll: true }); if (c) scrollBy({ top: c.getBoundingClientRect().top - y, behavior: 'instant' })
   } else show(FIRST)
 }
 if (!CSS.supports('overflow-anchor', 'auto')) { let was = 0; new ResizeObserver(() => { const h = open ? was : stage.offsetHeight; if (was && h !== was && stage.getBoundingClientRect().bottom < 0) scrollBy(0, h - was); was = h }).observe(stage) }   // Safari: the list stays put when the panel above it grows
