@@ -268,6 +268,6 @@ html .sx :is(h1,h2) em{font-style:normal!important}
 .dr-mp.dr-mp .mp-stage{background:#fffdfa}
 .dr-mp .mp-wait{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
 /* Lincoln Park: paper instead of black, so the same painting shows behind the model */
-.dr-our-design.dr-our-design .player-stage.lp-paint,.dr-our-design.dr-our-design .player-stage.lp-paint model-viewer{background:#fffdfa!important;background-color:#fffdfa!important;--poster-color:transparent}
-.dr-our-design.dr-our-design .player-stage.lp-paint model-viewer{background:transparent!important}
+:is(#dr-lp,.dr-our-design) .player-stage.player-stage.lp-paint{background:#fffdfa!important}
+:is(#dr-lp,.dr-our-design) .player-stage.lp-paint model-viewer{background:transparent!important;--poster-color:transparent}
 .dr-our-design .player-stage.lp-paint .scene-poster{object-fit:cover}
