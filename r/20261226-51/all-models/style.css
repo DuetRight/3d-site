@@ -31,3 +31,17 @@
 .am .am-note{font-size:15px;padding-block:0 48px}
 @media(max-width:760px){.am-top{padding-block:16px 14px}.am #find{max-width:none;margin:0;flex-basis:100%}.am #stage{grid-template-columns:minmax(0,1fr)}.am #show{height:44vh;min-height:270px}.am #text{justify-content:start}.am #topics{flex-wrap:nowrap;top:61px}.am .amcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.am .amc b{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.am .amc img{transition:transform .2s}.am .amc:hover img{transform:scale(1.02)}}
+
+/* the opened model: a window over the list, its controls and Close outside the picture */
+html.am-open,html.am-open body{overflow:hidden;scrollbar-gutter:stable}
+.am #box{width:min(1240px,96vw);height:min(860px,94dvh);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:18px;background:var(--deep);color:#fff;overflow:hidden;overscroll-behavior:contain;font-family:inherit}
+.am #box[open]{display:flex;flex-direction:column}.am #box::backdrop{background:rgba(9,32,35,.62)}
+.am #strip{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 22px;background:var(--teal)}
+.am #title{font-size:19px;line-height:1.25;color:#fff}
+.am #shut{flex:none;min-height:46px;padding:0 22px;border:2px solid #fff;border-radius:12px;background:none;color:#fff;font-weight:700}.am #shut:hover{background:#fff;color:var(--deep)}
+.am #box #stage{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}.am #box #show{height:auto;min-height:300px}.am #box #stage.off{display:none}
+.am #own{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;background:#FFFDFA;color:var(--ink)}
+.am #own iframe{flex:1;min-height:0;width:100%;border:0;display:block;position:relative}
+.am #wait{position:absolute;left:0;right:0;top:40%;margin:0;text-align:center;font-weight:600;color:var(--deep)}
+.am #foot{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;padding:10px 22px;background:var(--mist);font-size:15px}.am #foot a{color:var(--teal);font-weight:700}
+@media(max-width:760px){.am #box{width:100vw;height:100dvh;border-radius:0}.am #strip{padding:8px 10px 8px 16px}.am #title{font-size:17px}.am #box #stage{display:block}.am #box #stage.off{display:none}.am #box #show{height:54dvh}.am #foot{padding:8px 16px;font-size:14px}}
