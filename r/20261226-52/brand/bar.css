@@ -280,4 +280,4 @@ html .sx :is(h1,h2) em{font-style:normal!important}
 .dr-mp.dr-mp .mp-stage:has(>.dr-tour-start){height:calc(100svh - 230px)!important}
 .stage-wrap>#startb.go,.stage-wrap>button#startb{left:14px!important;right:auto!important;bottom:auto!important;top:calc(100% + 10px)!important;box-shadow:none!important}
 .stage-wrap:has(>#startb){margin-bottom:72px!important}
-@media(max-width:860px){.dr-mp.dr-mp .mp-stage:has(>.dr-tour-start){height:calc(100svh - 246px)!important}}
+@media(max-width:860px){.dr-mp.dr-mp .mp-stage:has(>.dr-tour-start){height:calc(100svh - 70px)!important}}
