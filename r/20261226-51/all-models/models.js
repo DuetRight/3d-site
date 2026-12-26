@@ -115,7 +115,7 @@ window.MODELS=[
   "what": "All 38 printed pieces of the control kit for our mini excavator, plate by plate. Press Print it and they grow layer by layer. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
   "file": null,
   "links": [],
-  "page": "https://duetright.github.io/3d-site/r/20261226-60/pages/excavator-parts/"
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/excavator-parts/"
  },
  {
   "slug": "add-o-08-birthday-keychains",
@@ -251,7 +251,7 @@ window.MODELS=[
   "what": "A small dome that climbs the inside of a tunnel on a moving wave of electric charge, with no wires on it. Send it up, hold it, cut it open or change the volts.",
   "file": "tunnel-dome.glb",
   "links": [],
-  "page": "https://duetright.github.io/3d-site/r/20261226-60/pages/space-elevator/"
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/space-elevator/"
  },
  {
   "slug": "kilogram-dome",
@@ -2156,7 +2156,7 @@ window.MODELS=[
   "topic": "Rooms and homes",
   "sub": "Outside and three floors",
   "what": "An older house with shingle siding. Look at it from outside, lift the floors apart, or open one floor at a time.",
-  "page": "https://duetright.github.io/3d-site/r/20261226-60/pages/house/",
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/house/",
   "links": [],
   "file": null
  },
