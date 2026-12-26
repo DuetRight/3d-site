@@ -15,7 +15,8 @@ function waiting(pic,name){
 }
 addEventListener('message',e=>{
   if(!now||e.source!==now.f.contentWindow||!e.data)return
-  const{ews,pct}=e.data;clearTimeout(now.late);now.heard=1
+  const{ews,pct}=e.data;if(ews==='close')return close()
+  clearTimeout(now.late);now.heard=1
   if(ews==='ready'){now.wait.w.remove();now.f.focus()}
   else if(ews==='error')now.wait.stop()
   else if(ews==='loading'){now.wait.go(Math.max(0,Math.min(99,+pct||0)));late(now)}

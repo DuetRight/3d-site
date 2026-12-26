@@ -948,6 +948,8 @@ if (self !== top) {
   o.observe(go, { attributes: true });
   addEventListener('error', e => { if (!over && e.error) { over = true; say('error'); } });
   look();
+  // Escape closes the model when nothing inside it is open
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !/\b(about|detail|seated|explore)\b/.test(document.body.className)) say('close'); }, true);
 }
 </script>
     <script src="app.js"></script>
