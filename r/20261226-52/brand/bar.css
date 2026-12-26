@@ -262,9 +262,12 @@
 html .sx{--display:Inter,system-ui,sans-serif;--paper:#FFFDFA}
 html .sx :is(h1,h2) em{font-style:normal!important}
 .sx-spacer{height:68px!important}@media(max-width:860px){.sx-spacer{height:62px!important}}
-/* the painted Seattle skyline behind the Junction models and Lincoln Park, as on our other room pages */
-.dr-mp.dr-mp .mp-stage{background:linear-gradient(rgba(255,253,250,.5),rgba(255,253,250,.5)),#fffdfa url(../../20261213-1/assets/img/wc-alki-skyline.jpg) 72% 50%/cover no-repeat}
+/* room pages: the bar takes its own space at the top, as the older one did */
+.site-header.drb.drb.drb.drb.drb.drb.drb.flow{top:0!important;z-index:998}
+/* Junction models: the page's own paper instead of beige, so the Puget Sound painting ends softly */
+.dr-mp.dr-mp .mp-stage{background:#fffdfa}
 .dr-mp .mp-wait{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
-@media(max-width:899px){.dr-mp.dr-mp .mp-stage{background:linear-gradient(#fffdfa 0,rgba(255,253,250,.86) 34%,rgba(255,253,250,.42) 60%),#fffdfa url(../../20261213-1/assets/img/wc-alki-skyline.jpg) 60% 100%/cover no-repeat}}
-.dr-our-design.dr-our-design .player-stage.lp-paint{background:linear-gradient(rgba(255,253,250,.4),rgba(255,253,250,.4)),#fffdfa url(../../20261213-1/assets/img/wc-alki-skyline.jpg) 74% 50%/cover no-repeat}
-.dr-our-design .player-stage.lp-paint .scene-poster{opacity:0}
+/* Lincoln Park: paper instead of black, so the same painting shows behind the model */
+.dr-our-design.dr-our-design .player-stage.lp-paint,.dr-our-design.dr-our-design .player-stage.lp-paint model-viewer{background:#fffdfa!important;background-color:#fffdfa!important;--poster-color:transparent}
+.dr-our-design.dr-our-design .player-stage.lp-paint model-viewer{background:transparent!important}
+.dr-our-design .player-stage.lp-paint .scene-poster{object-fit:cover}
