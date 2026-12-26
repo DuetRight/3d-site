@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>A Seattle house, floor by floor | DuetRight</title><link rel="stylesheet" href="../floors.css"></head><body>
+<div id="stage"><canvas id="view" tabindex="0" role="img" aria-label="A house in 3D, floor by floor. Drag to turn it."></canvas></div>
+<div class="row" id="views" role="group" aria-label="What to show"></div>
+<div class="row" id="small"><button type="button" id="in">Closer</button><button type="button" id="out">Farther</button><button type="button" id="spin"></button></div>
+<p id="say" role="status">Loading</p>
+<script>window.HOUSE={parts:{ext:'m/ext.glb',up:'m/up.glb',main:'m/main.glb',down:'m/down.glb'},views:[
+['all','Outside','An older Seattle house with shingle siding. Drag to turn it, or open it with the buttons.',{ext:0},[.6,.3]],
+['open','Open it up','The three floors, lifted apart.',{up:4.2,main:0,down:-4.2},[.6,.5]],
+['up','Upstairs','Two rooms under the slope of the roof, with a small hall and an attic behind.',{up:0},[.6,.85]],
+['main','Main floor','The kitchen, the dining corner and the living room, on oak floors.',{main:0},[.6,.85]],
+['down','Downstairs','Two rooms, a bathroom, the laundry and the utility room.',{down:0},[.6,.85]]]}</script>
+<script type="module" src="../floors.js"></script></body></html>
