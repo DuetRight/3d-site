@@ -20,7 +20,7 @@ const newFoot=old=>{const f=make(FOOT);foot=1;
 const done=e=>{for(;e&&e!==D.body;e=e.parentElement)if(e.nextSibling)return true;return D.readyState!=='loading'};
 const look=()=>{
  if(!bar){let e=D.querySelector('.dr3d[data-dr-page]>header.site-header');if(e&&done(e))newBar(e,1);
-  else if((e=D.querySelector('.nav_wrap'))&&done(e))newBar(e,0,!!D.querySelector('.banner_wrap'));
+  else if((e=D.querySelector('.nav_wrap'))&&done(e))newBar(e,0,1);
   else if((e=D.querySelector('header.sx-top'))&&done(e))newBar(e)}
  if(!foot){let e=D.querySelector('.dr3d[data-dr-page]>footer.site-footer')||D.querySelector('footer.footer_wrap');if(e&&done(e))newFoot(e);
   else if((e=D.querySelector('footer.sx-footer'))&&done(e)&&e.closest('.w-embed')){foot=1;e.closest('.w-embed').after(make(FOOT))}}};
@@ -28,4 +28,4 @@ const o=new MutationObserver(look);o.observe(D.documentElement,{childList:true,s
 D.addEventListener('DOMContentLoaded',()=>{look();o.disconnect();
  if(bar&&!own){const s=D.createElement('script');s.src=HERE+'../../20261213-1/js/site.js';D.body.append(s)}});
 look();
-if(P==='/lincoln-park-bathroom-design')D.addEventListener('DOMContentLoaded',()=>{const e=D.querySelector('.player-stage');e&&e.classList.add('lp-paint')})})();
+if(P==='/lincoln-park-bathroom-design')D.addEventListener('DOMContentLoaded',()=>{const e=D.querySelector('.player-stage');if(e){e.classList.add('lp-paint');const m=e.querySelector('.scene-poster');if(m)m.src='https://duetright.github.io/transformations/design/media/lincoln-park/room-day.jpg'}})})();
