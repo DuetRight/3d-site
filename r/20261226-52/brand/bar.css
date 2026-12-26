@@ -281,3 +281,10 @@ html .sx :is(h1,h2) em{font-style:normal!important}
 .stage-wrap>#startb.go,.stage-wrap>button#startb{left:14px!important;right:auto!important;bottom:auto!important;top:calc(100% + 10px)!important;box-shadow:none!important}
 .stage-wrap:has(>#startb){margin-bottom:72px!important}
 @media(max-width:860px){.dr-mp.dr-mp .mp-stage:has(>.dr-tour-start){height:calc(100svh - 70px)!important}}
+.sheet:has(>.ml-gold:not(.none)){overflow-x:clip!important;overflow-y:visible!important}
+.film:has(.live-frame .ml-gold:not(.none)) .ml-under.ml-under{padding-top:62px!important}
+.op-stage.op-stage:has(>.ml-gold){overflow:visible!important;margin-bottom:62px!important;}
+@media(min-width:861px){.op-stage.op-stage:has(>.ml-gold){height:calc(100% - 62px)!important}}
+.op-stage.op-stage>.ml-gold.ml-gold.ml-gold{left:0!important;top:calc(100% + 8px)!important}
+.op-stage canvas{border-radius:24px}
+@media(max-width:860px){.op-stage.op-stage:has(>.ml-gold){margin-bottom:34px!important;}.op-stage.op-stage>.ml-gold.ml-gold.ml-gold{left:10px!important;top:calc(100% - 22px)!important}}
