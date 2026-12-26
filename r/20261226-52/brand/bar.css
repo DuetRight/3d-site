@@ -291,3 +291,6 @@ html .sx :is(h1,h2) em{font-style:normal!important}
 .dr-story .view>.stage:has(>button.corner){margin-bottom:60px!important;overflow:visible!important}
 .dr-story .view>.stage>button.corner{top:calc(100% + 8px)!important;bottom:auto!important;right:auto!important;box-shadow:none!important}
 @media(max-width:860px){.dr-story .view>.stage:has(>button.corner){margin-bottom:54px!important}.dr-story .view>.stage>button.corner{top:calc(100% + 4px)!important}}
+.dr-story .view>.stage:has(>#take){margin-bottom:64px!important;overflow:visible!important}
+.dr-story .view>.stage>#take{left:12px!important;top:calc(100% + 7px)!important;bottom:auto!important;box-shadow:none!important}
+.dr-story .view>.stage>#hint{right:12px!important;left:auto!important;top:calc(100% + 9px)!important;bottom:auto!important;box-shadow:none!important}
