@@ -271,3 +271,13 @@ html .sx :is(h1,h2) em{font-style:normal!important}
 :is(#dr-lp,.dr-our-design) .player-stage.player-stage.lp-paint{background:#fffdfa!important}
 :is(#dr-lp,.dr-our-design) .player-stage.lp-paint model-viewer{background:transparent!important;--poster-color:transparent}
 .dr-our-design .player-stage.lp-paint .scene-poster{object-fit:cover}
+/* nothing covers a 3D model: the Start the tour button stands under the picture, not on it */
+.ml-gold.ml-gold.ml-gold.ml-gold,#dr#dr .ml-gold.ml-gold,.dr-tour-start.dr-tour-start{left:0!important;right:auto!important;bottom:auto!important;top:calc(100% + 10px)!important}
+:has(>.ml-gold:not(.none)),:has(>.dr-tour-start){margin-bottom:72px!important;overflow:visible!important}
+.player-stage>.dr-tour-start,.mp-stage>.dr-tour-start{left:12px!important}
+.ml-gold.ml-gold.ml-gold.ml-gold>button,.dr-tour-start.dr-tour-start button{box-shadow:none!important}
+@media(max-width:860px){:has(>.ml-gold:not(.none)),:has(>.dr-tour-start){margin-bottom:62px!important}.ml-gold.ml-gold.ml-gold.ml-gold,.dr-tour-start.dr-tour-start{left:10px!important;top:calc(100% + 8px)!important}}
+.dr-mp.dr-mp .mp-stage:has(>.dr-tour-start){height:calc(100svh - 230px)!important}
+.stage-wrap>#startb.go,.stage-wrap>button#startb{left:14px!important;right:auto!important;bottom:auto!important;top:calc(100% + 10px)!important;box-shadow:none!important}
+.stage-wrap:has(>#startb){margin-bottom:72px!important}
+@media(max-width:860px){.dr-mp.dr-mp .mp-stage:has(>.dr-tour-start){height:calc(100svh - 246px)!important}}
