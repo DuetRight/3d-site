@@ -252,6 +252,15 @@ window.MODELS=[
   "file": null
  },
  {
+  "slug": "elevator-plates",
+  "name": "The space elevator’s printed parts",
+  "topic": "Machines and tools",
+  "sub": "Eight plates, not printed yet",
+  "what": "Every part of the space elevator, laid out on eight plates for the 3D printer. Design only, nothing is printed or built yet.",
+  "file": "x-elevator-plates.glb",
+  "links": []
+ },
+ {
   "slug": "hover-dome",
   "name": "Hover dome",
   "topic": "Engineering ideas",
@@ -968,7 +977,7 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Moving story with labels",
   "what": "How the virus gets into a cell, how it makes copies, and where six medicines stop it. Press Play, or go step by step. For learning, not medical advice.",
-  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/hiv-story/",
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/hiv-story/#stop-map",
   "note": "For learning, not medical advice",
   "links": [],
   "file": null
@@ -3217,6 +3226,60 @@ window.MODELS=[
    ]
   ],
   "page": "/tub-to-shower-conversion"
+ },
+ {
+  "slug": "part-freestanding-tub",
+  "name": "Freestanding tub",
+  "topic": "Showers and parts",
+  "sub": "Tubs and showers",
+  "what": "A tub that stands on its own, with a black floor faucet beside it.",
+  "file": "x-freestanding-tub.glb",
+  "links": []
+ },
+ {
+  "slug": "part-shower-over-tub",
+  "name": "Shower over a tub",
+  "topic": "Showers and parts",
+  "sub": "Tubs and showers",
+  "what": "A built-in tub with large tile around it, sliding glass, a niche and a grab bar.",
+  "file": "x-shower-over-tub.glb",
+  "links": []
+ },
+ {
+  "slug": "part-tub-framing",
+  "name": "Framing and pipes behind a tub",
+  "topic": "Showers and parts",
+  "sub": "Inside the wall",
+  "what": "The studs, copper lines and drain that sit behind a shower over a tub. Drawn to explain, not measured.",
+  "file": "x-drain-stack.glb",
+  "links": []
+ },
+ {
+  "slug": "part-window",
+  "name": "Bathroom window",
+  "topic": "Showers and parts",
+  "sub": "Walls, glass and seats",
+  "what": "A window with two sashes, a lock and white trim.",
+  "file": "x-window.glb",
+  "links": []
+ },
+ {
+  "slug": "part-old-vanity",
+  "name": "Old oak vanity",
+  "topic": "Showers and parts",
+  "sub": "What we take out",
+  "what": "The oak cabinet and one-piece top we see in many older Seattle bathrooms.",
+  "file": "x-old-vanity.glb",
+  "links": []
+ },
+ {
+  "slug": "part-old-toilet",
+  "name": "Old almond toilet",
+  "topic": "Showers and parts",
+  "sub": "What we take out",
+  "what": "An older two-piece toilet in almond, as we often find it.",
+  "file": "x-old-toilet.glb",
+  "links": []
  },
  {
   "slug": "add-bathroom-remodel-seattle-wa",
