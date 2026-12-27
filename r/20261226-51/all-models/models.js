@@ -4059,18 +4059,22 @@ window.MODELS=[
   "name": "Hallmark 1, genomic instability",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-1",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-2-telomere-attrition",
   "name": "Hallmark 2, telomere attrition",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-2",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-3-epigenetic-alterations",
@@ -4097,9 +4101,11 @@ window.MODELS=[
   "name": "Hallmark 5, disabled macroautophagy",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-5",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-6-deregulated-nutrient-sensing",
@@ -4137,9 +4143,11 @@ window.MODELS=[
   "name": "Hallmark 9, stem cell exhaustion",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-9",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-10-altered-intercellular-communication",
@@ -4157,18 +4165,22 @@ window.MODELS=[
   "name": "Hallmark 11, chronic inflammation",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-11",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-12-dysbiosis",
   "name": "Hallmark 12, dysbiosis",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-12",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-epigenetic-clock",
@@ -4246,9 +4258,11 @@ window.MODELS=[
   "name": "Who tells a cell to grow (mTORC1)",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=mtorc1",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-arthritic-joint",
@@ -4293,18 +4307,22 @@ window.MODELS=[
   "name": "Elephant and p53",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=elephant",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-giant-tortoise",
   "name": "Giant tortoise",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=tortoise",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-gum-disease-in-dogs",
@@ -4329,9 +4347,11 @@ window.MODELS=[
   "name": "Heart valve disease in dogs (MMVD)",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=heart-valve",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-horse-hoof-and-insulin",
@@ -4396,18 +4416,22 @@ window.MODELS=[
   "name": "Overactive thyroid in cats",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=thyroid",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-parrot",
   "name": "Parrot",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=parrot",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-rabbit-gut-and-gi-stasis",
@@ -4425,17 +4449,21 @@ window.MODELS=[
   "name": "Why small dogs often live longer",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=small-dogs",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-why-some-old-dogs-get-lost-at-home",
   "name": "Why some old dogs get lost at home",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=old-dogs-lost",
+  "note": "For learning, not medical advice"
  }
 ]
