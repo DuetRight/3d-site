@@ -46,10 +46,13 @@ function tourFrame(dt){const T=tour,S=A.S,L=stops(),st=L[T.i],tm=T.tm;if(T.wait|
  bar.style.transform=`scaleX(${(T.i+clamp(t/tm[n]))/L.length})`}
 const bar=$('#bar');
 function mark(){document.querySelectorAll('[data-stop]').forEach(b=>{const on=!!tour&&+b.dataset.stop===tour.i;b.setAttribute('aria-current',on?'step':'false')})}
+// inside another page's frame: that page shows the loading words, and its own Close and Back lead out
+const inside=self!==top,tell=(ews,pct)=>{if(inside)parent.postMessage({ews,pct},'*')};
+const FILES=36;let loading=0;if(inside){const said=()=>tell('loading',Math.min(95,Math.round(performance.getEntriesByType('resource').length/FILES*100)));said();loading=setInterval(said,300);document.querySelectorAll('a[target=_top].draft').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();tell('close')}))}
 let home=0,guard=0,pushed=false;
 function begin(i=0,ph=0){if(!A||!story)return;snd.wake();if(tour){tour.loops.forEach(l=>snd.end(l.x));tour.loops=[];tour.min=0;resume();playStop(i,ph);return}
  home=scrollY;tour={i,ph:-1,t:0,loops:[],fx:[],v:null,wait:true,keep:{...free}};document.body.classList.add('touring');go.hidden=true;$('#stop').hidden=$('#pause').hidden=false;
- try{history.scrollRestoration='manual';history.pushState({tour:1},'');pushed=true}catch{pushed=false}
+ try{history.scrollRestoration='manual';if(!inside){history.pushState({tour:1},'');pushed=true}}catch{pushed=false}
  guard=performance.now()+900;const r=$('#watch').getBoundingClientRect();tour.y=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+r.top-(innerHeight>r.height?Math.min(16,(innerHeight-r.height)/2):0)));tour.here=Math.abs(scrollY-tour.y)<4;scrollTo({top:tour.y,behavior:still.matches?'auto':'smooth'});
  if(snd.ctx)snd.get('harbor').then(b=>{if(tour&&!tour.sea)tour.sea=snd.play(b,.20,true)});playStop(i,ph)}
 function end(how){if(!tour)return;const T=tour;tour=null;snd.end(T.v);snd.end(T.sea,.6);T.loops.forEach(l=>snd.end(l.x,.4));T.fx.forEach(x=>snd.end(x,.2));if(snd.ctx&&snd.ctx.state==='suspended')snd.ctx.resume?.();TL.clear();Object.assign(free,T.keep);A.S.clear=0;A.S.dim=0;dip=1;document.body.classList.remove('touring');go.hidden=false;$('#stop').hidden=$('#pause').hidden=true;pauseUI(false);cap.textContent=how==='done'?'That was the tour. Look around on your own, or start it again.':HINT;cap.classList.add('hint');mark();bar.style.transform='scaleX(0)';
@@ -80,7 +83,7 @@ for(const n of['pointerup','pointercancel','lostpointercapture'])gl.addEventList
 gl.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();if(!tour)zoom(Math.exp(e.deltaY*.0022))},{passive:false});
 for(const n of['gesturestart','gesturechange'])gl.addEventListener(n,e=>e.preventDefault());
 gl.addEventListener('keydown',e=>{if(tour)return;const k={ArrowLeft:[8,0],ArrowRight:[-8,0],ArrowUp:[0,4],ArrowDown:[0,-4]}[e.key];if(k){free.taz+=k[0];free.tel=clamp(free.tel+k[1],3,78);need();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoom(.85);else if(e.key==='-')zoom(1.18)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&tour)end('esc')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(tour)end('esc');else tell('close')}});
 addEventListener('popstate',()=>{if(own>0){own--;return}if(tour){pushed=false;end('back')}});
 addEventListener('scroll',()=>{if(!tour)return;const d=Math.abs(scrollY-tour.y);if(d<4)tour.here=true;if((tour.here||performance.now()>guard+1600)&&d>Math.min(260,innerHeight*.33))end('scroll')},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
@@ -93,9 +96,9 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 (async()=>{try{const[a,t]=await Promise.all([start({canvas:gl,small,fine:Q.has('film'),onStep(){}}),fetch('./snd/times.json').then(r=>r.json())]);A=a;times=t;TL=A.tools=await makeTools(A,{ctx:oc,theme:THEME});story=makeStory(A);
   const ol=$('#stops');stops().filter(s=>!s.only).forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.stop=i;const n=document.createElement('span');n.textContent=i+1;b.append(n,document.createTextNode(s.title));b.addEventListener('click',()=>begin(i));li.append(b);ol.append(li)});
   size();new ResizeObserver(size).observe(stage);new IntersectionObserver(e=>{seen=e[0].isIntersecting;need()},{rootMargin:'80px'}).observe(stage);
-  view('dock',1);dip=0;step(.016);stage.classList.add('ready');go.hidden=false;go.disabled=false;cap.textContent=HINT;
+  view('dock',1);dip=0;step(.016);stage.classList.add('ready');go.hidden=false;go.disabled=false;cap.textContent=HINT;clearInterval(loading);tell('ready');
   // one picture of a film: p is a phrase of the story, u seconds into it, d how long its words last, full how long it stays, T the clock
   const film=(p,u,d,full,clockT,first)=>{const S=A.S;if(first){TL.clear();TL.set(p.do||[])}S.time=clockT;const x=clamp(u/full),e=smooth(0,1,x);S.hour=p.h;S.flip=p.flip||0;S.clear=p.clear||0;S.tide=p.tide?lerp(p.tide[0],p.tide[1],smooth(.05,.95,clamp((u-.3)/d))):p.at||0;S.wake=null;S.trail=null;S.boatS=p.run!=null?p.run+14.4*u:p.s?lerp(p.s[0],p.s[1],smooth(0,1,clamp(u/(d+.9)))):0;if(p.tide||!S.boatS)S.trail=0;A.place();A.ship.updateMatrixWorld();shot(p,lerp(x,e,.6),to);setPose(to.c,to.l,to.f);A.cam.fov=lens(pose.f);A.cam.position.copy(pose.c);A.cam.lookAt(pose.l);S.look.copy(pose.l);A.cam.updateMatrixWorld();A.cam.updateProjectionMatrix();TL.draw(Math.max(0,u-.3),d,1/30,false);if(!film.dry)A.draw()};
   window.tourTest={A,TL,film,size,free,view,story,times,begin,end,step,get tour(){return tour},get res(){return res},still(){cancelAnimationFrame(anim)},at(i,k,f){if(!tour)tour={i,ph:-1,t:0,loops:[],fx:[],v:null,keep:{...free}};const L=stops(),n=story.indexOf(L[i])+1;tour.i=i;tour.tm=times[n];tour.ph=-1;tour.min=0;TL.clear();const m=times[n],N=L[i].p.length,a=m[k][0]-.3,b=k+1<N?m[k+1][0]-.3:m[N];tour.test=a+.001;step(0);tour.cut=true;tour.test=lerp(a,b,f);dip=0;step(.0);dip=0;step(0)}};
   if(!Q.has('still'))anim=requestAnimationFrame(frame)}
- catch(e){console.error(e);stage.classList.add('failed');cap.textContent='The 3D model could not start in this browser. The facts and the full text of the tour are below.'}})();
+ catch(e){console.error(e);clearInterval(loading);tell('error');stage.classList.add('failed');cap.textContent='The 3D model could not start in this browser. The facts and the full text of the tour are below.'}})();
