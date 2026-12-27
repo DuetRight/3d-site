@@ -101,7 +101,8 @@ function unpack(j) {
 let ready = false   // our own host serves small packed .glb files, which need this decoder; the private draft uses .json
 async function load(m, me) {
   try {
-    const r = await fetch(HERE + 'm/' + m.file); if (!r.ok) throw Error(m.file + ' ' + r.status)
+    let r; for (const u of m.at ? [`https://cdn.jsdelivr.net/gh/duetright/3d-site@${m.at}/${m.file}`, `https://raw.githubusercontent.com/duetright/3d-site/${m.at}/${m.file}`] : [HERE + 'm/' + m.file]) { try { r = await fetch(u); if (r.ok) break } catch { } }   // m.at: the file sits in a data branch at that commit
+    if (!r?.ok) throw Error(m.file + ' ' + r?.status)
     const parts = [], rd = r.body.getReader(); let got = 0
     for (;;) { const { done, value } = await rd.read(); if (me !== job) return rd.cancel(); if (done) break; parts.push(value); got += value.length; $('say').textContent = 'Loading, ' + (got / 1e6).toFixed(1) + ' MB' }
     const data = new Blob(parts), packed = m.file.endsWith('.glb')
