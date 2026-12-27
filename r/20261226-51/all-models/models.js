@@ -95,7 +95,7 @@ window.MODELS=[
   "name": "Drive the mini excavator",
   "topic": "Machines and tools",
   "sub": "Kubota U17",
-  "what": "Our Kubota U17 with the control kit we designed for it. Drive it, dig a trench and take it apart. The kit is a design and has not been tried on the real machine.",
+  "what": "Our Kubota U17 with the control kit we designed for it. Drive it, dig a trench, take it apart and see the lever sizes we found, with the estimates marked. The kit is a design and has not been tried on the real machine.",
   "file": null,
   "links": [
    [
