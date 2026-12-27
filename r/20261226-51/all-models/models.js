@@ -4265,6 +4265,21 @@ window.MODELS=[
   "page": "https://duetright.github.io/3d-site/r/20261227-4/west-seattle/jack-block-park/"
  },
  {
+  "slug": "ws-schmitz-preserve",
+  "name": "Schmitz Preserve Park",
+  "topic": "West Seattle",
+  "sub": "An old-growth forest, tree by tree",
+  "what": "The old forest in the middle of West Seattle, built from a laser survey. Fly over it, stand under a tree of about 210 feet, count the rings back to 1908 and hear the woodpecker, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#schmitz-preserve"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-5/west-seattle/schmitz-preserve/"
+ },
+ {
   "slug": "add-ws-close",
   "name": "West Seattle up close",
   "topic": "West Seattle",
