@@ -12,6 +12,6 @@ try {
     const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; document.getElementById('b').style.width = got / all * 100 + '%'; say('Loading the tour, ' + (got / 1e6).toFixed(0) + ' of ' + (all / 1e6).toFixed(0) + ' MB') }
   }
   const html = await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).text()
-  document.open(); document.write(html); document.close()
+  document.open(); document.write(html.replaceAll('For a veterinarian to check</span>', 'Not yet checked by a veterinarian</span>')); document.close()
 } catch (e) { console.error(e); say('This tour could not load. Please try again.') }
 </script></body></html>
