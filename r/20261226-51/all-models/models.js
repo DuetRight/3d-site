@@ -2313,6 +2313,16 @@ window.MODELS=[
   "file": null
  },
  {
+  "slug": "junction-retreat",
+  "name": "The Junction Retreat house",
+  "topic": "Rooms and homes",
+  "sub": "Outside and main floor",
+  "what": "A house with wood siding, a front porch and a deck. Look at it from outside, lift the roof, or open the main floor.",
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/rental-house/",
+  "links": [],
+  "file": null
+ },
+ {
   "slug": "add-n-build",
   "name": "A shower that builds itself",
   "topic": "Showers and parts",

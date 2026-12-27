@@ -1,4 +1,4 @@
-// A small viewer for a house in parts. window.HOUSE = { parts: { key: file }, views: [[key, label, line, { part: height it is lifted }, [from the side, from above]], ...] }
+// A small viewer for a house in parts. window.HOUSE = { parts: { key: file }, views: [[key, label, line, { part: height it is lifted }, [from the side, from above], highest camera angle (optional)], ...] }
 import * as T from '../../20261226-51/all-models/lib/three.module.min.js'
 import { OrbitControls } from '../../20261226-51/all-models/lib/addons/controls/OrbitControls.js'
 import { GLTFLoader } from '../../20261226-51/all-models/lib/addons/loaders/GLTFLoader.js'
@@ -23,7 +23,7 @@ async function show(v, first) {
   b.getCenter(goal); const s = b.getSize(new T.Vector3), t = Math.tan(cam.fov * Math.PI / 360), rad = Math.hypot(s.x, s.z) / 2
 const E = v[4][1]; fit = Math.max((rad * Math.sin(E) + s.y / 2 * Math.cos(E)) / t, rad / t / cam.aspect) * 1.12 + rad * .5; k = 1
   if (first || calm) { ctl.target.copy(goal); for (const p in want) { off[p] = want[p]; parts[p].position.y = off[p] } }
-  const [a, e] = v[4]; cam.position.setFromSphericalCoords(fit, Math.PI / 2 - e, first ? a : Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z)).add(ctl.target)
+  ctl.minPolarAngle = v[5] || 0; const [a, e] = v[4]; cam.position.setFromSphericalCoords(fit, Math.PI / 2 - e, first ? a : Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z)).add(ctl.target)
   R.shadowMap.needsUpdate = true
 }
 $('views').append(...H.views.map(v => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: v[1], onclick: () => show(v) }); b.dataset.v = v[0]; return b }))
