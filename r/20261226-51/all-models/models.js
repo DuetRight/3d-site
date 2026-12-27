@@ -4077,9 +4077,11 @@ window.MODELS=[
   "name": "Hallmark 3, epigenetic alterations",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-3",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-4-loss-of-proteostasis",
@@ -4104,9 +4106,11 @@ window.MODELS=[
   "name": "Hallmark 6, deregulated nutrient sensing",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-6",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-7-mitochondrial-dysfunction",
@@ -4122,9 +4126,11 @@ window.MODELS=[
   "name": "Hallmark 8, cellular senescence",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-8",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-9-stem-cell-exhaustion",
@@ -4140,9 +4146,11 @@ window.MODELS=[
   "name": "Hallmark 10, altered intercellular communication",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-10",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-11-chronic-inflammation",
@@ -4167,9 +4175,11 @@ window.MODELS=[
   "name": "Epigenetic clock",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=epigenetic-clock",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-mitochondria-and-atp-synthase",
@@ -4185,27 +4195,33 @@ window.MODELS=[
   "name": "NAD+",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=nad",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-nad-and-sirt1",
   "name": "NAD+ and SIRT1",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=nad-sirt1",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-rapamycin-and-mtor",
   "name": "Rapamycin and mTOR",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=rapamycin",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-senescence-and-autophagy",
@@ -4266,9 +4282,11 @@ window.MODELS=[
   "name": "Cloudy eyes in old dogs",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=cloudy-eyes",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-elephant-and-p53",
@@ -4320,9 +4338,11 @@ window.MODELS=[
   "name": "Horse hoof and insulin",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=horse-hoof",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-how-a-cat-grows-old",
@@ -4365,9 +4385,11 @@ window.MODELS=[
   "name": "Naked mole-rat",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=naked-mole-rat",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-overactive-thyroid-in-cats",
@@ -4392,9 +4414,11 @@ window.MODELS=[
   "name": "Rabbit gut and GI stasis",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=rabbit-gut",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-why-small-dogs-often-live-longer",

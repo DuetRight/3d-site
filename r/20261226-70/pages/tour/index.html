@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Narrated tour | DuetRight</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0F3339;color:#fff;font:500 17px/1.5 Inter,system-ui,sans-serif;text-align:center}div{padding:24px;width:min(420px,90vw)}i{display:block;height:8px;border-radius:4px;background:#ffffff2e;margin-top:14px;overflow:hidden}i b{display:block;height:100%;width:0;background:#D4A853}</style></head>
+<body><div><span id="t">Loading the tour</span><i><b id="b"></b></i></div>
+<script type="module">
+// one tour is one packed file, kept off this site and fetched only when somebody opens it
+const n = new URLSearchParams(location.search).get('t'), T = (await (await fetch('tours.json')).json())[n], say = s => { document.getElementById('t').textContent = s }
+try {
+  const [at, sizes] = T, all = sizes.reduce((a, b) => a + b, 0), parts = []; let got = 0
+  for (let i = 0; i < sizes.length; i++) {
+    let r; for (const u of [`https://cdn.jsdelivr.net/gh/duetright/3d-site@${at}/${n}.${i}.bin`, `https://raw.githubusercontent.com/duetright/3d-site/${at}/${n}.${i}.bin`]) { try { r = await fetch(u); if (r.ok) break } catch { } }
+    const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; document.getElementById('b').style.width = got / all * 100 + '%'; say('Loading the tour, ' + (got / 1e6).toFixed(0) + ' of ' + (all / 1e6).toFixed(0) + ' MB') }
+  }
+  const html = await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+  document.open(); document.write(html); document.close()
+} catch (e) { console.error(e); say('This tour could not load. Please try again.') }
+</script></body></html>
