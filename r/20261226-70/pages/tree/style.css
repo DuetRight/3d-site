@@ -1,0 +1,50 @@
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--sky:#d5e9e8;--low:#fbf3e2;--panel:#FFFDFA;--ink:#1f2324;--mute:#424143;--line:#d3dedc;--link:#037887;--deep:#0f3438;--teal:#037887;--gold:#D4A853;--chip:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--teal);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px 20px}
+h1{font:800 24px/1.15 Inter,system-ui,sans-serif;margin:0}
+#find{flex:1 1 200px;max-width:360px;margin-left:auto;min-height:44px;border:0;border-radius:12px;padding:0 14px;background:#fff;color:#1f2324}
+#find::placeholder{color:#4b605f}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,34%,390px)}
+#stage{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--low) 82%)}
+#stage.model{--sky:#e9dcc3;--low:#d2bd97}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view.hit{cursor:pointer}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels button{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:99px;background:var(--chip);color:var(--ink);padding:5px 12px;font-size:13px;font-weight:600;line-height:1.3;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px #0a2a3338}
+#labels button.big{max-width:270px;font-size:15px;font-weight:700;padding:8px 14px}
+#labels button i,.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#labels button:hover{background:var(--gold);color:#1f2324}
+#load{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);margin:0;background:var(--chip);border-radius:99px;padding:8px 16px;font-size:14px;white-space:nowrap}
+#load:empty{display:none}
+#tools{position:absolute;left:16px;bottom:16px;display:flex;gap:8px}
+#tools button{min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--chip);font-weight:700;padding:0 14px;box-shadow:0 2px 8px #0a2a3338}
+#panel{overflow-y:auto;padding:20px;border-left:1px solid var(--line)}
+#panel h2{font:800 26px/1.15 Inter,system-ui,sans-serif;margin:4px 0 10px;overflow-wrap:break-word}
+#panel h3{font-size:16px;margin:22px 0 4px}
+#panel p{margin:0 0 12px;color:var(--mute)}
+#panel a{color:var(--link);text-underline-offset:3px}
+.crumb{display:flex;flex-wrap:wrap;gap:0 6px;font-size:14px;color:var(--mute)}
+.crumb button{border:0;background:none;padding:6px 0;min-height:32px;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.list button.go{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 0;border:0;background:none;text-align:left;line-height:1.3}
+.list button.go:hover{color:var(--link)}
+.list small{margin-left:auto;flex:none;color:var(--mute);font-size:14px}
+.list .dot{margin:0;flex:none;width:14px;height:14px}
+.pic{flex:none;width:48px;height:48px;background:url(small.webp) 0 0/500% 200%}
+.pic.new{background-image:url(tours.webp);background-size:700% 600%}
+.act{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;background:var(--gold);color:#1f2324!important;font-weight:700;text-decoration:none;margin:4px 0 6px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.pager button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;font-weight:700}
+.note{font-size:14px;margin-top:22px!important}
+@media(max-width:800px){#find{max-width:none;flex-basis:100%}}
+@media(max-width:640px){header{padding:8px 16px}h1{font-size:19px}#find{max-width:none;flex-basis:100%}header{gap:8px 12px}main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,56fr) minmax(0,44fr)}#panel{border-left:0;border-top:1px solid var(--line);padding:12px 16px}#panel h2{font-size:22px}#tools{left:10px;bottom:10px}#load{bottom:64px}#labels button{max-width:160px;font-size:13px}#labels button.big{font-size:13px;padding:6px 11px}}
+#panel .small{font-size:14px}
+
+/* inside the hub page its own window already shows the title */
+.in-hub h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

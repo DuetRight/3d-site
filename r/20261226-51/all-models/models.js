@@ -4223,6 +4223,17 @@ window.MODELS=[
   "links": []
  },
  {
+  "slug": "animals-and-aging-tree",
+  "name": "Animals and aging, the 3D tree",
+  "topic": "Narrated tours",
+  "sub": "All 40 tours and 9 small models on one tree",
+  "what": "A tree of models about animals and aging. Pick a branch to fly to it, then pick a picture to start its narrated tour or turn the model. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tree/?in=hub",
+  "note": "For learning, not medical advice"
+ },
+ {
   "slug": "add-o-01-hallmark-1-genomic-instability",
   "name": "Hallmark 1, genomic instability",
   "topic": "Narrated tours",
