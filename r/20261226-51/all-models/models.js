@@ -4220,6 +4220,36 @@ window.MODELS=[
   "page": "https://duetright.github.io/3d-site/r/20261227-1/west-seattle/alki-point-lighthouse/"
  },
  {
+  "slug": "ws-water-taxi",
+  "name": "West Seattle Water Taxi",
+  "topic": "West Seattle",
+  "sub": "The whole ride, dock to dock",
+  "what": "The passenger boat between West Seattle and downtown. Watch the dock rise with the tide, look under the boat, cross the bay and meet the ferry of 1888, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#water-taxi"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-1/west-seattle/water-taxi/"
+ },
+ {
+  "slug": "ws-west-seattle-bridge",
+  "name": "The West Seattle Bridge",
+  "topic": "West Seattle",
+  "sub": "Built, hurt and healed",
+  "what": "The bridge that brings West Seattle home. See the night a freighter hit the old one, how the high span was built, the cracks of 2020 and the repair, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#west-seattle-bridge"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-1/west-seattle/west-seattle-bridge/"
+ },
+ {
   "slug": "add-ws-close",
   "name": "West Seattle up close",
   "topic": "West Seattle",
