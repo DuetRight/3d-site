@@ -4260,9 +4260,11 @@ window.MODELS=[
   "name": "Hallmark 4, loss of proteostasis",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A study model of the inside of a cell turns here. The narrated tour of this hallmark is not on the page yet. For learning, not medical advice.",
-  "file": "cellular.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-4",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-5-disabled-macroautophagy",
@@ -4291,9 +4293,11 @@ window.MODELS=[
   "name": "Hallmark 7, mitochondrial dysfunction",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "mitochondrion.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=hallmark-7",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-8-cellular-senescence",
@@ -4366,9 +4370,11 @@ window.MODELS=[
   "name": "Mitochondria and ATP synthase",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "mitochondrion.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=atp-synthase",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-nad",
@@ -4408,18 +4414,22 @@ window.MODELS=[
   "name": "Senescence and autophagy",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "senescence.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=senescence",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-telomere-and-shelterin",
   "name": "Telomere and shelterin",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "telomere.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=telomere",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-who-tells-a-cell-to-grow-mtorc1",
@@ -4437,27 +4447,33 @@ window.MODELS=[
   "name": "Arthritic joint",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "canine-oa-cartilage-ngf.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=arthritic-joint",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-can-a-pill-slow-aging-in-dogs",
   "name": "Can a pill slow aging in dogs",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "canine.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=dog-pill",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-cat-heart-muscle-and-hcm",
   "name": "Cat heart muscle and HCM",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "feline-hcm-sarcomere.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=cat-heart",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-cloudy-eyes-in-old-dogs",
@@ -4497,18 +4513,22 @@ window.MODELS=[
   "name": "Gum disease in dogs",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "periodontal-axis.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=gum-disease",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-gut-wall-and-its-microbes",
   "name": "Gut wall and its microbes",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "microbiome.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=gut-wall",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-heart-valve-disease-in-dogs-mmvd",
@@ -4537,36 +4557,44 @@ window.MODELS=[
   "name": "How a cat grows old",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "c04-m01-feline-baseline-ari.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=old-cat",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-immune-aging-in-dogs",
   "name": "Immune aging in dogs",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "immunosenescence.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=immune-dogs",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-kidney",
   "name": "Kidney",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "nephron.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=kidney",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-muscle-loss-with-age",
   "name": "Muscle loss with age",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
-  "file": "c03-m02-sarcopenia-epaxial.glb",
-  "links": []
+  "what": "A narrated tour in 3D. Press play, stop where you like, or explore it by hand. For learning, not medical advice.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tour/?t=muscle-loss",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-02-naked-mole-rat",
