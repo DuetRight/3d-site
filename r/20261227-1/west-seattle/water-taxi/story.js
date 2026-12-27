@@ -58,5 +58,5 @@ export function makeStory(A){
   {x:'Just look up today\u2019s sailing times before you go.',cut:1,c:[-6,-22,5.6],l:[9,-10,2.6],c2:[-3,-22,5.2],l2:[10,-10.5,2.6],f:36,h:gold-.7,s:[0,0],do:[['label',{at:t(11.2,-12.6,3),text:'Check today\u2019s times',dy:-88,from:.15}]]}]},
  {id:'end',only:'junction',p:[]},
  {id:'end',title:'Explore West Seattle',only:'duetright',p:[
-  {x:'Now, go explore West Seattle.',cut:1,c:[330,-330,96],l:[-240,-140,46],c2:[300,-350,104],l2:[-240,-160,48],f:46,h:gold,do:[]}]}];
+  {x:'Now, go explore West Seattle.',cut:1,c:[172,-97,41],l:[-20,-2,15],c2:[156,-90,41],l2:[-20,-4,15.5],f:43,h:20.1,do:[]}]}];
  return T}
