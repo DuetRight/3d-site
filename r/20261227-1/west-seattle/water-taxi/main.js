@@ -34,5 +34,7 @@ export async function start({canvas,base='./',small=false,fine=false,onStep=()=>
   const rad=clamp(cam.position.distanceTo(S.look)*.8,26,900),q=rad/(small?512:1024),L=U.uSun.value.clone();if(L.y<.06)L.y=.06;if(U.uNight.value>.95)L.set(.4,.8,.3);L.normalize();const c=S.look.clone();c.set(Math.round(c.x/q)*q,Math.round(c.y/q)*q,Math.round(c.z/q)*q);sun.target.position.copy(c);sun.position.copy(c).addScaledVector(L,rad*2+400);const sc=sun.shadow.camera;sc.left=sc.bottom=-rad;sc.right=sc.top=rad;sc.near=10;sc.far=rad*4+800;sc.updateProjectionMatrix();sun.shadow.normalBias=.03+q*1.2;bsun.position.copy(L);sun.target.updateMatrixWorld();
   R.info.reset();water.userData.uni.uHz.value=scene.fog.density;water.userData.mirror(R,scene,cam,S.hideMirror?hideInMirror.concat(S.hideMirror):hideInMirror);
   R.setRenderTarget(post.main);R.setClearColor(0,1);R.clear();R.render(back,bcam);R.clearDepth();R.render(scene,cam);R.setRenderTarget(null);post.run(cam,S.exposure*(1-(S.dim||0)),S.time)};
+ // have the graphics chip prepare every surface side by side before the first picture, so that the page stays awake meanwhile
+ R.debug.checkShaderErrors=false;const warm=async()=>{light();R.setRenderTarget(post.main);const all=[R.compileAsync(back,bcam),R.compileAsync(scene,cam)];R.setRenderTarget(null);await Promise.race([Promise.all(all),new Promise(r=>setTimeout(r,20000))])};
  B.setHour(S,S.hour);
- Object.assign(A,{spray,outs,line,pier,crew,bk,wsf,birds,T,R,S,scene,back,cam,ship,boat,dock,water,route,bld,trees,marks,land,sky,sun,draw,size,hooks,hideInMirror,light,place});return A}
+ Object.assign(A,{warm,spray,outs,line,pier,crew,bk,wsf,birds,T,R,S,scene,back,cam,ship,boat,dock,water,route,bld,trees,marks,land,sky,sun,draw,size,hooks,hideInMirror,light,place});return A}
