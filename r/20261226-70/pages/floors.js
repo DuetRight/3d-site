@@ -21,7 +21,7 @@ async function show(v, first) {
   $('say').textContent = v[2]; want = v[3]; const b = new T.Box3
   for (const p in parts) { parts[p].visible = p in want; if (p in want) { const q = box[p].clone().translate(new T.Vector3(0, want[p], 0)); b.union(q) } }
   b.getCenter(goal); const s = b.getSize(new T.Vector3), t = Math.tan(cam.fov * Math.PI / 360), rad = Math.hypot(s.x, s.z) / 2
-const E = v[4][1]; fit = Math.max((rad * Math.sin(E) + s.y / 2 * Math.cos(E)) / t, rad / t / cam.aspect) * 1.04 + rad * .5; k = 1
+const E = v[4][1]; fit = Math.max((rad * Math.sin(E) + s.y / 2 * Math.cos(E)) / t, rad / t / cam.aspect) * 1.12 + rad * .5; k = 1
   if (first || calm) { ctl.target.copy(goal); for (const p in want) { off[p] = want[p]; parts[p].position.y = off[p] } }
   const [a, e] = v[4]; cam.position.setFromSphericalCoords(fit, Math.PI / 2 - e, first ? a : Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z)).add(ctl.target)
   R.shadowMap.needsUpdate = true

@@ -242,6 +242,16 @@ window.MODELS=[
   "links": []
  },
  {
+  "slug": "wood-fence-after-the-wind",
+  "name": "A wood fence after the wind",
+  "topic": "Machines and tools",
+  "sub": "From fallen panel to repaired",
+  "what": "One panel of a wood fence came down in the wind. See it down, with its new post, and back in place.",
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/fence/",
+  "links": [],
+  "file": null
+ },
+ {
   "slug": "hover-dome",
   "name": "Hover dome",
   "topic": "Engineering ideas",
@@ -653,8 +663,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "HIV",
   "what": "A round white blood cell covered in short fingers, with one tiny virus on it. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-cd4-cell-whole.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-cd4-cell",
@@ -671,8 +682,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "HIV",
   "what": "The virus rests on the skin of a cell. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-hiv-landing.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-hiv-entry",
@@ -698,8 +710,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "HIV",
   "what": "The coat joins the skin of the cell, and the shell slides in. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-hiv-opening.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-hiv-shell-inside",
@@ -707,8 +720,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "HIV",
   "what": "Two red threads, a new violet one and small tools, all in one shell. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-hiv-shell-inside.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-hiv-copying-tool",
@@ -725,8 +739,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "HIV",
   "what": "The shell stands in a gate in the wall of the nucleus. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-hiv-pore.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-hiv-joining-tool",
@@ -743,8 +758,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "HIV",
   "what": "They read the thread and build long protein chains. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-hiv-ribosomes.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-hiv-budding",
@@ -752,8 +768,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "HIV",
   "what": "It bulges out of the skin of the cell. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-hiv-budding.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-hiv-last-cut",
@@ -761,8 +778,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "HIV",
   "what": "The long chains are cut, and the shell takes its cone shape. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-hiv-last-cut.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-hiv-protease",
@@ -806,8 +824,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Antibodies",
   "what": "Six antibody tips sit around the blue head. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-spike-above.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-virus-rose",
@@ -815,8 +834,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Antibodies",
   "what": "The same virus in another drawing style. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-virus-rose.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-shell-ring",
@@ -824,8 +844,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Antibodies",
   "what": "A closer look at one ring of the shell. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-shell-ring.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-maraviroc",
@@ -887,8 +908,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Medicine molecules",
   "what": "In a hollow of the CCR5 protein. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-maraviroc-place.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-tenofovir-place",
@@ -896,8 +918,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Medicine molecules",
   "what": "At the end of the new DNA, in the copying tool. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-tenofovir-place.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-rilpivirine-place",
@@ -905,8 +928,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Medicine molecules",
   "what": "In a pocket of the copying tool. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-rilpivirine-place.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-lenacapavir-place",
@@ -914,8 +938,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Medicine molecules",
   "what": "Between two proteins of the shell. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-lenacapavir-place.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-bictegravir-place",
@@ -923,8 +948,9 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Medicine molecules",
   "what": "Beside two green magnesium atoms and a strand of DNA. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-bictegravir-place.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-darunavir-place",
@@ -932,8 +958,20 @@ window.MODELS=[
   "topic": "HIV up close",
   "sub": "Medicine molecules",
   "what": "Between the two halves of protease. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-darunavir-place.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
+ },
+ {
+  "slug": "hiv-step-by-step",
+  "name": "HIV, step by step",
+  "topic": "HIV up close",
+  "sub": "Moving story with labels",
+  "what": "How the virus gets into a cell, how it makes copies, and where six medicines stop it. Press Play, or go step by step. For learning, not medical advice.",
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/hiv-story/",
+  "note": "For learning, not medical advice",
+  "links": [],
+  "file": null
  },
  {
   "slug": "he-chest",
@@ -959,8 +997,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Heart and lungs",
   "what": "Four rooms, the valves between them and a thick wall. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-heart-open.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-lungs",
@@ -1013,8 +1052,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "A flat ring with one iron atom that holds the oxygen. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-heme.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-red-cells",
@@ -1022,8 +1062,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "Round, soft and thinner in the middle. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-red-cells.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-blood-cells",
@@ -1031,8 +1072,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "A round teal cell among many red ones. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-blood-cells.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-artery",
@@ -1040,8 +1082,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "Cut open along its side, with the cells rushing through. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-artery.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-artery-plaque",
@@ -1049,8 +1092,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "The same artery with a thick yellow deposit in its wall. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-artery-plaque.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-blood-vessel",
@@ -1067,8 +1111,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "Hairs, thin vessels, yellow fat and a larger vein. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-skin-slice.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-two-proteins",
@@ -1076,8 +1121,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "An enzyme with a statin molecule, and hemoglobin with a sugar. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-two-proteins.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-statin",
@@ -1085,8 +1131,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "Balls and sticks inside its enzyme. Its shape comes from a public record, PDB 1HWK. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-statin.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-sugar",
@@ -1094,8 +1141,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Blood",
   "what": "A small ring tied to the red protein. Its shape comes from a public record, PDB 3B75. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-sugar.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-body-cell",
@@ -1103,8 +1151,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Cells and hormones",
   "what": "The nucleus, the folded sheets and the power plants. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-body-cell.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-vessel-hormones",
@@ -1112,8 +1161,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Cells and hormones",
   "what": "Small amber lights drift among the red cells. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-vessel-hormones.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-hormone-receptor",
@@ -1130,8 +1180,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Cells and hormones",
   "what": "The same receptor standing on a double helix. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-receptor-dna.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-estradiol",
@@ -1157,8 +1208,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Cells and hormones",
   "what": "Estradiol and testosterone, one above the other. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-two-hormones.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-vaccine-shell",
@@ -1166,8 +1218,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Cells and hormones",
   "what": "A round shell of thousands of small balls, with a piece lifted off. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-vaccine-shell.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-shell-antibodies",
@@ -1175,8 +1228,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Cells and hormones",
   "what": "Blue antibodies hold on to it all around. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-shell-antibodies.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-one-antibody",
@@ -1184,8 +1238,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Cells and hormones",
   "what": "It holds on with the tip of one arm. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-one-antibody.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-leaf",
@@ -1193,8 +1248,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Leaves up close",
   "what": "Dark green, wavy leaves with pale veins. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-leaf.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-leaf-surface",
@@ -1220,8 +1276,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Leaves up close",
   "what": "Round green stacks of thin discs in an oval bowl. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-chloroplast.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-thylakoid",
@@ -1229,8 +1286,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Leaves up close",
   "what": "Rows of proteins sit in every disc. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-thylakoid.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-photosystem",
@@ -1247,8 +1305,9 @@ window.MODELS=[
   "topic": "The human body",
   "sub": "Leaves up close",
   "what": "One green molecule with a metal atom in its ring. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-chlorophyll.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-rapid-test",
@@ -1256,8 +1315,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "A white test in a small tray, with one drop of blood above it. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-rapid-test.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-test-strip",
@@ -1265,8 +1325,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "The two red lines from very close up. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-test-strip.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-test-sponge",
@@ -1274,8 +1335,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "A sponge with many holes, and small red balls that drift through. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-test-sponge.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-gold-ball",
@@ -1283,8 +1345,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "A tiny ball with antibodies on it. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-gold-ball.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-test-sandwich",
@@ -1292,8 +1355,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "One holds it from below, the other from the side. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-test-sandwich.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-test-touch",
@@ -1301,8 +1365,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "Balls and sticks from very near. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-test-touch.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-two-tests",
@@ -1310,8 +1375,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "One shows one line, the other two. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-two-tests.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-cell-counter",
@@ -1319,8 +1385,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "White blood cells pass a blue light one by one. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-cell-counter.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-test-tray",
@@ -1328,8 +1395,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "A test, a lancet, gauze and a round timer. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-test-tray.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-blood-tubes",
@@ -1337,8 +1405,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "Four tubes in a small wooden stand. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-blood-tubes.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-sample-cup",
@@ -1346,8 +1415,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "A clear cup with a teal lid. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-sample-cup.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-swab",
@@ -1355,8 +1425,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tests",
   "what": "A soft white swab with a coral cap. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-swab.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-tablets",
@@ -1373,8 +1444,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "A rough inside with small yellow grains. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-tablet-broken.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-tablet-inside",
@@ -1382,8 +1454,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "Pale lumps, threads and clear yellow plates. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-tablet-inside.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-crystal-steps",
@@ -1391,8 +1464,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "They wind around one point like a flat staircase. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-crystal-steps.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-crystal-rows",
@@ -1400,8 +1474,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "They stand in straight lines up to the edge of a step. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-crystal-rows.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-tablet-molecule",
@@ -1409,8 +1484,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "Two rings that hang together. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-tablet-molecule.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-pharmacy-bag",
@@ -1418,8 +1494,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "A paper bag, a white bottle and a box for the week. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-pharmacy-bag.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-week-box",
@@ -1427,8 +1504,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "Seven teal lids, one of them open. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-week-box.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-pill-dish",
@@ -1436,8 +1514,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "A bottle, a glass of water and one amber tablet. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-pill-dish.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-patch",
@@ -1445,8 +1524,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "An oval patch, half lifted from its liner. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-patch.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-vials",
@@ -1454,8 +1534,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "With a swab in its packet and a round bandage. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-vials.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-gel-pump",
@@ -1463,8 +1544,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Pills",
   "what": "With a dab of amber gel on a glass plate. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-gel-pump.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-bp-cuff",
@@ -1472,8 +1554,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tools",
   "what": "With its rubber bulb and a round dial. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-bp-cuff.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-stethoscope",
@@ -1481,8 +1564,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tools",
   "what": "A teal hose, curled up on the wood. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-stethoscope.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-thermometer",
@@ -1490,8 +1574,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tools",
   "what": "Two small tools with their numbers on. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-thermometer.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-round-clock",
@@ -1499,8 +1584,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tools",
   "what": "A round clock with an amber ring around three days. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-round-clock.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-tool-table",
@@ -1508,17 +1594,19 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Tools",
   "what": "Everything on one round wooden table. A study model. It shows the idea, has not been reviewed by a doctor and is not medical advice.",
-  "file": null,
-  "links": []
+  "file": "he-tool-table.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-pantry",
   "name": "Wooden pantry",
   "topic": "Tests, pills and tools",
   "sub": "Everyday things",
-  "what": "Shelves with soap, towels, paper rolls and fruit.",
-  "file": null,
-  "links": []
+  "what": "Shelves with soap, towels and paper rolls.",
+  "file": "he-pantry.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-spinach-crate",
@@ -1526,8 +1614,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Everyday things",
   "what": "Next to a bowl of tomatoes.",
-  "file": null,
-  "links": []
+  "file": "he-spinach-crate.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-dachshund",
@@ -1535,8 +1624,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Everyday things",
   "what": "A small dog with a red collar, wagging its tail.",
-  "file": null,
-  "links": []
+  "file": "he-dachshund.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-theater-masks",
@@ -1544,8 +1634,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Everyday things",
   "what": "One laughs and one is sad.",
-  "file": null,
-  "links": []
+  "file": "he-theater-masks.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-ball-whistle",
@@ -1553,8 +1644,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Everyday things",
   "what": "A red rubber ball and a golden whistle on a cord.",
-  "file": null,
-  "links": []
+  "file": "he-ball-whistle.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-plate-fork",
@@ -1562,8 +1654,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Everyday things",
   "what": "A white plate with a teal edge.",
-  "file": null,
-  "links": []
+  "file": "he-plate-fork.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-tea-notebook",
@@ -1571,8 +1664,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Everyday things",
   "what": "A steaming mug, a flower and an open notebook.",
-  "file": null,
-  "links": []
+  "file": "he-tea-notebook.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "he-coins",
@@ -1580,8 +1674,9 @@ window.MODELS=[
   "topic": "Tests, pills and tools",
   "sub": "Everyday things",
   "what": "Made-up coins that belong to no country.",
-  "file": null,
-  "links": []
+  "file": "he-coins.glb",
+  "links": [],
+  "at": "65c6354cb4408e402a5f8c63674eee0078aca6c8"
  },
  {
   "slug": "built-4-week-capitol-hill-bathroom-renovation",
@@ -4092,8 +4187,8 @@ window.MODELS=[
   "name": "Hallmark 4, loss of proteostasis",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "A study model of the inside of a cell turns here. The narrated tour of this hallmark is not on the page yet. For learning, not medical advice.",
+  "file": "cellular.glb",
   "links": []
  },
  {
@@ -4123,8 +4218,8 @@ window.MODELS=[
   "name": "Hallmark 7, mitochondrial dysfunction",
   "topic": "Narrated tours",
   "sub": "Aging, hallmark by hallmark",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "mitochondrion.glb",
   "links": []
  },
  {
@@ -4198,8 +4293,8 @@ window.MODELS=[
   "name": "Mitochondria and ATP synthase",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "mitochondrion.glb",
   "links": []
  },
  {
@@ -4240,8 +4335,8 @@ window.MODELS=[
   "name": "Senescence and autophagy",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "senescence.glb",
   "links": []
  },
  {
@@ -4249,8 +4344,8 @@ window.MODELS=[
   "name": "Telomere and shelterin",
   "topic": "Narrated tours",
   "sub": "How bodies age",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "telomere.glb",
   "links": []
  },
  {
@@ -4269,8 +4364,8 @@ window.MODELS=[
   "name": "Arthritic joint",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "canine-oa-cartilage-ngf.glb",
   "links": []
  },
  {
@@ -4278,8 +4373,8 @@ window.MODELS=[
   "name": "Can a pill slow aging in dogs",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "canine.glb",
   "links": []
  },
  {
@@ -4287,8 +4382,8 @@ window.MODELS=[
   "name": "Cat heart muscle and HCM",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "feline-hcm-sarcomere.glb",
   "links": []
  },
  {
@@ -4329,8 +4424,8 @@ window.MODELS=[
   "name": "Gum disease in dogs",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "periodontal-axis.glb",
   "links": []
  },
  {
@@ -4338,8 +4433,8 @@ window.MODELS=[
   "name": "Gut wall and its microbes",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "microbiome.glb",
   "links": []
  },
  {
@@ -4369,8 +4464,8 @@ window.MODELS=[
   "name": "How a cat grows old",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "c04-m01-feline-baseline-ari.glb",
   "links": []
  },
  {
@@ -4378,8 +4473,8 @@ window.MODELS=[
   "name": "Immune aging in dogs",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "immunosenescence.glb",
   "links": []
  },
  {
@@ -4387,8 +4482,8 @@ window.MODELS=[
   "name": "Kidney",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "nephron.glb",
   "links": []
  },
  {
@@ -4396,8 +4491,8 @@ window.MODELS=[
   "name": "Muscle loss with age",
   "topic": "Narrated tours",
   "sub": "Animals and their health",
-  "what": "A picture from our narrated tour. The tour itself is not on our website yet.",
-  "file": null,
+  "what": "Our study model of this turns here. Its narrated tour is not on the page yet. For learning, not medical advice.",
+  "file": "c03-m02-sarcopenia-epaxial.glb",
   "links": []
  },
  {
