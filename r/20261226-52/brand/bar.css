@@ -296,3 +296,6 @@ html .sx :is(h1,h2) em{font-style:normal!important}
 .dr-story .view>.stage>#hint{right:12px!important;left:auto!important;top:calc(100% + 9px)!important;bottom:auto!important;box-shadow:none!important}
 /* some service pages hide everything but their old footer: the footer always shows */
 footer.site-footer.drb.drb.drb.drb.drb.drb.drb{display:block!important}
+
+/* The old nav left a floating key link behind; the bar has its own key, so the leftover stays hidden. */
+a.dr-key-pin{display:none!important}
