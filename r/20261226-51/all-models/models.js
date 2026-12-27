@@ -1,4 +1,4 @@
-// Every model on the page. Made from the one shared list by build.py
+// Every model on the page. Made from the one shared list by build/extras.py
 window.MODELS=[
  {
   "slug": "brick-orca",
@@ -109,12 +109,13 @@ window.MODELS=[
  },
  {
   "slug": "add-o-04-kubota-robot-kit-parts-to-print",
-  "name": "Kubota robot kit, parts to print",
+  "name": "The excavator’s printed parts, all plates",
   "topic": "Machines and tools",
-  "sub": "Printed parts",
-  "what": "Brackets and clamps for our mini excavator’s control kit. Our own design. Kubota has not made or checked it.",
+  "sub": "Watch them print",
+  "what": "All 38 printed pieces of the control kit for our mini excavator, plate by plate. Press Print it and they grow layer by layer. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/excavator-parts/"
  },
  {
   "slug": "add-o-08-birthday-keychains",
@@ -122,7 +123,115 @@ window.MODELS=[
   "topic": "Machines and tools",
   "sub": "Printed part",
   "what": "A small smiling keychain, made to print.",
-  "file": null,
+  "file": "keychain-smile.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-cradle",
+  "name": "Motor cradle",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "Holds one servo motor and guides its toothed bar. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-cradle.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-gear",
+  "name": "16-tooth gear",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "Sits on the servo motor and turns to push the bar. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-gear.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-bar",
+  "name": "Toothed bar",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "The sliding bar that pushes a lever. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-bar.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-keeper",
+  "name": "Keeper strip",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "Keeps the toothed bar in its cradle. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-keeper.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-cuff",
+  "name": "Joystick cuff",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "A ring in two halves that grips the joystick handle. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-cuff.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-clamp",
+  "name": "Travel lever clamp",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "Two halves that clamp onto a track lever. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-clamp.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-bracket",
+  "name": "Side bracket",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "Bolts under the wrist rest and carries the pushers. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-bracket.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-shelf",
+  "name": "Two pusher shelves",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "One for the swing and one for the bucket. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-shelf.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-deck",
+  "name": "Front deck",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "The plate in front of the seat box that holds the cradles. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-deck.glb",
+  "links": []
+ },
+ {
+  "slug": "kit-cup",
+  "name": "Magnet cup",
+  "topic": "Machines and tools",
+  "sub": "Excavator part, 3D-printed",
+  "what": "A small cup that holds a magnet on a rod. Our own design for our mini excavator. Kubota has not made or checked it, and it has not been tried on the machine.",
+  "file": "kit-cup.glb",
+  "links": []
+ },
+ {
+  "slug": "pencil-holder",
+  "name": "Pencil holder, first version",
+  "topic": "Machines and tools",
+  "sub": "Printed part",
+  "what": "Our first try at a holder that lets a small robot arm grip a pencil.",
+  "file": "pencil-holder.glb",
+  "links": []
+ },
+ {
+  "slug": "sticker-stand",
+  "name": "Sticker stand",
+  "topic": "Machines and tools",
+  "sub": "Printed part",
+  "what": "A small counter stand with three pockets, made to print.",
+  "file": "sticker-stand.glb",
   "links": []
  },
  {
@@ -136,11 +245,21 @@ window.MODELS=[
  },
  {
   "slug": "tunnel-dome",
-  "name": "Tunnel dome",
+  "name": "The space elevator",
   "topic": "Engineering ideas",
   "sub": "Design only, nothing built",
-  "what": "A small dome meant to climb the inside of a tunnel on a moving wave of electric charge, with no wires on it.",
+  "what": "A small dome that climbs the inside of a tunnel on a moving wave of electric charge, with no wires on it. Send it up, hold it, cut it open or change the volts.",
   "file": "tunnel-dome.glb",
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/space-elevator/"
+ },
+ {
+  "slug": "kilogram-dome",
+  "name": "The one-kilogram dome",
+  "topic": "Engineering ideas",
+  "sub": "Design only, nothing built",
+  "what": "A bigger dome, drawn to lift one kilogram on air moved by high voltage. A calculated design of our own.",
+  "file": "kilogram-dome.glb",
   "links": []
  },
  {
@@ -465,6 +584,24 @@ window.MODELS=[
   "sub": "Dogs and cats",
   "what": "A study model made for a veterinary website. It shows the idea, has not been reviewed by a veterinarian and is not medical advice.",
   "file": "hallmarks-cascade.glb",
+  "links": []
+ },
+ {
+  "slug": "bio-kidney-signal",
+  "name": "Kidney unit and its hormone signal",
+  "topic": "Animals and cells",
+  "sub": "FGF23 and Klotho",
+  "what": "A kidney filter unit beside the proteins that carry its signal, FGF23 and Klotho. Protein shapes from Protein Data Bank entry 5W21. A study model. It shows the idea, has not been reviewed by a veterinarian and is not medical advice.",
+  "file": "kidney-signal.glb",
+  "links": []
+ },
+ {
+  "slug": "bio-cat-back-muscle",
+  "name": "Cat back muscle with age",
+  "topic": "Animals and cells",
+  "sub": "Cats",
+  "what": "How the muscles along a cat’s spine thin with age, a full back beside a thin one. A study model. It shows the idea, has not been reviewed by a veterinarian and is not medical advice.",
+  "file": "cat-back-muscle.glb",
   "links": []
  },
  {
@@ -2014,6 +2151,16 @@ window.MODELS=[
   ]
  },
  {
+  "slug": "seattle-house",
+  "name": "A Seattle house, floor by floor",
+  "topic": "Rooms and homes",
+  "sub": "Outside and three floors",
+  "what": "An older house with shingle siding. Look at it from outside, lift the floors apart, or open one floor at a time.",
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/house/",
+  "links": [],
+  "file": null
+ },
+ {
   "slug": "add-n-build",
   "name": "A shower that builds itself",
   "topic": "Showers and parts",
@@ -3313,7 +3460,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/small-bathroom-remodel-in-queen-anne/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/small-bathroom-remodel-in-queen-anne/"
  },
  {
   "slug": "story-73",
@@ -3327,7 +3475,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/green-lake-bathroom-remodel-dual-shower/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/green-lake-bathroom-remodel-dual-shower/"
  },
  {
   "slug": "story-74",
@@ -3341,7 +3490,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/west-seattle-bathroom-renovation-three-bathrooms/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/west-seattle-bathroom-renovation-three-bathrooms/"
  },
  {
   "slug": "story-75",
@@ -3355,7 +3505,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/4-week-capitol-hill-bathroom-renovation/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/4-week-capitol-hill-bathroom-renovation/"
  },
  {
   "slug": "story-76",
@@ -3369,7 +3520,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/reimagining-a-kirkland-bathroom-with-microcement/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/reimagining-a-kirkland-bathroom-with-microcement/"
  },
  {
   "slug": "story-77",
@@ -3383,7 +3535,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/microcement-tub-to-shower-conversion-west-seattle/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/microcement-tub-to-shower-conversion-west-seattle/"
  },
  {
   "slug": "story-78",
@@ -3397,7 +3550,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/microcement-shower-pan-over-mosaic-tile/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/microcement-shower-pan-over-mosaic-tile/"
  },
  {
   "slug": "story-79",
@@ -3411,7 +3565,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/one-week-shower-remodel/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/one-week-shower-remodel/"
  },
  {
   "slug": "story-80",
@@ -3425,7 +3580,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/walk-in-shower-remodel/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/walk-in-shower-remodel/"
  },
  {
   "slug": "story-81",
@@ -3439,7 +3595,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/spanish-tile-staircase-renovation/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/spanish-tile-staircase-renovation/"
  },
  {
   "slug": "story-82",
@@ -3453,15 +3610,45 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/deck-plan-with-claude/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/deck-plan-with-claude/"
  },
  {
   "slug": "story-83",
-  "name": "Alley gate, West Seattle",
+  "name": "The alley gate, before and after",
   "topic": "Stories in 3D",
-  "sub": "Story",
+  "sub": "The whole story",
   "what": "A new gate for a narrow alley.",
   "file": null,
+  "links": [
+   [
+    "Open the story",
+    "https://duetright.github.io/3d-site/stories/monty-on-patrol-west-seattle-alley-gate/"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/monty-on-patrol-west-seattle-alley-gate/"
+ },
+ {
+  "slug": "alley-gates",
+  "name": "Monty’s two gates",
+  "topic": "Stories in 3D",
+  "sub": "Walk gate and car doors",
+  "what": "The new gate in the alley: a 3 ft walk gate with Monty’s sign, and two cedar car doors. Drawn from our photos, not measured.",
+  "file": "gates.glb",
+  "links": [
+   [
+    "Open the story",
+    "https://duetright.github.io/3d-site/stories/monty-on-patrol-west-seattle-alley-gate/"
+   ]
+  ]
+ },
+ {
+  "slug": "gate-pin",
+  "name": "The gate pin and its printed sleeve",
+  "topic": "Stories in 3D",
+  "sub": "Cut open to see inside",
+  "what": "The steel pin drops into a sleeve we designed and 3D-printed, so dirt washes off it and the wind can’t swing the doors. Drawn to explain it, not measured.",
+  "file": "pin.glb",
   "links": [
    [
     "Open the story",
@@ -3481,7 +3668,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/mushroom-in-shower-wood-mat-shower-pan/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/mushroom-in-shower-wood-mat-shower-pan/"
  },
  {
   "slug": "story-85",
@@ -3495,7 +3683,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/shower-smell-thermal-camera-floor-slope/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/shower-smell-thermal-camera-floor-slope/"
  },
  {
   "slug": "story-86",
@@ -3509,7 +3698,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/when-shower-tile-failure-signals-hidden-mold/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/when-shower-tile-failure-signals-hidden-mold/"
  },
  {
   "slug": "story-87",
@@ -3523,7 +3713,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/mold-and-your-health-seattle-home/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/mold-and-your-health-seattle-home/"
  },
  {
   "slug": "story-88",
@@ -3537,7 +3728,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/protect-your-shower/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/protect-your-shower/"
  },
  {
   "slug": "story-89",
@@ -3551,7 +3743,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/tub-to-shower-conversion-seattle/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/tub-to-shower-conversion-seattle/"
  },
  {
   "slug": "story-90",
@@ -3565,7 +3758,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/thinking-about-a-one-day-shower-install/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/thinking-about-a-one-day-shower-install/"
  },
  {
   "slug": "story-91",
@@ -3579,7 +3773,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/shower-niche-guide/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/shower-niche-guide/"
  },
  {
   "slug": "story-92",
@@ -3593,7 +3788,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/does-smaller-tile-cost-more-to-install/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/does-smaller-tile-cost-more-to-install/"
  },
  {
   "slug": "story-93",
@@ -3607,7 +3803,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/microcement-over-tile/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/microcement-over-tile/"
  },
  {
   "slug": "story-94",
@@ -3621,7 +3818,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/top-7-bathroom-upgrades/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/top-7-bathroom-upgrades/"
  },
  {
   "slug": "story-95",
@@ -3635,7 +3833,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/capitol-hill-condo-kitchen-renovation/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/capitol-hill-condo-kitchen-renovation/"
  },
  {
   "slug": "story-96",
@@ -3649,7 +3848,8 @@ window.MODELS=[
     "Open the story",
     "https://duetright.github.io/3d-site/stories/tub-leak-through-ceiling-seattle/"
    ]
-  ]
+  ],
+  "page": "https://duetright.github.io/3d-site/stories/tub-leak-through-ceiling-seattle/"
  },
  {
   "slug": "add-st-austin-floor",
