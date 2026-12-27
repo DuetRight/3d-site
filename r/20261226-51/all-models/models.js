@@ -12,7 +12,8 @@ window.MODELS=[
     "Build it step by step",
     "https://www.duetright.com/bricks#orca"
    ]
-  ]
+  ],
+  "page": "/bricks#orca"
  },
  {
   "slug": "brick-raccoon",
@@ -26,7 +27,8 @@ window.MODELS=[
     "Build it step by step",
     "https://www.duetright.com/bricks#raccoon"
    ]
-  ]
+  ],
+  "page": "/bricks#raccoon"
  },
  {
   "slug": "brick-salmon",
@@ -40,7 +42,8 @@ window.MODELS=[
     "Build it step by step",
     "https://www.duetright.com/bricks#salmon"
    ]
-  ]
+  ],
+  "page": "/bricks#salmon"
  },
  {
   "slug": "brick-heron",
@@ -54,7 +57,8 @@ window.MODELS=[
     "Build it step by step",
     "https://www.duetright.com/bricks#heron"
    ]
-  ]
+  ],
+  "page": "/bricks#heron"
  },
  {
   "slug": "brick-missy",
@@ -68,7 +72,8 @@ window.MODELS=[
     "Build it step by step",
     "https://www.duetright.com/bricks#cat"
    ]
-  ]
+  ],
+  "page": "/bricks#cat"
  },
  {
   "slug": "brick-bathroom",
@@ -82,7 +87,8 @@ window.MODELS=[
     "Open the brick bathroom",
     "https://www.duetright.com/brick-bathroom"
    ]
-  ]
+  ],
+  "page": "/brick-bathroom"
  },
  {
   "slug": "excavator",
@@ -96,7 +102,8 @@ window.MODELS=[
     "Drive the excavator",
     "https://www.duetright.com/u17"
    ]
-  ]
+  ],
+  "page": "/u17"
  },
  {
   "slug": "pen-holder",
@@ -1588,7 +1595,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/4-week-capitol-hill-bathroom-renovation"
    ]
-  ]
+  ],
+  "page": "/design-projects/4-week-capitol-hill-bathroom-renovation"
  },
  {
   "slug": "built-small-bathroom-remodel-in-queen-anne",
@@ -1602,7 +1610,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/small-bathroom-remodel-in-queen-anne"
    ]
-  ]
+  ],
+  "page": "/design-projects/small-bathroom-remodel-in-queen-anne"
  },
  {
   "slug": "built-green-lake-bathroom-remodel-dual-shower",
@@ -1616,7 +1625,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/green-lake-bathroom-remodel-dual-shower"
    ]
-  ]
+  ],
+  "page": "/design-projects/green-lake-bathroom-remodel-dual-shower"
  },
  {
   "slug": "built-west-seattle-basement-bathroom-renovation",
@@ -1630,7 +1640,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/west-seattle-basement-bathroom-renovation"
    ]
-  ]
+  ],
+  "page": "/design-projects/west-seattle-basement-bathroom-renovation"
  },
  {
   "slug": "built-west-seattle-guest-bathroom-renovation",
@@ -1644,7 +1655,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/west-seattle-guest-bathroom-renovation"
    ]
-  ]
+  ],
+  "page": "/design-projects/west-seattle-guest-bathroom-renovation"
  },
  {
   "slug": "built-west-seattle-primary-bathroom-renovation",
@@ -1658,7 +1670,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/west-seattle-primary-bathroom-renovation"
    ]
-  ]
+  ],
+  "page": "/design-projects/west-seattle-primary-bathroom-renovation"
  },
  {
   "slug": "built-microcement-tub-to-shower-conversion-west-seattle",
@@ -1672,7 +1685,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/microcement-tub-to-shower-conversion-west-seattle"
    ]
-  ]
+  ],
+  "page": "/design-projects/microcement-tub-to-shower-conversion-west-seattle"
  },
  {
   "slug": "built-walk-in-shower-remodel",
@@ -1686,7 +1700,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/walk-in-shower-remodel"
    ]
-  ]
+  ],
+  "page": "/design-projects/walk-in-shower-remodel"
  },
  {
   "slug": "built-one-week-shower-remodel",
@@ -1700,7 +1715,8 @@ window.MODELS=[
     "Open the room",
     "https://www.duetright.com/design-projects/one-week-shower-remodel"
    ]
-  ]
+  ],
+  "page": "/design-projects/one-week-shower-remodel"
  },
  {
   "slug": "signature-admiral-way",
@@ -1714,7 +1730,8 @@ window.MODELS=[
     "Open the design",
     "https://www.duetright.com/admiral-way-bathroom-design"
    ]
-  ]
+  ],
+  "page": "/admiral-way-bathroom-design"
  },
  {
   "slug": "signature-alki-beach",
@@ -1728,7 +1745,8 @@ window.MODELS=[
     "Open the design",
     "https://www.duetright.com/alki-beach-bathroom-design"
    ]
-  ]
+  ],
+  "page": "/alki-beach-bathroom-design"
  },
  {
   "slug": "signature-capitol-hill",
@@ -1742,7 +1760,8 @@ window.MODELS=[
     "Open the design",
     "https://www.duetright.com/capitol-hill-bathroom-design"
    ]
-  ]
+  ],
+  "page": "/capitol-hill-bathroom-design"
  },
  {
   "slug": "signature-lincoln-park",
@@ -1756,7 +1775,8 @@ window.MODELS=[
     "Open the design",
     "https://www.duetright.com/lincoln-park-bathroom-design"
    ]
-  ]
+  ],
+  "page": "/lincoln-park-bathroom-design"
  },
  {
   "slug": "design-alki",
@@ -1770,7 +1790,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/alki-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/alki-3d-model"
  },
  {
   "slug": "design-admiral",
@@ -1784,7 +1805,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/admiral-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/admiral-3d-model"
  },
  {
   "slug": "design-broadview",
@@ -1798,7 +1820,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/broadview-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/broadview-3d-model"
  },
  {
   "slug": "design-genesee",
@@ -1812,7 +1835,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/genesee-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/genesee-3d-model"
  },
  {
   "slug": "design-south-delridge",
@@ -1826,7 +1850,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/south-delridge-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/south-delridge-3d-model"
  },
  {
   "slug": "design-seaview",
@@ -1840,7 +1865,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/seaview-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/seaview-3d-model"
  },
  {
   "slug": "design-south-park",
@@ -1854,7 +1880,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/south-park-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/south-park-3d-model"
  },
  {
   "slug": "design-magnolia-tub",
@@ -1868,7 +1895,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/magnolia-tub-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/magnolia-tub-3d-model"
  },
  {
   "slug": "design-magnolia-shower",
@@ -1882,7 +1910,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/magnolia-shower-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/magnolia-shower-3d-model"
  },
  {
   "slug": "design-central-district",
@@ -1896,7 +1925,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/central-district-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/central-district-3d-model"
  },
  {
   "slug": "design-licton-springs",
@@ -1910,7 +1940,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/licton-springs-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/licton-springs-3d-model"
  },
  {
   "slug": "design-sunset-hill",
@@ -1924,7 +1955,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/sunset-hill-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/sunset-hill-3d-model"
  },
  {
   "slug": "design-bryant",
@@ -1938,7 +1970,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/bryant-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/bryant-3d-model"
  },
  {
   "slug": "design-junction-bathroom",
@@ -1952,7 +1985,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/junction-bathroom-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/junction-bathroom-3d-model"
  },
  {
   "slug": "design-two-bathrooms",
@@ -1966,7 +2000,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/two-bathrooms-3d-model"
    ]
-  ]
+  ],
+  "page": "/two-bathrooms-3d-model"
  },
  {
   "slug": "design-fauntleroy-bathroom",
@@ -1980,7 +2015,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/fauntleroy-bathroom-3d-model"
    ]
-  ]
+  ],
+  "page": "/fauntleroy-bathroom-3d-model"
  },
  {
   "slug": "design-fauntleroy-closet-to-bathroom",
@@ -1994,7 +2030,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/fauntleroy-closet-to-bathroom-3d-model"
    ]
-  ]
+  ],
+  "page": "/fauntleroy-closet-to-bathroom-3d-model"
  },
  {
   "slug": "design-arbor-heights",
@@ -2008,7 +2045,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/arbor-heights-3d-model"
    ]
-  ]
+  ],
+  "page": "/arbor-heights-3d-model"
  },
  {
   "slug": "design-west-seattle-laundry",
@@ -2022,7 +2060,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/west-seattle-laundry-3d-model"
    ]
-  ]
+  ],
+  "page": "/west-seattle-laundry-3d-model"
  },
  {
   "slug": "design-west-seattle-mudroom",
@@ -2036,7 +2075,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/west-seattle-mudroom-3d-model"
    ]
-  ]
+  ],
+  "page": "/west-seattle-mudroom-3d-model"
  },
  {
   "slug": "design-west-seattle-stairs",
@@ -2050,7 +2090,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/west-seattle-stairs-3d-model"
    ]
-  ]
+  ],
+  "page": "/west-seattle-stairs-3d-model"
  },
  {
   "slug": "design-bellevue-deck",
@@ -2064,7 +2105,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/bellevue-deck-3d-model"
    ]
-  ]
+  ],
+  "page": "/bellevue-deck-3d-model"
  },
  {
   "slug": "design-crown-hill",
@@ -2078,7 +2120,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/design-projects/crown-hill-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/crown-hill-3d-model"
  },
  {
   "slug": "design-rock-basket-wall",
@@ -2092,7 +2135,8 @@ window.MODELS=[
     "Open in 3D",
     "https://www.duetright.com/rock-basket-wall-3d-model"
    ]
-  ]
+  ],
+  "page": "/rock-basket-wall-3d-model"
  },
  {
   "slug": "add-c-kitchen",
@@ -2106,7 +2150,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/design-projects/capitol-hill-condo-kitchen-renovation"
    ]
-  ]
+  ],
+  "page": "/design-projects/capitol-hill-condo-kitchen-renovation"
  },
  {
   "slug": "add-c-stairs",
@@ -2120,7 +2165,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/design-projects/spanish-tile-staircase-renovation"
    ]
-  ]
+  ],
+  "page": "/design-projects/spanish-tile-staircase-renovation"
  },
  {
   "slug": "add-c-indesign",
@@ -2134,7 +2180,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/design-projects/bathroom-in-design"
    ]
-  ]
+  ],
+  "page": "/design-projects/bathroom-in-design"
  },
  {
   "slug": "add-j-house",
@@ -2148,7 +2195,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/design-projects/junction-house-3d-model"
    ]
-  ]
+  ],
+  "page": "/design-projects/junction-house-3d-model"
  },
  {
   "slug": "seattle-house",
@@ -2172,7 +2220,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#together"
    ]
-  ]
+  ],
+  "page": "/3dmodels#together"
  },
  {
   "slug": "add-n-micro-layers",
@@ -2186,7 +2235,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=micro-layers"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=micro-layers"
  },
  {
   "slug": "add-n-floor-layers",
@@ -2200,7 +2250,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=floor-layers"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=floor-layers"
  },
  {
   "slug": "add-n-floor-heat",
@@ -2214,7 +2265,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=floor-heat"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=floor-heat"
  },
  {
   "slug": "add-n-edge",
@@ -2228,7 +2280,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=edge"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=edge"
  },
  {
   "slug": "add-n-toilet-frame",
@@ -2242,7 +2295,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=toilet-frame"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=toilet-frame"
  },
  {
   "slug": "add-n-seat",
@@ -2256,7 +2310,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=seat"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=seat"
  },
  {
   "slug": "add-n-grab",
@@ -2270,7 +2325,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=grab"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=grab"
  },
  {
   "slug": "add-n-hook",
@@ -2284,7 +2340,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=hook"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=hook"
  },
  {
   "slug": "add-p-shower-micro",
@@ -2298,7 +2355,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=shower-micro"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=shower-micro"
  },
  {
   "slug": "add-p-shower-tile",
@@ -2312,7 +2370,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=shower-tile"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=shower-tile"
  },
  {
   "slug": "add-p-shower-accent",
@@ -2326,7 +2385,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=shower-accent"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=shower-accent"
  },
  {
   "slug": "add-p-shower-open",
@@ -2340,7 +2400,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=shower-open"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=shower-open"
  },
  {
   "slug": "add-p-shower-dual",
@@ -2354,7 +2415,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=shower-dual"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=shower-dual"
  },
  {
   "slug": "add-p-shower-center",
@@ -2368,7 +2430,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=shower-center"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=shower-center"
  },
  {
   "slug": "add-p-curbless",
@@ -2382,7 +2445,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=curbless"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=curbless"
  },
  {
   "slug": "add-p-pony-micro",
@@ -2396,7 +2460,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=pony-micro"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=pony-micro"
  },
  {
   "slug": "add-p-pony-tile",
@@ -2410,7 +2475,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=pony-tile"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=pony-tile"
  },
  {
   "slug": "add-p-glass",
@@ -2424,7 +2490,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=glass"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=glass"
  },
  {
   "slug": "add-p-niche",
@@ -2438,7 +2505,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=niche"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=niche"
  },
  {
   "slug": "add-p-angled",
@@ -2452,7 +2520,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=angled"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=angled"
  },
  {
   "slug": "add-p-handshower",
@@ -2466,7 +2535,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=handshower"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=handshower"
  },
  {
   "slug": "add-p-valve",
@@ -2480,7 +2550,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=valve"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=valve"
  },
  {
   "slug": "add-p-head",
@@ -2494,7 +2565,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=head"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=head"
  },
  {
   "slug": "add-p-drain",
@@ -2508,7 +2580,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=drain-line"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=drain-line"
  },
  {
   "slug": "add-p-drain-tilein",
@@ -2522,7 +2595,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=drain-hidden"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=drain-hidden"
  },
  {
   "slug": "add-p-drain-grid",
@@ -2536,7 +2610,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=drain-grid"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=drain-grid"
  },
  {
   "slug": "add-p-drain-square",
@@ -2550,7 +2625,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=drain-square"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=drain-square"
  },
  {
   "slug": "add-p-drain-square-tilein",
@@ -2564,7 +2640,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=drain-square-hidden"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=drain-square-hidden"
  },
  {
   "slug": "add-p-drain-round",
@@ -2578,7 +2655,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=drain-round"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=drain-round"
  },
  {
   "slug": "add-p-floor-envelope",
@@ -2592,7 +2670,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=floor-envelope"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=floor-envelope"
  },
  {
   "slug": "add-p-floor-match",
@@ -2606,7 +2685,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=floor-match"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=floor-match"
  },
  {
   "slug": "add-p-floor-micro",
@@ -2620,7 +2700,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=floor-micro"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=floor-micro"
  },
  {
   "slug": "add-p-toilet",
@@ -2634,7 +2715,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=toilet-standard"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=toilet-standard"
  },
  {
   "slug": "add-p-toilet-wall",
@@ -2648,7 +2730,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=toilet-floating"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=toilet-floating"
  },
  {
   "slug": "add-p-toilet-smart",
@@ -2662,7 +2745,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=toilet-smart"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=toilet-smart"
  },
  {
   "slug": "add-p-vanity",
@@ -2676,7 +2760,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=vanity-oak"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=vanity-oak"
  },
  {
   "slug": "add-p-vanity-float",
@@ -2690,7 +2775,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=vanity-fluted"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=vanity-fluted"
  },
  {
   "slug": "add-p-vanity-double",
@@ -2704,7 +2790,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=vanity-double"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=vanity-double"
  },
  {
   "slug": "add-p-vanity-vessel",
@@ -2718,7 +2805,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=vanity-bowl"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=vanity-bowl"
  },
  {
   "slug": "add-p-vanity-slat",
@@ -2732,7 +2820,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=vanity-shelf"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=vanity-shelf"
  },
  {
   "slug": "add-p-vanity-standing",
@@ -2746,7 +2835,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=vanity-standing"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=vanity-standing"
  },
  {
   "slug": "add-p-mirror",
@@ -2760,7 +2850,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=mirror"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=mirror"
  },
  {
   "slug": "add-p-light",
@@ -2774,7 +2865,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=light"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=light"
  },
  {
   "slug": "add-p-cabinet",
@@ -2788,7 +2880,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=cabinet"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=cabinet"
  },
  {
   "slug": "add-p-shades",
@@ -2802,7 +2895,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=shades"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=shades"
  },
  {
   "slug": "add-p-sconce",
@@ -2816,7 +2910,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=sconce"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=sconce"
  },
  {
   "slug": "add-p-bar-sconce",
@@ -2830,7 +2925,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=sconce-slim"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=sconce-slim"
  },
  {
   "slug": "add-p-towel",
@@ -2844,7 +2940,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=towel"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=towel"
  },
  {
   "slug": "add-p-warmer",
@@ -2858,7 +2955,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=warmer"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=warmer"
  },
  {
   "slug": "add-p-mat",
@@ -2872,7 +2970,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=mat"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=mat"
  },
  {
   "slug": "add-p-plant",
@@ -2886,7 +2985,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=vase"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=vase"
  },
  {
   "slug": "add-p-planter",
@@ -2900,7 +3000,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=planter"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=planter"
  },
  {
   "slug": "add-p-studs",
@@ -2914,7 +3015,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=studs"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=studs"
  },
  {
   "slug": "add-p-plumbing",
@@ -2928,7 +3030,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=plumbing"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=plumbing"
  },
  {
   "slug": "add-p-valvebody",
@@ -2942,7 +3045,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=valvebody"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=valvebody"
  },
  {
   "slug": "add-p-sample",
@@ -2956,7 +3060,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=sample"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=sample"
  },
  {
   "slug": "add-p-trowel",
@@ -2970,7 +3075,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=trowel"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=trowel"
  },
  {
   "slug": "add-p-scanner",
@@ -2984,7 +3090,8 @@ window.MODELS=[
     "Open it in 3D",
     "https://www.duetright.com/3dmodels#model=scanner"
    ]
-  ]
+  ],
+  "page": "/3dmodels#model=scanner"
  },
  {
   "slug": "add-p-curtain",
@@ -2998,7 +3105,8 @@ window.MODELS=[
     "See it on its page",
     "https://www.duetright.com/tub-to-shower-conversion"
    ]
-  ]
+  ],
+  "page": "/tub-to-shower-conversion"
  },
  {
   "slug": "add-p-tub-alcove",
@@ -3012,7 +3120,8 @@ window.MODELS=[
     "See it on its page",
     "https://www.duetright.com/tub-to-shower-conversion"
    ]
-  ]
+  ],
+  "page": "/tub-to-shower-conversion"
  },
  {
   "slug": "add-bathroom-remodel-seattle-wa",
@@ -3026,7 +3135,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/bathroom-remodel-seattle-wa"
    ]
-  ]
+  ],
+  "page": "/bathroom-remodel-seattle-wa"
  },
  {
   "slug": "add-microcement-bathroom",
@@ -3040,7 +3150,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/microcement-bathroom"
    ]
-  ]
+  ],
+  "page": "/microcement-bathroom"
  },
  {
   "slug": "add-microcement-vs-tile",
@@ -3054,7 +3165,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/microcement-vs-tile"
    ]
-  ]
+  ],
+  "page": "/microcement-vs-tile"
  },
  {
   "slug": "add-seattle-bathroom-lighting",
@@ -3068,7 +3180,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/seattle-bathroom-lighting"
    ]
-  ]
+  ],
+  "page": "/seattle-bathroom-lighting"
  },
  {
   "slug": "add-seattle-bathroom-waterproofing",
@@ -3082,7 +3195,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/seattle-bathroom-waterproofing"
    ]
-  ]
+  ],
+  "page": "/seattle-bathroom-waterproofing"
  },
  {
   "slug": "add-seattle-shower-glass",
@@ -3096,7 +3210,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/seattle-shower-glass"
    ]
-  ]
+  ],
+  "page": "/seattle-shower-glass"
  },
  {
   "slug": "add-small-bathroom-renovation-seattle",
@@ -3110,7 +3225,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/small-bathroom-renovation-seattle"
    ]
-  ]
+  ],
+  "page": "/small-bathroom-renovation-seattle"
  },
  {
   "slug": "add-tub-to-shower-conversion",
@@ -3124,7 +3240,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/tub-to-shower-conversion"
    ]
-  ]
+  ],
+  "page": "/tub-to-shower-conversion"
  },
  {
   "slug": "add-walk-in-dual-shower-seattle",
@@ -3138,7 +3255,8 @@ window.MODELS=[
     "See it explained",
     "https://www.duetright.com/walk-in-dual-shower-seattle"
    ]
-  ]
+  ],
+  "page": "/walk-in-dual-shower-seattle"
  },
  {
   "slug": "add-q-shower",
@@ -3152,7 +3270,8 @@ window.MODELS=[
     "Open the quiz",
     "https://www.duetright.com/bathroom-style-quiz"
    ]
-  ]
+  ],
+  "page": "/bathroom-style-quiz"
  },
  {
   "slug": "add-mushroom",
@@ -3166,7 +3285,8 @@ window.MODELS=[
     "Read the story",
     "https://www.duetright.com/blog/mushroom-in-shower-wood-mat-shower-pan"
    ]
-  ]
+  ],
+  "page": "/blog/mushroom-in-shower-wood-mat-shower-pan"
  },
  {
   "slug": "add-c-floor",
@@ -3180,7 +3300,8 @@ window.MODELS=[
     "See the project",
     "https://www.duetright.com/design-projects/shower-smell-thermal-camera-floor-slope"
    ]
-  ]
+  ],
+  "page": "/design-projects/shower-smell-thermal-camera-floor-slope"
  },
  {
   "slug": "add-home",
@@ -3194,7 +3315,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/"
    ]
-  ]
+  ],
+  "page": "/"
  },
  {
   "slug": "add-design",
@@ -3208,7 +3330,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/our-design"
    ]
-  ]
+  ],
+  "page": "/our-design"
  },
  {
   "slug": "add-services",
@@ -3222,7 +3345,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/services"
    ]
-  ]
+  ],
+  "page": "/services"
  },
  {
   "slug": "add-pricing",
@@ -3236,7 +3360,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/cost-explorer"
    ]
-  ]
+  ],
+  "page": "/cost-explorer"
  },
  {
   "slug": "add-about",
@@ -3250,7 +3375,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/about"
    ]
-  ]
+  ],
+  "page": "/about"
  },
  {
   "slug": "add-blog",
@@ -3264,7 +3390,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/blog"
    ]
-  ]
+  ],
+  "page": "/blog"
  },
  {
   "slug": "add-start",
@@ -3278,7 +3405,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/start"
    ]
-  ]
+  ],
+  "page": "/start"
  },
  {
   "slug": "add-team",
@@ -3292,7 +3420,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/about"
    ]
-  ]
+  ],
+  "page": "/about"
  },
  {
   "slug": "add-map",
@@ -3306,7 +3435,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/van"
    ]
-  ]
+  ],
+  "page": "/van"
  },
  {
   "slug": "add-crates",
@@ -3320,7 +3450,8 @@ window.MODELS=[
     "Open the page",
     "https://www.duetright.com/van"
    ]
-  ]
+  ],
+  "page": "/van"
  },
  {
   "slug": "tool-bathroom-planner",
@@ -3334,7 +3465,8 @@ window.MODELS=[
     "Open it",
     "https://www.duetright.com/bathroom-planner"
    ]
-  ]
+  ],
+  "page": "/bathroom-planner"
  },
  {
   "slug": "tool-kitchen-planner",
@@ -3348,7 +3480,8 @@ window.MODELS=[
     "Open it",
     "https://www.duetright.com/kitchen-planner"
    ]
-  ]
+  ],
+  "page": "/kitchen-planner"
  },
  {
   "slug": "tool-deck-planner",
@@ -3362,7 +3495,8 @@ window.MODELS=[
     "Open it",
     "https://www.duetright.com/deck-planner"
    ]
-  ]
+  ],
+  "page": "/deck-planner"
  },
  {
   "slug": "tool-staircase-planner",
@@ -3376,7 +3510,8 @@ window.MODELS=[
     "Open it",
     "https://www.duetright.com/staircase-planner"
    ]
-  ]
+  ],
+  "page": "/staircase-planner"
  },
  {
   "slug": "tool-materials",
@@ -3390,7 +3525,8 @@ window.MODELS=[
     "Open it",
     "https://www.duetright.com/materials"
    ]
-  ]
+  ],
+  "page": "/materials"
  },
  {
   "slug": "tool-waterproofing-lab",
@@ -3404,7 +3540,8 @@ window.MODELS=[
     "Open it",
     "https://www.duetright.com/waterproofing-lab"
    ]
-  ]
+  ],
+  "page": "/waterproofing-lab"
  },
  {
   "slug": "tool-process",
@@ -3418,7 +3555,8 @@ window.MODELS=[
     "Open it",
     "https://www.duetright.com/process"
    ]
-  ]
+  ],
+  "page": "/process"
  },
  {
   "slug": "tool-van",
@@ -3432,7 +3570,8 @@ window.MODELS=[
     "Open it",
     "https://www.duetright.com/van"
    ]
-  ]
+  ],
+  "page": "/van"
  },
  {
   "slug": "add-g-snack",
@@ -3446,7 +3585,8 @@ window.MODELS=[
     "Play it",
     "https://www.duetright.com/snack-run"
    ]
-  ]
+  ],
+  "page": "/snack-run"
  },
  {
   "slug": "story-72",
@@ -3863,7 +4003,8 @@ window.MODELS=[
     "Open the story",
     "https://www.duetright.com/blog/why-does-the-grout-keep-coming-out-of-my-shower-floor"
    ]
-  ]
+  ],
+  "page": "/blog/why-does-the-grout-keep-coming-out-of-my-shower-floor"
  },
  {
   "slug": "add-st-austin-deck",
@@ -3877,7 +4018,8 @@ window.MODELS=[
     "Open the story",
     "https://www.duetright.com/blog/can-you-put-new-composite-boards-on-an-old-deck-frame"
    ]
-  ]
+  ],
+  "page": "/blog/can-you-put-new-composite-boards-on-an-old-deck-frame"
  },
  {
   "slug": "add-ws-junction",
@@ -3891,7 +4033,8 @@ window.MODELS=[
     "Explore it in 3D",
     "https://www.duetright.com/explore-west-seattle"
    ]
-  ]
+  ],
+  "page": "/explore-west-seattle"
  },
  {
   "slug": "add-ws-close",

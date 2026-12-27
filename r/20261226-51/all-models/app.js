@@ -65,9 +65,16 @@ function page(m) {
   frame3.replaceChildren(); const on = !!(open && m && m.page); frame3.hidden = !on; stage.classList.toggle('off', on); if (!on) return
   const f = el('iframe', { src: m.page, title: m.name, allow: 'autoplay; fullscreen; xr-spatial-tracking', allowFullscreen: true }), wait = el('p', { id: 'wait', textContent: 'Loading the model' })
   f.onload = () => { wait.remove(); try { const d = f.contentDocument, w = f.contentWindow; if (!d) return
-    d.head.append(Object.assign(d.createElement('style'), { textContent: 'header.drb,footer.drb,.site-header,.site-footer,.nav_wrap,.footer_wrap,.cta-bar,.banner_wrap,.skip,[class*="youtube-bar"],.yt-bar{display:none!important}' }))
+    d.head.append(Object.assign(d.createElement('style'), { textContent: 'header.drb,footer.drb,.site-header,.site-footer,.nav_wrap,.footer_wrap,.cta-bar,.banner_wrap,.skip,[class*="youtube-bar"],.yt-bar,.dr-ytl-strip{display:none!important}' }))
     w.history.pushState = w.history.replaceState                       // Back closes the model, whatever was pressed inside it
+    w.navigation?.addEventListener('navigate', e => { if (e.navigationType === 'push' && e.hashChange && e.cancelable) { e.preventDefault(); w.location.replace(e.destination.url) } })
     d.addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a && !a.target && a.origin === w.location.origin && a.pathname !== w.location.pathname) a.target = '_top' }, true)
+    d.getElementById('m3view')?.addEventListener('close', () => { if (f.isConnected) close() })     // a part opens in its own viewer: its Close is our Close
+    let hand = false, n = 0; for (const t of ['wheel', 'touchstart', 'pointerdown', 'keydown']) w.addEventListener(t, () => { hand = true }, { passive: true, once: true })
+    const aim = () => {                                               // start with the model in view, not the words above it
+      if (hand || !f.isConnected || d.querySelector('dialog[open]')) return; const c = [...d.querySelectorAll('canvas,iframe')].find(c => c.offsetHeight > 200 && c.offsetWidth > 200), r = c?.getBoundingClientRect()
+      if (r && r.bottom > w.innerHeight - 60) w.scrollTo({ top: w.scrollY + r.top - 12, behavior: 'instant' }); else if (++n < 25) setTimeout(aim, 400) }
+    aim()
     d.addEventListener('keydown', e => { if (e.key === 'Escape' && !d.fullscreenElement && !e.defaultPrevented) close() })
   } catch { } }
   frame3.append(wait, f, el('div', { id: 'foot' }, el('span', { textContent: m.sub + (m.note ? '. ' + m.note : '') }), ...m.links.slice(0, 1).map(([, h]) => el('a', { textContent: 'Open its own page', href: h, target: '_blank', rel: 'noopener' }))))
