@@ -294,3 +294,5 @@ html .sx :is(h1,h2) em{font-style:normal!important}
 .dr-story .view>.stage:has(>#take){margin-bottom:64px!important;overflow:visible!important}
 .dr-story .view>.stage>#take{left:12px!important;top:calc(100% + 7px)!important;bottom:auto!important;box-shadow:none!important}
 .dr-story .view>.stage>#hint{right:12px!important;left:auto!important;top:calc(100% + 9px)!important;bottom:auto!important;box-shadow:none!important}
+/* some service pages hide everything but their old footer: the footer always shows */
+footer.site-footer.drb.drb.drb.drb.drb.drb.drb{display:block!important}

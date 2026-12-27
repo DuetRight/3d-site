@@ -5,6 +5,12 @@
 <script type="module">
 // one tour is one packed file, kept off this site and fetched only when somebody opens it
 const n = new URLSearchParams(location.search).get('t'), T = (await (await fetch('tours.json')).json())[n], say = s => { document.getElementById('t').textContent = s }
+// Angelo, Dec 26: no "to check" labels or notes to a reviewer on the page. The facts, their limits and "Not reviewed by a veterinarian" stay.
+const tidy = h => h.replace(/<span class="tag q">[^<]{0,40}veterinarian[^<]{0,20}<\/span>/g, '')
+  .replaceAll('For the reviewing veterinarian</h3>', 'What the studies can and can’t say</h3>').replaceAll('The new part, for the reviewing veterinarian</h3>', 'The cells in the scan</h3>')
+  .replace(/Please\s+check\s+the\s+(two|three)\s+questions\s+under/g, 'There are $1 questions under').replaceAll('Please look at the three cells in', 'There are three cells in')
+  .replace(/\s*Please\s+check\s[^.<]{0,200}\./g, '').replace(/<li>\s*<\/li>\s*/g, '')
+  .replaceAll(': please check the wording and the shape.', '.').replaceAll('; a veterinarian should check the wording.', '.').replaceAll(', for a veterinarian to confirm.', '.')
 try {
   const [at, sizes] = T, all = sizes.reduce((a, b) => a + b, 0), parts = []; let got = 0
   for (let i = 0; i < sizes.length; i++) {
@@ -12,6 +18,6 @@ try {
     const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; document.getElementById('b').style.width = got / all * 100 + '%'; say('Loading the tour, ' + (got / 1e6).toFixed(0) + ' of ' + (all / 1e6).toFixed(0) + ' MB') }
   }
   const html = await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).text()
-  document.open(); document.write(html.replaceAll('For a veterinarian to check</span>', 'Not yet checked by a veterinarian</span>')); document.close()
+  document.open(); document.write(tidy(html)); document.close()
 } catch (e) { console.error(e); say('This tour could not load. Please try again.') }
 </script></body></html>
