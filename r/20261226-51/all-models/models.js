@@ -4205,6 +4205,21 @@ window.MODELS=[
   "page": "/explore-west-seattle"
  },
  {
+  "slug": "ws-alki-point-lighthouse",
+  "name": "Alki Point Lighthouse",
+  "topic": "West Seattle",
+  "sub": "Built in 1913, opened up",
+  "what": "The small lighthouse at the tip of West Seattle. Lift the roof, look inside the tower, see the 1913 lens and hear the fog horns, by day or at night, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#alki-point-lighthouse"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-1/west-seattle/alki-point-lighthouse/"
+ },
+ {
   "slug": "add-ws-close",
   "name": "West Seattle up close",
   "topic": "West Seattle",
