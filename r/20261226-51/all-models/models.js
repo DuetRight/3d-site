@@ -4198,11 +4198,11 @@ window.MODELS=[
   "file": null,
   "links": [
    [
-    "Explore it in 3D",
+    "See the page",
     "https://www.duetright.com/explore-west-seattle"
    ]
   ],
-  "page": "/explore-west-seattle"
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/junction/"
  },
  {
   "slug": "add-ws-close",
@@ -4210,15 +4210,6 @@ window.MODELS=[
   "topic": "West Seattle",
   "sub": "From above and on foot",
   "what": "About 3 by 3 km around the Junction, with 13 places to visit and a narrated tour. Its own page is not on our website yet.",
-  "file": null,
-  "links": []
- },
- {
-  "slug": "add-ws-junction-4",
-  "name": "The Alaska Junction, earlier version",
-  "topic": "West Seattle",
-  "sub": "A measured city model",
-  "what": "Our earlier model of the Junction, with a narrated tour. The newer one took its place. Its own page is not on our website yet.",
   "file": null,
   "links": []
  },
