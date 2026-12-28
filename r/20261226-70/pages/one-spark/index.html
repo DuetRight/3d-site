@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="https://cdn.jsdelivr.net/gh/duetright/3d-site@5cddbb72cdf8a6ef9db5254216e8579d8accfacb/"><script>/* the model's files are kept off this site and come from the store by commit */{const B=["https://cdn.jsdelivr.net/gh/duetright/3d-site@5cddbb72cdf8a6ef9db5254216e8579d8accfacb/"],M={},J={},to=u=>{try{const a=new URL(u,document.baseURI).href;if(a.startsWith(B[0])){const p=a.slice(B[0].length),s=M[decodeURI(p.split(/[?#]/)[0])];if(s)return B[s]+p}}catch{}return u},F=window.fetch,join=(u,o)=>{try{const a=new URL(u instanceof Request?u.url:u,document.baseURI).href;if(!a.startsWith(B[0]))return;const p=decodeURI(a.slice(B[0].length).split(/[?#]/)[0]),n=J[p];if(n)return Promise.all(Array.from({length:n},(_,i)=>F(to(B[0]+p+'.part'+i),o).then(r=>{if(!r.ok)throw Error(p);return r.blob()}))).then(b=>new Response(new Blob(b)))}catch{}};window.fetch=(u,o)=>join(u,o)||F(u instanceof Request?(to(u.url)===u.url?u:new Request(to(u.url),u)):to(String(u)),o);const X=XMLHttpRequest.prototype,O=X.open;X.open=function(m,u,...r){return O.call(this,m,to(String(u)),...r)};for(const C of[HTMLImageElement,HTMLMediaElement,HTMLSourceElement]){const d=Object.getOwnPropertyDescriptor(C.prototype,'src');Object.defineProperty(C.prototype,'src',{...d,set(v){v=to(String(v));if('crossOrigin'in this&&/^https:\/\/cdn\./.test(new URL(v,document.baseURI).href)&&!this.crossOrigin)this.crossOrigin='anonymous';d.set.call(this,v)}})}const W=window.Worker;window.Worker=class extends W{constructor(u,o){const a=new URL(u,document.baseURI).href;super(a.startsWith(B[0])?URL.createObjectURL(new Blob([o&&o.type==='module'?'import '+JSON.stringify(a):'importScripts('+JSON.stringify(a)+')'],{type:'text/javascript'})):u,o)}}}</script>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>One spark: the story of the singularity in 3D | DuetRight</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b1a">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="gl" aria-label="3D scene. One spark of light travels from a campfire to the morning."></canvas>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="labels" aria-hidden="true"></div>
+<div id="shade" aria-hidden="true"></div>
+
+<header id="top">
+  <p id="when" aria-live="off"></p>
+  <nav>
+    <button id="bExplore" type="button">Explore</button>
+    <button id="bSources" type="button">Sources</button>
+  </nav>
+</header>
+
+<section id="hero">
+  <h1>One spark</h1>
+  <p>How a light we kept alive for a million years brought us to the singularity, and why it could be a morning.</p>
+  <small>A 3D story, 4 minutes, best with sound</small>
+</section>
+
+<section id="end" hidden>
+  <h2>Now it’s our turn.</h2>
+  <div><button id="bAgain" type="button">Watch again</button><button id="bExplore2" type="button">Explore the scenes</button></div>
+</section>
+
+<p id="cap" aria-live="polite"></p>
+
+<section id="card" hidden>
+  <h2></h2><p></p><a target="_blank" rel="noopener"></a>
+</section>
+<div id="chips" hidden role="group" aria-label="Scenes"></div>
+
+<footer id="bar">
+  <button id="play" type="button" aria-label="Start the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ic" d="M7 4.5v15l12.5-7.5z"/></svg><span>Start the tour</span></button>
+  <div id="track" role="slider" tabindex="0" aria-label="Place in the story" aria-valuemin="0" aria-valuemax="248" aria-valuenow="0"><svg preserveAspectRatio="none" aria-hidden="true"></svg><i></i><output></output></div>
+  <button id="bCap" type="button" aria-pressed="true" aria-label="Captions">CC</button>
+  <button id="bSnd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a7.9 7.9 0 0 1 0 11.2"/></svg></button>
+</footer>
+
+<div id="load"><b></b><p>Lighting the fire</p></div>
+<dialog id="src"><button id="srcX" type="button" aria-label="Close">Close</button><div id="srcB"></div></dialog>
+<audio id="au" preload="none"></audio>
+<noscript>This 3D story needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

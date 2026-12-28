@@ -2316,11 +2316,41 @@ window.MODELS=[
   "slug": "junction-retreat",
   "name": "The Junction Retreat house",
   "topic": "Rooms and homes",
-  "sub": "Outside and main floor",
-  "what": "A house with wood siding, a front porch and a deck. Look at it from outside, lift the roof, or open the main floor.",
-  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/rental-house/",
+  "sub": "Walk through every room",
+  "what": "The whole house in 3D, inside and out, with a voice tour. Lift the roof, walk through the rooms and turn the lamps on. Both gardens and the stairs from the deck are planned, not built yet.",
+  "file": null,
   "links": [],
-  "file": null
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/junction-retreat/"
+ },
+ {
+  "slug": "junction-back-yard",
+  "name": "The Junction Retreat back yard",
+  "topic": "Rooms and homes",
+  "sub": "A plan, not built yet",
+  "what": "A walk through the yard we plan behind the house, from first light to the evening lamps, with a voice tour.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/junction-back-yard/"
+ },
+ {
+  "slug": "junction-front-garden",
+  "name": "The Junction Retreat front garden",
+  "topic": "Rooms and homes",
+  "sub": "A plan, not built yet",
+  "what": "The front garden we plan, plant by plant, with a voice tour.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/junction-front-garden/"
+ },
+ {
+  "slug": "one-spark",
+  "name": "One spark",
+  "topic": "Stories in 3D",
+  "sub": "The story of the singularity",
+  "what": "One spark of light travels from a campfire a million years ago to the first thinking machines and on to a hopeful morning. A narrated 3D story, about 4 minutes, with an explore mode for each scene and a list of sources.",
+  "file": null,
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/one-spark/"
  },
  {
   "slug": "add-n-build",
@@ -4299,9 +4329,10 @@ window.MODELS=[
   "name": "West Seattle up close",
   "topic": "West Seattle",
   "sub": "From above and on foot",
-  "what": "About 3 by 3 km around the Junction, with 13 places to visit and a narrated tour. Its own page is not on our website yet.",
+  "what": "About 3 by 3 km around the Junction, from measured ground, buildings and trees. Fly over it, walk it, change the hour of the day, or take the narrated tour.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/add-ws-close/"
  },
  {
   "slug": "animals-and-aging-tree",
