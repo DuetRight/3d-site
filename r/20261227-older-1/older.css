@@ -1,0 +1,109 @@
+/* DuetRight: brings older pages to today's look. Words, links, pictures and forms are not touched. */
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://duetright-pages-3d.netlify.app/r/20261213-1/assets/fonts/inter-latin.woff2) format("woff2")}
+:root{--m-teal:#037887;--m-deep:#025965;--m-gold:#D4A853;--m-ink:#1f2324;--m-text:#424143;--m-paper:#FFFDFA;--m-cream:#FAF6EE;--m-mist:#EEF3F1;--m-line:#D9D3C9}
+main{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--m-text);background:var(--m-paper);
+ --h1--font-family:Inter;--h2--font-family:Inter;--h3--font-family:Inter;--h4--font-family:Inter;--h5--font-family:Inter;--h6--font-family:Inter}
+main p,main li{font-size:max(1em,17px);line-height:1.6}
+/* headings: bold, tight, dark ink */
+main h1,main h2,main h3,main h4,main .u-text-h1,main .u-text-h2,main .u-text-h3,main .u-text-h4,main .u-text-h5,main .u-text-h6{font-family:Inter,system-ui,sans-serif;color:var(--m-ink);font-weight:720;letter-spacing:-.025em;line-height:1.1}
+main h1,main .sp_header_wrap .u-text-h2,main h1.blog_header_title{font-size:clamp(34px,4.4vw,58px);line-height:1.04}
+main .u-text-h3:not(.steps_content_number),main .dr-np-h2,main .blog-rich-text h2{font-size:clamp(28px,3.1vw,40px)}
+main h1 *,main h2 *,main h3 *,main .u-text-h2 *,main .u-text-h3 *,main .u-text-h4 *,main .u-text-h5 *{font-weight:inherit;letter-spacing:inherit;line-height:inherit;font-size:inherit}
+main .u-text-h5,main h3,main .dr-np-tile-h,main .dr-np-faqq,main .dr-np-colhead{letter-spacing:-.012em;line-height:1.3}
+/* bands: the charcoal ones become mist, the last one deep teal */
+main section[data-theme]{--theme--border:var(--m-line)}
+main section[data-theme=light]{background:var(--m-paper)}
+main section[data-theme=alternate]{background:var(--m-cream)}
+main section[data-theme=dark]{--theme--background:var(--m-mist);--theme--text:var(--m-text);--theme--card:#fff;background:var(--m-mist);color:var(--m-text)}
+main section[data-theme=dark] :is(p,li,.u-color-faded,.rich_text_paragraph){color:var(--m-text)}
+main .u-color-faded{color:var(--m-text)}
+main .card_item,main .card_item_alternate,main .card_item_glow,main .dr-np-review{background:#fff;border:1px solid var(--m-line);border-radius:14px;box-shadow:none!important;filter:none}
+main .offers_wrap>[class*=divider],main .offers_wrap .divider,main .hex{display:none!important}
+/* small line above a heading */
+main .g_eyebrow_wrap .u-text-small,main .dr-np-eyebrow,main .dr-wr-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--m-teal);opacity:1}
+main .gradient_underline{display:none}
+/* buttons: gold for the main step, white with a teal line for the other one */
+main .btn_main_wrap,main .dr-wr-cta{background:var(--m-gold);border:1px solid var(--m-gold);border-radius:10px;color:var(--m-ink);font-weight:700;font-size:17px;padding:15px 24px;line-height:1.2}
+main .btn_main_wrap *{color:inherit;font-weight:700}
+main .btn_main_wrap:hover,main .dr-wr-cta:hover{background:#c79a43;border-color:#c79a43;color:var(--m-ink)}
+main .btn_main_wrap[data-button-style=secondary]{background:var(--m-paper);border:1.5px solid var(--m-teal);color:var(--m-deep)}
+main .btn_main_wrap[data-button-style=secondary]:hover{background:var(--m-mist)}
+main a:focus-visible,main a:focus-visible .btn_main_wrap{outline:3px solid #ffbb2f;outline-offset:3px;border-radius:10px}
+main :is(p,li,.w-richtext) a:not(.btn_main_wrap):not(:has(.btn_main_wrap)),main .dr-np-ghost,main .dr-np-link,main .dr-wr-link{color:var(--m-deep);opacity:1;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+main .stars_img,main .dr-np-stars{color:#b07d1e}
+html[data-wf-item-slug=ballard]{--m-art:url(https://cdn.prod.website-files.com/6637e122d38be6cabc09f401/6abb65bb9ba50da348664eb9_ws-fauntleroy-ferry-1600.webp)}
+html[data-wf-item-slug=west-seattle],main.dr-wr-main{--m-art:url(https://cdn.prod.website-files.com/6637e122d38be6cabc09f401/6abb65ae6484def22b05d5a6_ws-alki-lighthouse-1600.webp)}
+html:is([data-wf-item-slug=capitol-hill],[data-wf-item-slug=queen-anne]){--m-art:url(https://cdn.prod.website-files.com/6637e122d38be6cabc09f401/6abb65b955caebad7316e5ca_ws-alki-skyline-1600.webp)}
+/* painted opening: the same pictures, fade and fir line as Reviews, Service areas and Transformations */
+main :is(.sp_header_wrap:where(:has(.dr-np-hero)),.dr-wr-hero){position:relative;isolation:isolate;overflow:hidden;background:var(--m-paper)!important}
+main :is(.sp_header_wrap:where(:has(.dr-np-hero)),.dr-wr-hero)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#FFFDFA 0%,rgba(255,253,250,.95) 42%,rgba(255,253,250,.62) 60%,rgba(255,253,250,0) 82%),var(--m-art) var(--m-pos,70% 45%)/cover no-repeat}
+main :is(.sp_header_wrap:where(:has(.dr-np-hero)),.dr-wr-hero)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill='%23FFFDFA' d='M0 38h5l6-10H8l5-8h-3l7-14 7 14h-3l5 8h-3l6 10h5v6H0zM22 38h4l4-7h-2l3-6h-2l5-9 5 9h-2l3 6h-2l4 7h4v6H22z'/%3E%3C/svg%3E") repeat-x}
+/* neighborhood pages */
+main .dr-np-contain{padding-top:clamp(40px,5vw,68px);padding-bottom:clamp(40px,5vw,68px)}
+main .dr-np-hero{padding:clamp(20px,3vw,48px) 0 clamp(40px,5vw,72px);max-width:41rem}
+main :is(.sp_header_wrap:where(:has(.dr-np-hero)),.dr-wr-hero) .dr-np-contain{padding-bottom:0}
+main .dr-np-sub{font-size:clamp(17px,1.5vw,19px);opacity:1}
+main .dr-np-jobs,main .dr-np-attrib,main .dr-np-lede,main .dr-np-tile-p{opacity:1}
+main .dr-np-stepnum{opacity:1;color:var(--m-teal)}
+main .dr-np-h2{margin-bottom:1.5rem}
+main section.cards_wrap:where(:has(.dr-np-h2)):where(:not(:has(~ .cards_wrap)))[data-theme=dark]{background:var(--m-deep);color:#fff}
+main section.cards_wrap:where(:has(.dr-np-h2)):where(:not(:has(~ .cards_wrap)))[data-theme=dark] :is(h2,p,a.dr-np-ghost){color:#fff}
+/* blog posts */
+main .hero_full_wrap .blog_divider{background:var(--m-line)}
+main .hero_full_wrap h1.blog_header_title{max-width:18em}
+main .blog-rich-text{color:var(--m-text)}
+main .blog-rich-text h2{margin-top:1.7em}
+main .blog-rich-text h3{font-size:22px}
+main .blog-rich-text p,main .blog-rich-text li{color:var(--m-text)}
+main :is(.blog_page_hero_visual,.blog_page_hero_visual img){border-radius:14px}
+main .blog_page_card{border:1px solid var(--m-line);border-radius:14px;overflow:hidden;box-shadow:none}
+/* older service pages */
+main .services_heaading_icon,main .cp_features_card_img,main .sp_features_card_img{display:none}
+@media (min-width:992px){main .sp_header_wrap .cp_header_layout{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+ main .sp_header_wrap .hero_split_visual{width:100%;min-height:0}}
+main .g_visual_wrap img,main .cp_projects_visual img{border-radius:12px}
+main .steps_content_number_wrap{background:var(--m-gold)!important;border-radius:50%}
+main .steps_content_number{color:var(--m-ink)!important}
+main .steps_content_line{background:var(--m-line)}
+main .faq_accordion{background:none;border:0;border-bottom:1px solid var(--m-line);border-radius:0}
+/* warranty and other text pages */
+main.dr-wr-main :is(.sp_header_wrap:where(:has(.dr-np-hero)),.dr-wr-hero) .dr-wr-wrap{max-width:72rem}
+main.dr-wr-main :is(.sp_header_wrap:where(:has(.dr-np-hero)),.dr-wr-hero) .dr-wr-wrap>*{max-width:34rem}
+main .dr-wr-hero.dr-wr-hero{padding:clamp(56px,7vw,96px) 0 clamp(80px,8vw,112px)}
+main .dr-wr-h2{font-size:clamp(23px,2.4vw,30px)}
+main .dr-wr-proof{background:var(--m-mist);border:0;padding:56px 0}
+main .dr-wr-note{background:var(--m-cream);border-left-color:var(--m-gold)}
+@media (max-width:760px){main :is(.sp_header_wrap:where(:has(.dr-np-hero)),.dr-wr-hero)::before{background:linear-gradient(180deg,rgba(255,253,250,.95) 0%,rgba(255,253,250,.9) 62%,rgba(255,253,250,.3) 100%),var(--m-art) var(--m-pos,70% 45%)/cover no-repeat}
+ main :is(.sp_header_wrap:where(:has(.dr-np-hero)),.dr-wr-hero){padding-bottom:90px!important}}
+@media (prefers-reduced-motion:reduce){main *{transition:none!important}}
+/* these classes carry their own thin weight, so they are named here */
+main .dr-np-h1,main .dr-np-h2,main .blog-rich-text h2,main .dr-wr-h1,main .dr-wr-h2{font-weight:720;letter-spacing:-.025em;color:var(--m-ink)}
+main .dr-np-h1,main .dr-wr-h1{font-size:clamp(34px,4.4vw,58px);line-height:1.04}
+main .dr-np-colhead,main .dr-np-tile-h,main .dr-np-faqq,main .blog-rich-text h3{font-weight:700;color:var(--m-ink)}
+main .layout_split_wrap .w-richtext h2{font-weight:720}
+main section a.dr-wr-cta.dr-wr-cta{color:var(--m-ink)!important;text-decoration:none!important;font-weight:700}
+@media (max-width:760px){main .sp_header_wrap .g_content_btn_wrap{justify-content:flex-start;align-items:flex-start}}
+/* found while trying it on the other pages */
+main section[data-theme=dark]:not(.cards_wrap:where(:has(.dr-np-h2)):where(:not(:has(~ .cards_wrap)))):not(.layout_full_wrap){background:var(--m-mist)!important}
+main .layout_full_wrap .g_visual_overlay{opacity:1!important;background:linear-gradient(90deg,#FFFDFA 0%,rgba(255,253,250,.93) 42%,rgba(255,253,250,.35) 72%,rgba(255,253,250,.05) 100%)!important}
+main .layout_full_wrap h1 :is(strong,em){color:inherit}
+main .layout_full_wrap h1 strong,main .layout_full_wrap h1 strong *{color:var(--m-teal)}
+main .fcard_item,main .fcard_item.is-dark.is-dark.is-dark,main .expert_accordion{background:#fff!important;border:1px solid var(--m-line)!important;border-radius:14px;color:var(--m-text)}
+main .form_microcement_wrap{background:var(--m-mist)!important;color:var(--m-text);border-radius:14px}
+main .form_microcement_wrap :is(input:not([type=submit]),textarea,select){background:#fff!important;color:var(--m-ink)!important;border:1px solid #8b9896!important}
+main .froom_anchor_wrap{background:var(--m-deep)!important;border-radius:14px}
+main .froom_anchor_wrap :is(p,strong,div:not(.btn_main_wrap):not(.btn_main_wrap *)){color:#fff}
+main .services_intro_item :is(.u-text-h3,.u-text-h4,.u-text-h5,h2,h3,.w-richtext){color:#fff!important}
+main .dr-slot-narrative h3{font-weight:700}
+@media (max-width:760px){main .layout_full_wrap .g_visual_overlay{background:rgba(255,253,250,.88)!important}}
+main section[data-theme=dark]:not(.layout_full_wrap)>.g_visual_wrap,main section[data-theme=dark]:not(.layout_full_wrap) .g_visual_background{display:none!important}
+/* Pages that were already close: only the buttons (and, on Connect and A little Northwest, the lettering) change. */
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://duetright-pages-3d.netlify.app/r/20261213-1/assets/fonts/inter-latin.woff2) format("woff2")}
+:is(.drws,.drtp) .btn.btn-p,.drwsc .ctas a.p,.drtp .btn.btn-a,.d-btn.d-btn-teal,.d-btn.d-btn-amber,.c2-btn,.dr-mr-cta,.dc .btn.save,.dc .item.primary,.dn .btn:not(.alt):not(.ghost),.dn .nav .go{background:#D4A853!important;border:1px solid #D4A853!important;color:#1f2324!important;border-radius:10px!important;font-weight:700!important;box-shadow:none!important;text-decoration:none!important}
+:is(.drws,.drtp) .btn.btn-p:hover,.drwsc .ctas a.p:hover,.drtp .btn.btn-a:hover,.d-btn:hover,.c2-btn:hover,.dr-mr-cta:hover{background:#c79a43!important}
+.dc .item.primary *{color:#1f2324!important}
+:is(.drws,.drtp) .btn.btn-g,.drwsc .ctas a.g,.d-anchor,:is(.dc,.dn) .btn.ghost,:is(.dc,.dn) .btn.alt{border-radius:10px!important}
+:is(.drws,.drtp) .btn.btn-g{background:#FFFDFA!important;border:1.5px solid #037887!important;color:#025965!important}
+:is(.dc,.dn) :is(h1,h2,h3){font-family:Inter,system-ui,sans-serif!important;font-weight:720!important;letter-spacing:-.025em!important}
+.drtp section.end{background:#025965!important}
+.care-form .w-button{background:#D4A853!important;border:1px solid #D4A853!important;color:#1f2324!important;border-radius:10px!important;font-weight:700!important}
