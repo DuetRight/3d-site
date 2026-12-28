@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="app opening">
+<head>
+<base href="https://cdn.jsdelivr.net/gh/duetright/3d-site@a2e1b7765cc8ae05d7d4626f86c6fab0aa925118/"><script>/* the model's files are kept off this site and come from the store by commit */{const B=["https://cdn.jsdelivr.net/gh/duetright/3d-site@a2e1b7765cc8ae05d7d4626f86c6fab0aa925118/","https://cdn.jsdelivr.net/gh/duetright/3d-site@3b7c46cb431ba1d4c7a32815b3008c942825fab2/","https://cdn.jsdelivr.net/gh/duetright/3d-site@b12d7681ebadf716a16e8323ca352f4e433774e8/"],M={"model/house.bin":1,"model/yard/back-yard.glb":1,"model/house-b.bin":1,"model/house-a.bin":1,"model/yard/back-yard-lite.glb":1,"model/yard/front-yard.glb":1,"model/forest.bin":1,"model/tex/clouds.webp":1,"model/tex/forest.webp":1,"model/yard/front-yard-lite.glb":2,"model/tex/entry_rug.webp":2,"model/tex/trees.webp":2,"model/tex/meadow.webp":2,"model/tex/litter.webp":2,"model/lm/lm_yrf_0c.webp":2,"model/tex/outside_shingle.webp":2,"model/lm/lm_fuc_2b.webp":2,"model/lm/lm_yrb_0c.webp":2,"model/lm/lm_yrf_0b.webp":2,"model/tex/clouds-s.webp":2,"model/lm/lm_yrb_0a.webp":2,"model/tex/outside_cast_n.webp":2,"model/tex/forest-n.webp":2,"model/tex/leaf-n.webp":2,"voice/08.mp3":2,"model/lm/lm_fub_2c.webp":2,"model/tex/forest-s.webp":2,"model/lm/lm_yrf_0a.webp":2,"model/lm/lm_fub_3c.webp":2,"model/tex/living_oak.webp":2,"voice/05.mp3":2,"model/lm/lm_ext_0a.webp":2,"model/lm/lm_ext_0b.webp":2,"model/lm/lm_yrb_0b.webp":2,"model/lm/lm_ext_3a.webp":2,"model/tex/dining_cord_n.webp":2,"model/tex/living_jute_n.webp":2,"model/lm/lm_fua_1b.webp":2,"model/yard/grain_mulch.webp":2,"model/tex/figures_bigfoot_n.webp":2,"model/tex-s/entry_rug.webp":2,"model/yard/grain_path.webp":2,"model/tex/leaf.webp":2},J={},to=u=>{try{const a=new URL(u,document.baseURI).href;if(a.startsWith(B[0])){const p=a.slice(B[0].length),s=M[decodeURI(p.split(/[?#]/)[0])];if(s)return B[s]+p}}catch{}return u},F=window.fetch,join=(u,o)=>{try{const a=new URL(u instanceof Request?u.url:u,document.baseURI).href;if(!a.startsWith(B[0]))return;const p=decodeURI(a.slice(B[0].length).split(/[?#]/)[0]),n=J[p];if(n)return Promise.all(Array.from({length:n},(_,i)=>F(to(B[0]+p+'.part'+i),o).then(r=>{if(!r.ok)throw Error(p);return r.blob()}))).then(b=>new Response(new Blob(b)))}catch{}};window.fetch=(u,o)=>join(u,o)||F(u instanceof Request?(to(u.url)===u.url?u:new Request(to(u.url),u)):to(String(u)),o);const X=XMLHttpRequest.prototype,O=X.open;X.open=function(m,u,...r){return O.call(this,m,to(String(u)),...r)};for(const C of[HTMLImageElement,HTMLMediaElement,HTMLSourceElement]){const d=Object.getOwnPropertyDescriptor(C.prototype,'src');Object.defineProperty(C.prototype,'src',{...d,set(v){v=to(String(v));if('crossOrigin'in this&&/^https:\/\/cdn\./.test(new URL(v,document.baseURI).href)&&!this.crossOrigin)this.crossOrigin='anonymous';d.set.call(this,v)}})}const W=window.Worker;window.Worker=class extends W{constructor(u,o){const a=new URL(u,document.baseURI).href;super(a.startsWith(B[0])?URL.createObjectURL(new Blob([o&&o.type==='module'?'import '+JSON.stringify(a):'importScripts('+JSON.stringify(a)+')'],{type:'text/javascript'})):u,o)}}}</script>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Junction Retreat house | DuetRight</title>
+<link rel="stylesheet" href="app.css">
+<link rel="modulepreload" href="opening.js"><link rel="preload" href="model/points.bin" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script src="early.js"></script>
+<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="stage.js"><link rel="modulepreload" href="house.js"><link rel="modulepreload" href="engine.js"><link rel="modulepreload" href="pack.js"><link rel="modulepreload" href="raw.js"><link rel="modulepreload" href="leafshape.js"><link rel="modulepreload" href="leaves.js"><link rel="modulepreload" href="grass.js"><link rel="modulepreload" href="forest.js"><link rel="modulepreload" href="reflect.js"><link rel="modulepreload" href="surface.js"><link rel="modulepreload" href="sky.js"><link rel="modulepreload" href="water.js"><link rel="modulepreload" href="photo.js"><link rel="modulepreload" href="cells.js"><link rel="modulepreload" href="outlook.js"><link rel="modulepreload" href="birds.js"><link rel="modulepreload" href="life.js"><link rel="modulepreload" href="walk.js"><link rel="modulepreload" href="field.js"><link rel="modulepreload" href="facts.js"><link rel="modulepreload" href="tour.js"><link rel="modulepreload" href="sound.js"><link rel="modulepreload" href="lib/three.module.min.js"><link rel="modulepreload" href="lib/three.core.min.js"><link rel="modulepreload" href="lib/GLTFLoader.js"><link rel="modulepreload" href="lib/BufferGeometryUtils.js"><link rel="modulepreload" href="lib/meshopt_decoder.js">
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="3D model of the house">
+    <canvas id="cv" tabindex="0" aria-label="The house in 3D. Drag to turn, tap a part to learn about it. On a keyboard: arrow keys turn or walk, plus and minus come closer and go back, Escape steps back. The Look tab has a list of everything."></canvas>
+    <svg class="wires" aria-hidden="true"></svg><div class="labels" aria-hidden="true"></div>
+    <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+    <div id="load"><b>Opening the house.</b><i><span id="bar"></span></i><small id="pct">Loading the model</small><small id="soon">Both gardens and the stairs from the deck are planned, not built yet.</small></div>
+    <div id="hello" hidden><h1>Come on in.</h1><p id="hellop">A model of the real house. Take the four-minute voice tour, or look around on your own.</p><div class="row"><button id="goTour" class="big">Start the tour</button><button id="goLook" class="big alt">Look around</button></div></div>
+    <div id="card" hidden role="status"><button id="cardx" aria-label="Close">×</button><b id="cardt"></b><p id="cardp"></p><div class="acts"><button id="cardb" class="pill"></button><button id="cardc" class="pill alt">Look closer</button><button id="cards" class="pill alt">Sit down here</button></div></div>
+    <button id="nearb" class="pill" hidden></button>
+    <p id="say" hidden aria-live="polite"></p>
+    <p id="note" hidden role="status"></p>
+  </section>
+  <aside id="panel">
+    <header><b>The Junction Retreat</b><small id="ver"></small></header>
+    <nav id="modes" role="tablist" aria-label="Ways to see the house"></nav>
+    <div id="body"></div>
+  </aside>
+</main>
+<script type="module" src="opening.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
