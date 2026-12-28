@@ -1,0 +1,56 @@
+// The picture settles like a photograph. While the camera moves, the page draws one quick frame after another. Once it rests, many frames of the same view are laid over each other, each a hair apart:
+//   edges become smooth, and where two things touch a fine shadow gathers. Close to a thing, what lies before and behind it goes softly out of focus (a real lens, 12 mm across); a whole room stays sharp, as in a photo of a room.
+// The frames hold finished colours (after the tone curve), so nothing about the matched colours of the rooms changes. What moves by itself (flames, running water) sits on layer 1 and is drawn fresh on top.
+import * as T from 'three';
+const QV='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+// the frames laid over each other, 16 bits a colour. They hold the root of the light, so dark places have fine steps too
+SUM='uniform highp usampler2D tS;vec4 S(ivec2 p){vec4 c=vec4(texelFetch(tS,clamp(p,ivec2(0),textureSize(tS,0)-1),0))/65535.;return vec4(c.rgb*c.rgb,c.a*2.5);}\n#define LF(p) S(p)\n',
+LIN='vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}vec3 enc(vec3 c){c=max(c,0.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}\n',
+Z='uniform highp sampler2D tD;uniform float zn,zf;float Z(vec2 q){return zn*zf/(zf-(zf-zn)*texture2D(tD,q).r);}\n',
+// the contact shadow: how much of the half room over a point is hidden by what lies within a few centimetres. One slice of it per frame, turned a little every time (after Jimenez and others, "Practical real-time strategies for accurate indirect occlusion", 2016)
+AO=Z+`uniform vec2 px,E8,E0;uniform float R,seed,steps;
+vec3 P(vec2 q){float z=Z(q);return vec3((q*2.-1.+E8)/E0*z,-z);}
+float rnd(vec2 p,float s){return fract(52.9829189*fract(dot(p+s*vec2(47.13,17.71),vec2(.06711056,.00583715))));}
+float jrAO(vec2 q){vec3 p=P(q);float z=-p.z;if(z>14.)return 1.;float rp=R*E0.y*.5/(z*px.y);if(rp<1.5)return 1.;rp=min(rp,160.);
+vec3 r=P(q+vec2(px.x,0.))-p,l=p-P(q-vec2(px.x,0.)),t=P(q+vec2(0.,px.y))-p,b=p-P(q-vec2(0.,px.y)),N=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(t.z)<abs(b.z)?t:b)),V=normalize(-p);
+float w1=rnd(gl_FragCoord.yx+31.,seed*1.618),f=rnd(gl_FragCoord.xy,seed)*3.14159265;p+=N*z*.0008;vec2 w=vec2(cos(f),sin(f));vec3 d=vec3(w,0.),o=d-dot(d,V)*V,x=cross(d,V),n=N-x*dot(N,x);float L=length(n);if(L<1e-4)return 1.;
+float cn=clamp(dot(n,V)/L,-1.,1.),g=sign(dot(o,n))*acos(cn),a=0.;
+for(int k=0;k<2;k++){float side=k==0?1.:-1.,base=cos(g+side*1.5707963),h=base;for(float i=0.;i<steps;i++){float e=(i+w1)/steps;e*=e;vec2 u2=q+w*side*(e*rp+1.)*px;if(u2.x<0.||u2.y<0.||u2.x>1.||u2.y>1.)break;vec3 v=P(u2)-p;float m=length(v),fall=clamp(1.-m*m/(R*R),0.,1.);h=max(h,mix(base,dot(v,V)/m,fall));}
+float H=g+clamp(side*acos(clamp(h,-1.,1.))-g,-1.5707963,1.5707963);a+=.25*(-cos(2.*H-g)+cn+2.*H*sin(g));}return clamp(L*a,0.,1.5);}\n`;
+// each(i): called before every frame, so that the surfaces can shift their light and patterns by a hair as well
+export function makePhoto(r,{frames=96,lens=.0062,ao=.10,strength=.85,each=()=>{},life=null}={}){      // life: what goes on while the picture rests (life.js)
+  const gl=r.getContext();if(!gl.getExtension('EXT_color_buffer_float'))return null;
+  const RT=(w,h,o={})=>new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter,depthBuffer:false,...o}),sz=new T.Vector2(),quad=new T.Mesh(new T.PlaneGeometry(2,2)),qs=new T.Scene(),qc=new T.Camera();qs.add(quad);quad.frustumCulled=false;
+  const v=x=>({value:x}),mat=(f,u,o={})=>new T.ShaderMaterial({vertexShader:QV,fragmentShader:'varying vec2 u;'+f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false,...o});
+  let one=null,first=null,sum=[],glow=[],W=0,H=0,n=0,N=frames,focus=3,want=0,lit=-1;
+  const add=mat(`layout(location=0) out highp uvec4 sum;uniform sampler2D tC;uniform float k;${SUM}${LIN}${AO}void main(){vec4 c=vec4(lin(clamp(texture2D(tC,u).rgb,0.,1.)),jrAO(u)+(texture2D(tD,u).r>=1.?1.:0.));if(k<1.)c=mix(S(ivec2(gl_FragCoord.xy)),c,k);sum=uvec4(clamp(vec4(sqrt(c.rgb),c.a/2.5),0.,1.)*65535.+.5);}`,{tC:v(null),tS:v(null),tD:v(null),k:v(1),px:v(new T.Vector2()),E8:v(new T.Vector2()),E0:v(new T.Vector2()),zn:v(.05),zf:v(100),R:v(ao),seed:v(0),steps:v(5)},{glslVersion:T.GLSL3}),
+  soft=mat(`${SUM}uniform sampler2D t;uniform vec2 d;uniform float cut;void main(){vec3 c=vec3(0.);float w=0.;ivec2 m=ivec2(u*vec2(textureSize(tS,0)));for(int i=-6;i<=6;i++){float g=exp(-float(i*i)/14.);vec3 q;if(cut>.5){q=S(m+ivec2(i*2,0)).rgb;q*=smoothstep(.86,1.,max(q.r,max(q.g,q.b)));}else q=texture2D(t,u+d*float(i)).rgb;c+=q*g;w+=g;}gl_FragColor=vec4(c/w,1.);}`,{t:v(null),tS:v(null),d:v(new T.Vector2()),cut:v(1)}),
+  // how far away the middle of the picture is: the near third of what lies there
+  look=mat(`${Z}uniform float asp;void main(){float a[25];int m=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++){a[m++]=Z(vec2(.5)+(vec2(float(i),float(j))-2.)*.018*vec2(1./asp,1.));}for(int i=0;i<9;i++)for(int j=24;j>i;j--)if(a[j]<a[j-1]){float t=a[j];a[j]=a[j-1];a[j-1]=t;}gl_FragColor=vec4(a[8],0.,0.,1.);}`,{tD:v(null),zn:v(.05),zf:v(100),asp:v(1)}),
+  keep=mat('uniform highp sampler2D tD;void main(){gl_FragColor=vec4(texture2D(tD,u).r,0.,0.,1.);}',{tD:v(null)}),
+  show=mat(`${SUM}uniform sampler2D b;uniform highp sampler2D tF;uniform vec2 px;uniform float sh,gr,bl,mu,wide;${LIN}${life?life.glsl:''}
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+// white things throw light back into their own corners, so there the shadow is paler
+vec3 bounce(float a,vec3 c){vec3 k=clamp(c,0.,.9),A=2.0404*k-.3324,B=-4.7951*k+.6417,C=2.7552*k+.6903;return max(vec3(a),((a*A+B)*a+C)*a);}
+float shadow(){ivec2 m=ivec2(gl_FragCoord.xy);float z=texture2D(tF,u).r,s=0.,w=0.;if(wide<.5)return S(m).a;for(int i=-2;i<2;i++)for(int j=-2;j<2;j++){vec2 q=u+(vec2(float(i),float(j))+.5)*px;float g=exp(-abs(texture2D(tF,q).r-z)*4e3*(1.-z+.001)/(1.-z+1e-4));s+=min(S(ivec2(floor(q/px))).a,1.)*g;w+=g;}return w>.01?s/w:S(m).a;}
+void main(){ivec2 m=ivec2(gl_FragCoord.xy);vec3 c=S(m).rgb,l=S(m-ivec2(1,0)).rgb,r=S(m+ivec2(1,0)).rgb,d=S(m-ivec2(0,1)).rgb,p=S(m+ivec2(0,1)).rgb,lo=min(c,min(min(l,r),min(d,p))),hi=max(c,max(max(l,r),max(d,p)));
+c=clamp(c+(c*4.-l-r-d-p)*sh,lo,hi);${life?'vec2 lq=lfFrom(tF,u,px);vec4 lc=vec4(c,LF(ivec2(gl_FragCoord.xy)).a);if(lq!=u){lc=lfPic(lq,px,sh);c=lc.rgb;}':''}c*=bounce(mix(1.,min(shadow(),1.),mu),c);${life?'float sk=clamp((lc.a-1.08)/.92,0.,1.);if(sk>.004)c=max(c+lfSky(u,lq)*sk,0.);':''}c+=texture2D(b,u).rgb*bl;c=enc(c);float g=h(gl_FragCoord.xy)+h(gl_FragCoord.xy+71.7)-1.;gl_FragColor=vec4(c+g*(gr+.7/255.),1.);gl_FragDepth=texture2D(tF,u).r;}`,{tS:v(null),b:v(null),tF:v(null),px:v(new T.Vector2()),sh:v(.10),gr:v(.0028),bl:v(.10),mu:v(strength),wide:v(0),...(life?life.u:{})},{depthTest:true,depthWrite:true,depthFunc:T.AlwaysDepth});
+  const pass=(m,to)=>{quad.material=m;r.setRenderTarget(to);r.render(qs,qc)},px1=RT(1,1,{type:T.FloatType}),got=new Float32Array(4);
+  const free=()=>{one?.depthTexture?.dispose();for(const t of[one,first,...sum,...glow])t?.dispose();one=first=null;sum=[];glow=[]};
+  function size(){r.getDrawingBufferSize(sz);if(sz.x===W&&sz.y===H&&one)return;free();W=sz.x;H=sz.y;n=0;lit=-1;one=RT(W,H,{depthBuffer:true,depthTexture:new T.DepthTexture(W,H,T.UnsignedIntType)});one.isXRRenderTarget=true;one.texture.colorSpace=T.SRGBColorSpace;      // three.js then draws into it as it does on the screen: tone curve and all. The kind of picture is the one the mirrors have, too: the graphics chip gets every program ready once for each kind
+    first=RT(W,H,{type:T.FloatType,format:T.RedFormat});sum=[0,1].map(()=>RT(W,H,{type:T.UnsignedShortType,format:T.RGBAIntegerFormat,internalFormat:'RGBA16UI'}));sum.forEach(t=>r.initRenderTarget(t));const s=[Math.max(2,W>>2),Math.max(2,H>>2)];glow=[0,1].map(()=>RT(...s,{minFilter:T.LinearFilter,magFilter:T.LinearFilter}))}
+  // spots on the lens: a spiral from the middle outwards, so the blur grows softly while the frames come in. Spots in the pixel: spread evenly
+  const fr=x=>x-Math.floor(x),spot=(i,m)=>{const k=Math.sqrt((i+.5)/m),t=i*2.399963;return[k*Math.cos(t),k*Math.sin(t)]},sub=i=>[fr(.5+i*.7548776662)-.5,fr(.5+i*.5698402910)-.5],pos=new T.Vector3(),pm=new T.Matrix4(),pi=new T.Matrix4(),X=new T.Vector3(),Y=new T.Vector3();
+  const api={get n(){return n},get frames(){return N},set frames(k){N=k},reset(){n=0;lit=-1;each(0)},get done(){return n>=N},focusOn(d){want=d||0},get focus(){return focus},set(o){if('ao'in o)add.uniforms.R.value=o.ao;if('strength'in o)strength=o.strength;if('lens'in o)lens=o.lens},
+    // one more frame of the view, laid over the ones before. m: how many there will be. blur: the largest blur in dots of the screen (a short burst must stay small, or single frames show)
+    add(scene,cam,m=N,blur=1e9){size();const i=n,E=cam.projectionMatrix.elements,e0=E[0],e5=E[5];pos.copy(cam.position);pm.copy(cam.projectionMatrix);pi.copy(cam.projectionMatrixInverse);const[a,b]=i?spot(i,m):[0,0],[jx,jy]=i?sub(i):[0,0],lay=cam.layers.mask;
+      const far=Math.min(1,Math.max(0,(focus-1.1)/1.5));let R=lens*Math.min(1,Math.max(.3,focus/.55))*(1-far*far*(3-2*far))+.0006;each(i);R=Math.min(R,blur*2*focus/(e5*H));X.setFromMatrixColumn(cam.matrixWorld,0);Y.setFromMatrixColumn(cam.matrixWorld,1);const ax=a*R,ay=b*R;
+      cam.position.addScaledVector(X,ax).addScaledVector(Y,ay);E[8]+=-e0*ax/focus+jx*2/W;E[9]+=-e5*ay/focus+jy*2/H;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();cam.updateMatrixWorld();cam.layers.disable(1);
+      r.setRenderTarget(one);r.render(scene,cam);
+      const U=add.uniforms;U.tC.value=one.texture;U.tD.value=one.depthTexture;U.tS.value=sum[0].texture;U.k.value=1/(i+1);U.px.value.set(1/W,1/H);U.E8.value.set(E[8],E[9]);U.E0.value.set(e0,e5);U.zn.value=cam.near;U.zf.value=cam.far;U.seed.value=i%64;pass(add,sum[1]);sum.reverse();
+      if(!i){life?.take();keep.uniforms.tD.value=one.depthTexture;pass(keep,first);if(want)focus=want;else{const k=look.uniforms;k.tD.value=one.depthTexture;k.zn.value=cam.near;k.zf.value=cam.far;k.asp.value=W/H;pass(look,px1);r.readRenderTargetPixels(px1,0,0,1,1,got);focus=Math.max(.12,Math.min(60,got[0]||3))}}n++;
+      cam.layers.mask=lay;cam.position.copy(pos);cam.projectionMatrix.copy(pm);cam.projectionMatrixInverse.copy(pi);cam.updateMatrixWorld();r.setRenderTarget(null)},
+    show(scene,cam,k=1){if(lit!==n){lit=n;const s=soft.uniforms;s.tS.value=sum[0].texture;s.t.value=null;s.cut.value=1;s.d.value.set(2/W,0);pass(soft,glow[0]);s.cut.value=0;s.t.value=glow[0].texture;s.d.value.set(0,1/glow[0].height);pass(soft,glow[1])}
+      const u=show.uniforms;u.tS.value=sum[0].texture;u.b.value=glow[1].texture;u.tF.value=first.texture;u.px.value.set(1/W,1/H);u.mu.value=strength*k;u.wide.value=n<24?1:0;life?.see(cam);pass(show,null);api.over?.(first.texture,W,H);
+      const lay=cam.layers.mask,ac=r.autoClear;cam.layers.set(1);r.autoClear=false;r.render(scene,cam);r.autoClear=ac;cam.layers.mask=lay;api.over?.(null)},      // flames and running water, fresh on top
+    dispose(){free();px1.dispose();quad.geometry.dispose();for(const m of[add,soft,show,look,keep])m.dispose()}};return api}
