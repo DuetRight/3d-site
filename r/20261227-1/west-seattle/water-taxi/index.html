@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="duetright">
+<head>
+<meta charset="utf-8">
+<title>West Seattle Water Taxi in 3D | DuetRight</title>
+<meta name="claude:search" content="3D model and narrated tour of the West Seattle Water Taxi, Seacrest dock and the Seattle skyline.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A 3D model of the West Seattle Water Taxi with a narrated tour: the boat, the floating dock, the tide, the crossing and the Seattle skyline.">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://www.duetright.com/explore-west-seattle">
+<link rel="icon" href="data:,">
+
+<style>
+@font-face{font-family:"Space Grotesk";src:url(./f/grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Inter;src:url(./f/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#1F2324;--deep:#0F3438;--on:#FDF9F2;--bg:#FFFDFA;--card:#FDF9F2;--line:#E7E1D6;--soft:#5B5A5C;--act:#037887;--acton:#fff;--mark:#D4A853;--second:#025965;--head:Inter,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,"Helvetica Neue",Arial,sans-serif}
+.w{width:min(1240px,100% - 32px);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 8px}
+.brand{font:700 18px/1 var(--head);letter-spacing:-.01em}.brand i{font-style:normal;color:var(--mark)}
+.draft{text-decoration:none;font:600 12.5px/1 Inter,sans-serif;border:1.5px solid currentColor;border-radius:99px;padding:6px 10px;color:var(--soft);white-space:nowrap}
+h1{font:700 clamp(30px,4.6vw,54px)/1.04 var(--head);letter-spacing:-.025em;margin:14px 0 10px;text-wrap:balance}
+h2{font:700 clamp(23px,2.6vw,32px)/1.12 var(--head);letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}h3{font:700 17px/1.3 var(--head);margin:18px 0 4px}
+.lead{max-width:62ch;margin:0 0 20px;color:var(--soft)}
+#watch{width:min(1400px,100% - 24px);margin-inline:auto}
+#stage{position:relative;height:min(70vh,56vw,760px);min-height:380px;border-radius:18px;overflow:hidden;background:var(--deep) url(./poster.webp) center/cover;isolation:isolate}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#gl{opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab;outline-offset:-4px}#gl:active{cursor:grabbing}#stage.ready #gl{opacity:1}#ov{pointer-events:none}
+.touring #gl{cursor:default}
+#go{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:10px;font:700 17px/1 var(--head);color:var(--acton);background:var(--act);border:0;border-radius:99px;padding:16px 22px 16px 18px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.34)}
+#go[hidden]{display:none}#go:hover{filter:brightness(1.08)}#go svg{width:18px;height:18px;fill:currentColor}
+#prog{height:4px;background:var(--line);border-radius:4px;margin:10px 4px 0;overflow:hidden}#bar{height:100%;background:var(--act);transform-origin:0 0;transform:scaleX(0)}
+.under{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:start;padding:12px 4px 0}
+#cap{margin:0;font:500 clamp(17px,1.7vw,21px)/1.4 var(--head);min-height:2.8em;text-wrap:pretty}#cap.hint{font:400 15.5px/1.5 Inter,sans-serif;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.b{font:600 14.5px/1 Inter,sans-serif;min-height:44px;padding:0 15px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}.b:hover{background:rgba(0,0,0,.05)}.b[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--on)}.b[hidden]{display:none}.z{width:44px;padding:0;font-size:21px}
+#stop{background:var(--deep);border-color:var(--deep);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:8px 28px;padding:10px 4px 0}.set{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:0;padding:0;margin:0;min-width:0}.set b{font:600 14px/1 Inter,sans-serif;color:var(--soft);margin-right:2px}
+.touring .row{opacity:.55}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+section{padding:46px 0 0}
+#stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}#stops button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;font:600 16.5px/1.2 var(--head);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-height:58px;cursor:pointer}#stops button:hover{border-color:var(--ink)}#stops span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--on);font-size:15px}#stops [aria-current=step]{border-color:var(--act);box-shadow:inset 0 0 0 1.5px var(--act)}#stops [aria-current=step] span{background:var(--act)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 48px}.two p,.two ul{margin:0 0 12px}.two ul{padding-left:1.1em}li{margin:4px 0}
+details{border-top:1.5px solid var(--line);padding:16px 0}details:last-of-type{border-bottom:1.5px solid var(--line)}summary{font:600 17px/1.3 var(--head);cursor:pointer}details p,details li{max-width:70ch}
+a{color:var(--second);text-underline-offset:3px}.fine{font-size:14.5px;color:var(--soft);max-width:75ch}
+footer{margin-top:52px;background:var(--deep);color:var(--on);padding:30px 0}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px}footer b{font:700 18px/1.2 var(--head)}footer b i{font-style:normal;color:var(--mark)}
+@media(max-width:760px){#stage{height:min(112vw,62vh);min-height:340px;border-radius:14px}.under{grid-template-columns:1fr}.btns{justify-content:flex-start}#cap{min-height:4.2em}#cap.hint{min-height:0}.touring .row{display:none}#go{left:12px;bottom:12px}section{padding-top:38px}}
+@media(prefers-reduced-motion:reduce){#gl{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<link rel="modulepreload" href="./tour.js"><link rel="modulepreload" href="./lib/three.module.min.js">
+</head>
+<body>
+<div class="w"><header><span class="brand">DuetRight</span><a class="draft" href="https://www.duetright.com/explore-west-seattle#water-taxi" target="_top">Explore West Seattle</a></header>
+<h1>Cross the bay on the Water Taxi.</h1>
+<p class="lead">The passenger boat between West Seattle and downtown, its floating dock and the bay, built from laser measurements. Take the narrated tour, or look around on your own.</p></div>
+<main>
+<div id="watch">
+<div id="stage"><canvas id="gl" tabindex="0" role="img" aria-label="3D model of the West Seattle Water Taxi at its dock in Seacrest Park, with downtown Seattle across the bay. Arrow keys turn the view, plus and minus zoom."></canvas><canvas id="ov" aria-hidden="true"></canvas>
+<button id="go" type="button" disabled hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.2v15.6L17.4 10z"/></svg>Start the tour</button></div>
+<div id="prog" aria-hidden="true"><div id="bar"></div></div>
+<div class="under"><p id="cap" class="hint" aria-live="polite">Loading the 3D model.</p>
+<div class="btns"><button class="b" id="pause" type="button" hidden>Pause</button><button class="b" id="stop" type="button" hidden>Leave the tour</button><button class="b z" id="out" type="button" aria-label="Zoom out">−</button><button class="b z" id="in" type="button" aria-label="Zoom in">+</button></div></div>
+<div class="row"><div class="set" role="group" aria-label="Place"><b>Go to</b><button class="b" type="button" data-view="dock" aria-pressed="true">The dock</button><button class="b" type="button" data-view="boat" aria-pressed="false">The boat</button><button class="b" type="button" data-view="under" aria-pressed="false">Under the boat</button><button class="b" type="button" data-view="bay" aria-pressed="false">Out on the bay</button><button class="b" type="button" data-view="city" aria-pressed="false">Downtown</button><button class="b" type="button" data-view="pier" aria-pressed="false">Pier 50</button></div>
+<div class="set" role="group" aria-label="Light"><b>Light</b><button class="b" type="button" data-hour="13.5" aria-pressed="false">Day</button><button class="b" type="button" data-hour="17.4" aria-pressed="true">Late day</button><button class="b" type="button" data-hour="20.4" aria-pressed="false">Sunset</button><button class="b" type="button" data-hour="21.5" aria-pressed="false">Night</button></div></div>
+</div>
+<div class="w">
+<section><h2>Start at any stop.</h2><ol id="stops"></ol></section>
+<section><h2>Before you go.</h2><div class="two"><div><p>The boat leaves from Seacrest Park in West Seattle and lands at Pier 50, at the foot of Yesler Way. King County gives the ride as 10 to 15 minutes. Bikes and pets are welcome, and free shuttles meet the boat on the West Seattle side.</p></div><div><p>Sailing times and fares change with the season, so they are not on this page. <a href="https://kingcounty.gov/en/dept/metro/travel-options/water-taxi/west-seattle" rel="noopener" target="_blank">See today’s sailing times at King County</a>.</p></div></div></section>
+<section><h2>What is measured and what is drawn.</h2><div class="two"><div><h3>Measured</h3><ul><li>The shore, the pier, the floats and the ramp at Seacrest: a public laser survey by plane.</li><li>The heights of the hills and of the downtown buildings.</li><li>The boat’s length, width, draft, seats and bike spaces: published numbers.</li><li>The distance from dock to dock, 2.07 miles in a straight line, and the 58 miles to Mount Rainier: worked out from map positions.</li></ul></div><div><h3>Drawn</h3><ul><li>The boat’s details, after photographs. The seats and rooms inside are a guess.</li><li>Building fronts, roofs, colors, trees and lit windows. The pier sheds and Colman Dock have the right place and height, with made-up fronts. The Space Needle and the Great Wheel have the right place and height, with simple shapes.</li><li>People, the dog, bikes, other boats, the waves, and the path the boat takes as it backs out.</li><li>The steamer of 1888. No picture of her was used. She is an idea of a ferry from that time, not a portrait.</li><li>The shuttle’s line on the map shows where it goes, not its streets.</li></ul></div></div></section>
+<section><h2>The words and the sources.</h2>
+<details><summary>Read the whole tour</summary><h3>1. Measured by laser</h3><p>This is the West Seattle Water Taxi, at its dock in Seacrest Park. A survey plane flew over this shore, and measured it with a laser. Every dot is one real measurement. And by luck, a boat was in its berth that day.</p><h3>2. The boat</h3><p>Meet the Doc Maynard. It was built up in Bellingham, and it started on this run in 2016. It is one hundred and five feet long. And it is thirty-three feet wide. Now look underneath. It is a catamaran, two slim hulls with air in between. The whole boat needs less than four feet of water.</p><h3>3. Room aboard</h3><p>There is room for two hundred and seventy-eight people. Twenty-eight of those seats are out in the open air, up top at the back. Down at the stern, there is a rack for twenty-six bikes. Pets are welcome aboard, too.</p><h3>4. The tide</h3><p>Now watch the dock. It floats. On an average day, the tide here moves the water up and down by about eleven feet. The dock and the boat ride along with it. And this ramp swings on its hinge, to keep up. The fishing pier next door stands still, on its piles.</p><h3>5. The crossing</h3><p>Time to go. The boat backs out, and turns toward the city. It is about two miles to the other side. Out here, it cruises at twenty-eight knots. That is about thirty-two miles an hour. The ride takes ten to fifteen minutes.</p><h3>6. The skyline</h3><p>And this is what you ride toward. Columbia Center is the tallest, at nine hundred and thirty-seven feet. Smith Tower, with the pointed roof, opened in 1914. To the north stands the Space Needle, six hundred and five feet high. Down on the waterfront, the Great Wheel turns. And on a clear day, Mount Rainier shows in the south, almost sixty miles away.</p><h3>7. Since 1888</h3><p>A ferry first ran here in the last days of 1888. She was a steamer called City of Seattle, the first ferry on Puget Sound. She often made the trip in under eight minutes. The Water Taxi came along in 1997, just for the warm months. Since 2010, it runs all year.</p><h3>8. Downtown and back</h3><p>The boat lands at Pier 50, at the foot of Yesler Way. Come back near sunset, and sit outside, up top. On the West Seattle side, a free shuttle runs from the dock up to the Junction. Just look up today’s sailing times before you go.</p></details>
+<details><summary>Sources and credits</summary><ul>
+<li>Boat: <a href="https://www.allamericanmarine.com/?p=4472" rel="noopener" target="_blank">All American Marine</a>, the builder, and <a href="https://en.wikipedia.org/wiki/MV_Doc_Maynard" rel="noopener" target="_blank">MV Doc Maynard</a> on Wikipedia.</li>
+<li>History: <a href="https://en.wikipedia.org/wiki/King_County_Water_Taxi" rel="noopener" target="_blank">King County Water Taxi</a> and <a href="https://en.wikipedia.org/wiki/USS_Magdalena" rel="noopener" target="_blank">the ferry City of Seattle</a>, both on Wikipedia.</li>
+<li>Tide: NOAA station 9447130, Seattle. Average of the higher high tides against the lower low tides, 11.4 feet.</li>
+<li>Laser survey and ground: USGS 3D Elevation Program, public domain. Far hills: Terrain Tiles on AWS.</li>
+<li>Buildings and streets: Overture Maps Foundation and © OpenStreetMap contributors, ODbL.</li>
+<li>People and dog: Microsoft Rocketbox, MIT License (<a href="./LICENSE-rocketbox.md">license</a>). 3D engine: three.js, MIT License.</li>
+<li>Skies: photographs from Poly Haven, CC0. They are real skies, not Seattle’s. Scanned wood, metal, brick, grass and stone: Poly Haven and ambientCG, CC0.</li></ul></details>
+<p class="fine">This page is made by DuetRight and is not affiliated with King County.</p></section>
+</div></main>
+<footer><div class="w"><b>DuetRight</b><span>Explore West Seattle</span></div></footer>
+<script type="module" src="./tour.js"></script>
+</body></html>

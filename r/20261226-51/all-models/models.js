@@ -95,7 +95,7 @@ window.MODELS=[
   "name": "Drive the mini excavator",
   "topic": "Machines and tools",
   "sub": "Kubota U17",
-  "what": "Our Kubota U17 with the control kit we designed for it. Drive it, dig a trench and take it apart. The kit is a design and has not been tried on the real machine.",
+  "what": "Our Kubota U17 with the control kit we designed for it. Drive it, dig a trench, take it apart and see the lever sizes we found, with the estimates marked. The kit is a design and has not been tried on the real machine.",
   "file": null,
   "links": [
    [
@@ -4203,6 +4203,96 @@ window.MODELS=[
    ]
   ],
   "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/junction/"
+ },
+ {
+  "slug": "ws-alki-point-lighthouse",
+  "name": "Alki Point Lighthouse",
+  "topic": "West Seattle",
+  "sub": "Built in 1913, opened up",
+  "what": "The small lighthouse at the tip of West Seattle. Lift the roof, look inside the tower, see the 1913 lens and hear the fog horns, by day or at night, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#alki-point-lighthouse"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-1/west-seattle/alki-point-lighthouse/"
+ },
+ {
+  "slug": "ws-water-taxi",
+  "name": "West Seattle Water Taxi",
+  "topic": "West Seattle",
+  "sub": "The whole ride, dock to dock",
+  "what": "The passenger boat between West Seattle and downtown. Watch the dock rise with the tide, look under the boat, cross the bay and meet the ferry of 1888, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#water-taxi"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-1/west-seattle/water-taxi/"
+ },
+ {
+  "slug": "ws-west-seattle-bridge",
+  "name": "The West Seattle Bridge",
+  "topic": "West Seattle",
+  "sub": "Built, hurt and healed",
+  "what": "The bridge that brings West Seattle home. See the night a freighter hit the old one, how the high span was built, the cracks of 2020 and the repair, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#west-seattle-bridge"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-1/west-seattle/west-seattle-bridge/"
+ },
+ {
+  "slug": "ws-jack-block-park",
+  "name": "Jack Block Park",
+  "topic": "West Seattle",
+  "sub": "A park in the corner of the port",
+  "what": "Fifteen acres with giant port cranes on one side and downtown on the other. See how the beach got its sand, watch a crane lift a container and wait for the city lights, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#jack-block-park"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-4/west-seattle/jack-block-park/"
+ },
+ {
+  "slug": "ws-schmitz-preserve",
+  "name": "Schmitz Preserve Park",
+  "topic": "West Seattle",
+  "sub": "An old-growth forest, tree by tree",
+  "what": "The old forest in the middle of West Seattle, built from a laser survey. Fly over it, stand under a tree of about 210 feet, count the rings back to 1908 and hear the woodpecker, with a narrated tour.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#schmitz-preserve"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261227-5/west-seattle/schmitz-preserve/"
+ },
+ {
+  "slug": "ws-light-rail-station",
+  "name": "Planned light rail station",
+  "topic": "West Seattle",
+  "sub": "The station planned at the Alaska Junction",
+  "what": "Sound Transit plans an underground station two blocks east of the Junction. See the corner today, watch the plan rise, cut the street open and ride down to the platform, with a narrated tour. It shows a plan; nothing of it is built.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#light-rail-station"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261228-1/west-seattle/light-rail-station/"
  },
  {
   "slug": "add-ws-close",
