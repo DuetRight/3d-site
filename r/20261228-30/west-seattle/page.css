@@ -1,0 +1,205 @@
+/* duetright.com/explore-west-seattle. Everything sits under .ews; header, footer and buttons come from the site's own css.
+   Row layout (2026-12-28). Every place is still a plain <section class="ews-lm">, written by whoever adds it.
+   With scripts on (html.ews-rows) each place shows as one row of the same size beside the painted map, under the
+   heading of its area (a <section class="ews-group">), and a row opens in place. With scripts off the places show in
+   full, one under the other, with the page's own index of places above them, as they did before. */
+.ews{padding-top:26px}
+.ews .crumbs{font-size:14px;margin:0 0 14px;color:var(--muted)}
+.ews .crumbs a{display:inline-block;padding:8px 0}
+.ews h1{font-size:clamp(38px,4.5vw,58px);line-height:1.05;margin:6px 0 .26em}
+.ews h1 .accent{white-space:nowrap}
+.ews .eyebrow{margin-bottom:0}
+.ews h2{text-wrap:balance}
+.ews .section{padding:clamp(40px,5.4vw,72px) 0}
+
+/* ---------- the top: our words on the left, the painted map on the right, the list of places under them ---------- */
+.ews-x{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,38vw,360px);grid-template-areas:"head map" "list list";column-gap:clamp(22px,4vw,40px);align-items:start;padding-bottom:clamp(8px,1.6vw,20px)}
+.ews-x-head{grid-area:head}
+.ews-x-head .lede{margin:0;max-width:33em;font-size:clamp(17px,1.4vw,19.5px);line-height:1.5}
+.ews-x-key{display:none}                                  /* words about the pins: only once the pins are there */
+.ews-pinned .ews-x-key{display:inline}
+.ews-x-map{grid-area:map;margin:0 0 clamp(22px,3.4vw,30px)}
+.ews-x-list{grid-area:list;min-width:0}
+/* wide screens, rows on: the list runs down beside the map, and the map stays in view */
+@media(min-width:1000px){
+  .ews-rows .ews-x{grid-template-columns:minmax(0,1fr) clamp(320px,36vw,460px);grid-template-areas:"head map" "list map";column-gap:clamp(28px,4.4vw,60px)}
+  .ews-rows .ews-x-head{padding-bottom:22px}
+  .ews-rows .ews-x-map{position:sticky;top:calc(var(--nav-h) + 20px);margin-bottom:0}
+  .ews-rows .ews-map-box{width:min(100%,calc((100vh - var(--nav-h) - 112px)*.7733));width:min(100%,calc((100svh - var(--nav-h) - 112px)*.7733))}
+}
+
+/* ---------- the painted map and its pins ---------- */
+.ews-map-box{position:relative;width:100%;min-width:min(100%,240px);aspect-ratio:580/750;margin:0 auto;border-radius:var(--radius);background:#2c8591;box-shadow:var(--shadow)}
+.ews-map-box>img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none;object-fit:cover;border-radius:inherit}
+.ews-map-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ews-map-lines .u{stroke:#fff;stroke-width:3.4;stroke-linecap:round;opacity:.85}
+.ews-map-lines .l{stroke:var(--deep);stroke-width:1.4;stroke-linecap:round}
+.ews-map-lines circle{fill:var(--deep);stroke:#fff;stroke-width:1.4}
+.ews-pin{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;border-radius:50%;background:var(--gold);color:var(--ink);font:800 12.5px/26px var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:center;cursor:pointer;box-shadow:0 0 0 2px #fff,0 2px 7px rgba(15,52,56,.5);transition:transform .15s ease,background .15s,color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ews-pin::before{content:"";position:absolute;inset:-4px;border-radius:50%}                 /* a little more to touch */
+.ews-pin.is-hot{transform:scale(1.22);z-index:2;box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(212,168,83,.5),0 2px 7px rgba(15,52,56,.5)}
+.ews-pin.is-near{z-index:1;box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(212,168,83,.55),0 2px 7px rgba(15,52,56,.5)}      /* the pins of the area under the pointer */
+.ews-pin.is-on{background:var(--teal-d);color:#fff;transform:scale(1.22);z-index:3}
+.ews-pin.is-on.is-hot{box-shadow:0 0 0 2px #fff,0 0 0 6px rgba(2,89,101,.35),0 2px 7px rgba(15,52,56,.5)}
+.ews-pin.is-ping{animation:ews-ping 1s ease-out 2}
+@keyframes ews-ping{from{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(212,168,83,.95)}to{box-shadow:0 0 0 2px #fff,0 0 0 24px rgba(212,168,83,0)}}
+.ews-map-tip{position:absolute;left:0;top:0;z-index:4;width:max-content;max-width:min(230px,calc(100% - 12px));padding:6px 10px;border-radius:9px;background:var(--deep);color:#fff;font:700 13px/1.25 var(--font);text-align:center;text-wrap:balance;pointer-events:none;box-shadow:0 6px 18px rgba(15,52,56,.35)}
+.ews-x-map figcaption{margin:10px 2px 0;font-size:13.5px;line-height:1.45;color:var(--muted);text-align:center}
+
+/* ---------- a place, in full (scripts off, or a row that is open) ---------- */
+.ews-lm h2{font-size:clamp(30px,3.6vw,48px);margin:8px 0 .2em}
+.ews-lm .where{margin:0 0 6px;color:var(--muted);font-weight:600}
+.ews-lm .intro{max-width:40em;margin:0 0 20px;font-size:19px}
+.ews-x-list .ews-lm{background:none}
+.ews-x-list .ews-lm>.wrap,.ews-x-list .ews-ix>.wrap,.ews-x-list .ews-group>.wrap{width:auto;max-width:none;padding-left:0;padding-right:0}
+html:not(.ews-rows) .ews-x-list .ews-group{border-radius:var(--radius)}                 /* scripts off: the first area's band sits inside the page's width */
+html:not(.ews-rows) .ews-x-list .ews-group>.wrap{padding-left:clamp(18px,3vw,32px);padding-right:clamp(18px,3vw,32px)}
+.ews-pic{position:relative;border-radius:18px;overflow:hidden;background:#20282a;aspect-ratio:16/9;max-height:calc(100svh - 190px);width:100%}
+.ews-pic img,.ews-pic iframe{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;border:0;max-width:none}
+.ews-pic img{object-fit:cover}
+/* shown only while the 3D model loads; it is gone before the model appears */
+.ews-wait{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;background:#0f3438;color:#fff}
+.ews-wait::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(15,52,56,.94),rgba(15,52,56,.62) 45%,rgba(15,52,56,.25))}
+.ews-wait div{position:relative;z-index:2;width:min(560px,100%);padding:clamp(22px,5vw,56px)}
+.ews-wait b{display:block;font:800 clamp(24px,3vw,38px)/1.15 var(--font);letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.ews-wait p{margin:10px 0 18px;font-size:17px;line-height:1.45;color:#fff;min-height:1.45em;font-variant-numeric:tabular-nums}
+.ews-wait i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}
+.ews-wait i[hidden]{display:none}
+.ews-wait u{display:block;height:100%;width:30%;border-radius:6px;background:#D4A853;animation:ews-go 1.6s ease-in-out infinite alternate}
+.ews-wait .on u{width:100%;animation:none;transform-origin:0 0;transform:scaleX(var(--n));transition:transform .3s}
+@keyframes ews-go{to{transform:translateX(234%)}}
+@media(prefers-reduced-motion:reduce){.ews-wait u{animation:none;width:100%;opacity:.6}}
+.motion-off .ews-wait u{animation:none}
+/* the button sits under the picture, never on the model */
+.ews-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:18px}
+.ews-go .btn{font-family:inherit;cursor:pointer;min-height:56px;font-size:18px}
+.ews-go .btn svg{width:15px;height:17px;flex:none}
+.ews-go p{flex:1 1 20em;margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.ews-bar{display:none}
+/* The open model fills the window. Nothing above .ews-box may get a transform, a filter, an opacity below 1, a z-index
+   or contain: any of them would hold the model inside its row or under the site's header. */
+.ews-box.full{position:fixed;inset:0;z-index:2147480000;display:flex;flex-direction:column;background:#0f3438;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.full .ews-pic{flex:1 1 0;min-height:0;max-height:none;aspect-ratio:auto;border-radius:0}
+.full .ews-bar{display:flex;order:-1;flex:none;align-items:center;justify-content:space-between;gap:12px;padding:5px 14px 5px 18px;background:#037887;border-bottom:3px solid #D4A853;color:#fff;font:700 16px/1.2 var(--font)}
+.ews-bar button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;font:700 15px/1 var(--font);cursor:pointer;white-space:nowrap}
+.ews-bar button:hover{background:rgba(255,255,255,.14)}
+html.ews-still,html.ews-still body{overflow:hidden}
+html.ews-still .cta-bar{visibility:hidden}
+.ews-do{list-style:none;margin:clamp(26px,3.4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px clamp(18px,2.4vw,34px)}
+.ews-x-list .ews-do{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(22px,2.8vw,30px)}
+.ews-do li{border-top:3px solid var(--gold);padding-top:12px;font-size:16px;line-height:1.5}
+.ews-do b{display:block;color:var(--ink);font-size:18px;margin-bottom:3px}
+.ews-cr{margin-top:22px;border-top:1px solid var(--hair)}
+.ews-cr+.ews-cr{margin-top:0}
+.ews-cr summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--ink);min-height:44px}
+.ews-cr p{font-size:14px;line-height:1.6;margin:0 0 12px;max-width:72em;overflow-wrap:anywhere}
+/* more of a place's story, folded away under its own line (the Junction has three) */
+.ews-more[open]{padding-bottom:18px}
+.ews-more p{font-size:16px;line-height:1.55;max-width:40em;overflow-wrap:normal}
+.ews-time{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(20px,3vw,36px)}
+.ews-time .y{display:block;font:800 clamp(22px,2.1vw,28px)/1.1 var(--font);letter-spacing:-.02em;color:var(--teal);margin-bottom:6px}
+.ews-more .ews-time h4{font-size:18px;margin:0 0 4px}
+.ews-time p{margin:0}
+.ews-more .ews-note{margin:22px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:58em}
+.ews-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px clamp(20px,3vw,36px);align-items:center;margin-top:4px}
+.ews-two img{width:100%!important;height:auto;border-radius:14px;aspect-ratio:16/9;object-fit:cover}
+.ews-two p{margin:0}
+.ews-md{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,3vw,36px);margin-top:4px}
+.ews-more .ews-md h4{font-size:18px;margin:0 0 6px}
+.ews-md p{margin:0}
+.ews-more .ews-made{margin:18px 0 0}
+.ews-foot,.ews-onmap,.ews-th{display:none}
+.ews-tog{-webkit-appearance:none;appearance:none;display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:inherit;-webkit-tap-highlight-color:transparent}
+
+/* ---------- rows: every place the same size ---------- */
+.ews-rows .ews>.ews-lm,.ews-rows .ews>.ews-group{display:none}                 /* places and areas written further down the page wait for the script to bring them into the list */
+.ews-rows .ews-ix,.ews-rows .ews-x-list .ews-back{display:none}                 /* the long page's index and its "back to the list" links: here the map and the rows are the index */
+/* an area of the neighborhood: a heading over its rows */
+.ews-rows .ews-x-list .ews-group{margin:0;padding:24px 0 12px!important;background:none;color:inherit;scroll-margin-top:calc(var(--nav-h) + 6px)}
+.ews-rows .ews-x-list .ews-ix+.ews-group,.ews-rows .ews-x-list .ews-group:first-child{padding-top:2px!important}
+.ews-rows .ews-x-list .ews-group .eyebrow{display:none}
+.ews-rows .ews-x-list .ews-group h2{margin:0;color:var(--ink);font-size:clamp(20px,1.9vw,24px);line-height:1.2;letter-spacing:-.02em}
+.ews-rows .ews-x-list .ews-group p{margin:4px 0 0;max-width:46em;color:var(--muted);font-size:15px;line-height:1.45}
+.ews-rows .ews-x-list{counter-reset:ews}
+.ews-rows .ews-x-list .ews-lm{--thw:clamp(116px,31%,204px);--in:clamp(16px,2.2vw,26px);counter-increment:ews;position:relative;display:grid;grid-template-columns:var(--thw) minmax(0,1fr);align-items:center;min-height:124px;margin:0 0 10px;padding:0;border:1px solid var(--hair);border-radius:var(--radius);background:linear-gradient(90deg,var(--sand) var(--thw),#fff 0);box-shadow:0 1px 2px rgba(31,35,36,.05);scroll-margin-top:calc(var(--nav-h) + 14px);transition:border-color .15s,box-shadow .15s}
+.ews-rows .ews-x-list .ews-lm::after{content:counter(ews);position:absolute;left:8px;top:8px;z-index:1;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);font:800 12.5px/26px var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:center;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(31,35,36,.35)}   /* the same number as on the map */
+.ews-rows .ews-th{position:absolute;left:0;top:0;display:block;width:var(--thw)!important;height:100%!important;max-width:none;object-fit:cover;border-radius:calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px)}
+.ews-rows .ews-x-list .ews-lm>.wrap:first-of-type{grid-area:1/2;padding:12px 46px 12px 16px}
+.ews-rows .ews-x-list .ews-lm:not(.is-open)>.wrap:not(:first-of-type),.ews-rows .ews-x-list .ews-lm:not(.is-open) .eyebrow{display:none}
+.ews-rows .ews-x-list .ews-lm:not(.is-open) .ews-name{margin:0;font-size:clamp(17px,1.55vw,20px);line-height:1.22;letter-spacing:-.015em}
+/* So that every closed row is the same height, a row's name, its "where" line and the start of its story share four lines
+   (three on small screens, which leave the story out). The script counts the lines and sets --wl and --il for each row. */
+.ews-rows .ews-x-list .ews-lm:not(.is-open) .where{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--wl,none);line-clamp:var(--wl,none);overflow:hidden;margin:3px 0 0;font-size:14px;line-height:1.35}
+.ews-rows .ews-x-list .ews-lm:not(.is-open) .intro{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--il,2);line-clamp:var(--il,2);overflow:hidden;max-width:none;margin:6px 0 0;font-size:14.5px;line-height:1.42}
+.ews-rows .ews-x-list .ews-lm.is-bare:not(.is-open) .intro,.ews-rows .ews-x-list .ews-lm.is-short:not(.is-open) .where{display:none}
+/* the place's name is the button; its ::after spreads the press over the whole row, its ::before is the sign at the right */
+.ews-rows .ews-tog{cursor:pointer}
+.ews-rows .ews-tog::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--radius)}
+.ews-rows .ews-tog::before{content:"";position:absolute;right:15px;top:50%;width:18px;height:18px;margin-top:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 6.8l5 5 5-5' fill='none' stroke='%235b5a5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.ews-rows .ews-tog:focus-visible{outline:none}
+.ews-rows .ews-tog:focus-visible::after{outline:3px solid var(--teal-d);outline-offset:2px}
+@media(hover:hover){.ews-rows .ews-x-list .ews-lm:not(.is-open):hover{border-color:#c9d6d4;box-shadow:var(--shadow)}.ews-rows .ews-x-list .ews-lm:not(.is-open):hover .ews-name{color:var(--teal-d)}}
+.ews-rows .ews-x-list .ews-lm.is-hot:not(.is-open){border-color:var(--teal);box-shadow:0 0 0 3px rgba(3,120,135,.16),var(--shadow)}
+
+/* ---------- a row that is open ---------- */
+.ews-rows .ews-x-list .ews-lm.is-open{display:block;min-height:0;margin:4px 0 14px;padding:var(--in);background:#fff;box-shadow:var(--shadow-lg)}
+.ews-rows .ews-x-list .ews-lm.is-open::after{left:var(--in);top:var(--in)}
+.ews-rows .ews-x-list .ews-lm.is-open .ews-th{display:none}
+.ews-rows .ews-x-list .ews-lm.is-open>.wrap:first-of-type{padding:0}
+.ews-rows .ews-x-list .ews-lm.is-open .eyebrow{display:block;padding:0 48px 0 36px;line-height:26px}
+.ews-rows .ews-x-list .ews-lm.is-open .ews-name{font-size:clamp(26px,2.7vw,36px);margin:12px 0 .2em}
+.ews-rows .ews-x-list .ews-lm.is-open .intro{margin-bottom:0;font-size:17.5px}
+.ews-rows .ews-lm.is-open .ews-tog::after{inset:0 0 auto 0;height:calc(var(--in) + 40px);border-radius:var(--radius) var(--radius) 0 0}
+.ews-rows .ews-lm.is-open .ews-tog::before{right:calc(var(--in) - 5px);top:calc(var(--in) - 5px);width:36px;height:36px;margin:0;border:1.5px solid var(--hair);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 4.5l9 9m0-9l-9 9' fill='none' stroke='%231f2324' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/15px no-repeat}
+@media(hover:hover){.ews-rows .ews-lm.is-open .ews-tog:hover::before{border-color:var(--teal)}}
+.ews-rows .ews-lm.is-open .ews-tog:focus-visible{outline:3px solid var(--teal-d);outline-offset:3px;border-radius:6px}
+.ews-rows .ews-lm.is-open .ews-tog:focus-visible::after{outline:none}
+.ews-rows .ews-x-list .ews-lm.is-open>.ews-hold{margin-top:18px}
+.ews-rows .ews-x-list .ews-box:not(.full) .ews-pic{border-radius:14px}
+.ews-rows .ews-lm.is-open .ews-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;margin-top:6px;padding-top:8px;border-top:1px solid var(--hair)}
+.ews-foot button{-webkit-appearance:none;appearance:none;min-height:44px;margin:0;padding:10px 0;border:0;background:none;color:var(--teal);font:700 15.5px/1.25 var(--font);text-align:left;cursor:pointer}
+.ews-foot button:hover{color:var(--teal-d)}
+.ews-foot .ews-shut{color:var(--muted)}
+.ews-foot .ews-shut:hover{color:var(--ink)}
+.ews-foot .ews-on{margin-left:auto;text-align:right}
+.ews-foot .ews-on::after{content:" \2192"}
+@media(prefers-reduced-motion:no-preference){
+  html.ews-rows:not(.motion-off) .ews-lm.is-open>.wrap:not(.ews-hold),html.ews-rows:not(.motion-off) .ews-lm.is-open>.ews-foot,html.ews-rows:not(.motion-off) .ews-lm.is-open .ews-pic>img{animation:ews-in .28s ease both}
+}
+@keyframes ews-in{from{opacity:0}}
+
+/* ---------- smaller screens ---------- */
+@media(max-width:999px){
+  .ews-rows .ews-lm.is-open .ews-onmap{-webkit-appearance:none;appearance:none;display:block;min-height:40px;margin:2px 0 0;padding:8px 0;border:0;background:none;color:var(--teal);font:700 15px/1.25 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+}
+@media(max-width:860px){.ews{padding-top:8px}.ews h1{font-size:36px}.ews-x-head .lede{font-size:17px;line-height:1.45}.ews-lm .intro{font-size:17px}}
+@media(max-width:699px){
+  .ews-x{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "list"}
+  .ews-x-head{padding-bottom:18px}
+  .ews-x-map{margin-bottom:22px}
+  .ews-rows .ews-x-list .ews-lm{--in:14px;--thw:clamp(92px,31%,116px);min-height:88px}
+  .ews-rows .ews-x-list .ews-lm>.wrap:first-of-type{padding:11px 38px 11px 13px}
+  .ews-rows .ews-x-list .ews-lm:not(.is-open) .ews-name{font-size:16.5px}
+  .ews-rows .ews-x-list .ews-group{padding-top:20px!important}
+  .ews-rows .ews-x-list .ews-group p{font-size:14.5px}
+  .ews-rows .ews-x-list .ews-lm:not(.is-open) .where{font-size:13.5px}
+  .ews-rows .ews-x-list .ews-lm:not(.is-open) .intro{display:none}
+  .ews-rows .ews-tog::before{right:11px}
+  .ews-rows .ews-x-list .ews-lm.is-open .intro{font-size:17px}
+  /* the big picture runs from edge to edge of its row */
+  .ews-rows .ews-x-list .ews-lm.is-open>.ews-hold{margin:16px calc(-1*var(--in)) 0}
+  .ews-rows .ews-x-list .ews-box:not(.full) .ews-pic{border-radius:0;aspect-ratio:4/3}
+  .ews-rows .ews-x-list .ews-go{padding:0 var(--in)}
+  .ews-go .btn{width:100%}
+  .ews-two{grid-template-columns:1fr}
+  .ews-two .pic{order:-1}
+}
+@media(max-width:620px){.ews-do,.ews-x-list .ews-do,.ews-time,.ews-md{grid-template-columns:1fr}.ews-time{gap:18px}.ews-next .btn{width:100%}}
+@media(max-width:359px){.ews-rows .ews-x-list .ews-lm:not(.is-open) .ews-name{font-size:15.5px}.ews-rows .ews-x-list .ews-lm>.wrap:first-of-type{padding-left:11px;padding-right:34px}.ews-rows .ews-tog::before{right:9px}}
+
+/* ---------- the end of the page ---------- */
+.ews-next h2{font-size:clamp(27px,3vw,42px);margin:8px 0 .5em}
+.ews-next .btn-row{margin-top:20px}
+.ews-next button.btn{font-family:inherit}
+.ews-said{font-size:15px;min-height:1.5em;margin:10px 0 0}
+@media(max-height:480px){.full .ews-bar{padding:0 12px}.ews-bar button{min-height:38px}}
