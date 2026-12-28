@@ -1,0 +1,221 @@
+[
+ {
+  "key": "cat",
+  "base": "https://duetright-brick-models.netlify.app/v1/",
+  "name": "Missy the cat",
+  "line": "A gray cat with black stripes, a pink chest and orange eyes.",
+  "time": "8 h 10 min",
+  "grams": 209,
+  "pieces": 116,
+  "mm": [
+   88,
+   84,
+   125
+  ],
+  "inches": [
+   3.5,
+   3.3,
+   4.9
+  ],
+  "colors": [
+   "gray",
+   "pale pink",
+   "black",
+   "orange"
+  ],
+  "files": [
+   {
+    "kind": "3mf",
+    "file": "cat-bambu-studio.3mf",
+    "size": "1.4 MB"
+   },
+   {
+    "kind": "stl",
+    "file": "cat-stl-pieces.zip",
+    "size": "552 KB"
+   }
+  ]
+ },
+ {
+  "key": "lighthouse",
+  "name": "Alki Point Lighthouse",
+  "short": "Lighthouse",
+  "line": "Our West Seattle lighthouse, tower, fog horns and all. The biggest build here.",
+  "pieces": 160,
+  "mm": [
+   224,
+   144,
+   196
+  ],
+  "inches": [
+   8.8,
+   5.7,
+   7.7
+  ],
+  "colors": [
+   "white",
+   "red",
+   "gray-green",
+   "blue-gray",
+   "light gray",
+   "green",
+   "clear"
+  ],
+  "note": "This one is for playing on the page and has no print files.",
+  "link": [
+   "Take the 3D tour of the real one",
+   "/explore-west-seattle#alki-point-lighthouse"
+  ]
+ },
+ {
+  "key": "orca",
+  "base": "https://duetright-brick-models.netlify.app/v1/",
+  "name": "Orca",
+  "line": "A killer whale on a wave, with white eye patches and a tall fin.",
+  "time": "2 h 10 min",
+  "grams": 51,
+  "pieces": 11,
+  "mm": [
+   101,
+   67,
+   63
+  ],
+  "inches": [
+   4.0,
+   2.6,
+   2.5
+  ],
+  "colors": [
+   "teal",
+   "light blue",
+   "white",
+   "black"
+  ],
+  "files": [
+   {
+    "kind": "3mf",
+    "file": "orca-bambu-studio.3mf",
+    "size": "389 KB"
+   },
+   {
+    "kind": "stl",
+    "file": "orca-stl-pieces.zip",
+    "size": "396 KB"
+   }
+  ]
+ },
+ {
+  "key": "salmon",
+  "base": "https://duetright-brick-models.netlify.app/v1/",
+  "name": "Salmon",
+  "line": "A coho in the middle of its jump, with a tail that swings.",
+  "time": "1 h 46 min",
+  "grams": 39,
+  "pieces": 10,
+  "mm": [
+   104,
+   50,
+   65
+  ],
+  "inches": [
+   4.1,
+   2.0,
+   2.6
+  ],
+  "colors": [
+   "teal",
+   "light blue",
+   "white",
+   "pink"
+  ],
+  "files": [
+   {
+    "kind": "3mf",
+    "file": "salmon-bambu-studio.3mf",
+    "size": "428 KB"
+   },
+   {
+    "kind": "stl",
+    "file": "salmon-stl-pieces.zip",
+    "size": "717 KB"
+   }
+  ]
+ },
+ {
+  "key": "raccoon",
+  "base": "https://duetright-brick-models.netlify.app/v1/",
+  "name": "Raccoon",
+  "line": "The masked neighbor, with a striped tail in four pieces.",
+  "time": "2 h 20 min",
+  "grams": 66,
+  "pieces": 14,
+  "mm": [
+   71,
+   72,
+   77
+  ],
+  "inches": [
+   2.8,
+   2.8,
+   3.0
+  ],
+  "colors": [
+   "teal",
+   "light blue",
+   "black",
+   "gray",
+   "white"
+  ],
+  "files": [
+   {
+    "kind": "3mf",
+    "file": "raccoon-bambu-studio.3mf",
+    "size": "567 KB"
+   },
+   {
+    "kind": "stl",
+    "file": "raccoon-stl-pieces.zip",
+    "size": "622 KB"
+   }
+  ]
+ },
+ {
+  "key": "heron",
+  "base": "https://duetright-brick-models.netlify.app/v1/",
+  "name": "Great blue heron",
+  "line": "Long legs, an S for a neck, and a fish for dinner.",
+  "time": "1 h 56 min",
+  "grams": 36,
+  "pieces": 13,
+  "mm": [
+   106,
+   48,
+   115
+  ],
+  "inches": [
+   4.2,
+   1.9,
+   4.5
+  ],
+  "colors": [
+   "teal",
+   "light blue",
+   "black",
+   "gray",
+   "white",
+   "pink"
+  ],
+  "files": [
+   {
+    "kind": "3mf",
+    "file": "heron-bambu-studio.3mf",
+    "size": "308 KB"
+   },
+   {
+    "kind": "stl",
+    "file": "heron-stl-pieces.zip",
+    "size": "393 KB"
+   }
+  ]
+ }
+]
