@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>The Alaska Junction in 3D | DuetRight</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://www.duetright.com/explore-west-seattle" />
+    <meta
+      name="description"
+      content="An animated 3D model of the Alaska Junction, the main street neighborhood of West Seattle. A narrated tour in nine chapters flies over the peninsula, the laser survey, the old streetcar lines, the all-way crossing, the Sunday market and the street trees. Notes on the model open with their source, and you can fly around freely, change the season and the time of day. Also: virtual tour, digital twin, 3D map, flyover."
+    />
+    <style>
+      :root {
+        --green: #1e3329;
+        --deep: #172820;
+        --cream: #fbf3e4;
+        --clay: #c66b47;
+        --teal: #2a8c82;
+        --head: 'Space Grotesk', system-ui, sans-serif;
+        --body: 'Inter', system-ui, -apple-system, sans-serif;
+        --side: 360px;
+        --dock: 150px;
+        --pad: clamp(16px, 3vw, 44px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html {
+        background: var(--green);
+      }
+      body {
+        font: 400 16px/1.5 var(--body);
+        color: var(--green);
+        overflow-x: hidden;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #e9a07f;
+        outline-offset: 2px;
+      }
+      #track {
+        position: relative;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* the model has the whole window above the strip; only small labels lie on it */
+      #stage {
+        position: fixed;
+        inset: 0 0 var(--dock) 0;
+        overflow: hidden;
+        background: #cfd8d6;
+      }
+      #stage canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: pan-y;
+      }
+      .explore #stage canvas {
+        touch-action: none;
+        cursor: grab;
+      }
+      #notes {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      #notes svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #notes line {
+        stroke: #fff;
+        stroke-width: 1.6;
+        filter: drop-shadow(0 0 1.5px rgba(20, 34, 28, 0.8));
+      }
+      #notes circle {
+        fill: var(--clay);
+        stroke: #fff;
+        stroke-width: 2.2;
+      }
+      .note {
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: var(--cream);
+        padding: 7px 12px 8px;
+        border-radius: 9px;
+        font: 600 15px/1.2 var(--body);
+        text-align: left;
+        white-space: nowrap;
+        box-shadow:
+          0 1px 2px rgba(20, 34, 28, 0.3),
+          0 6px 18px rgba(20, 34, 28, 0.22);
+        opacity: 0;
+        will-change: transform;
+        font-variant-numeric: tabular-nums;
+      }
+      .note.on {
+        pointer-events: auto;
+      }
+      .note:hover {
+        background: #fff;
+      }
+      .note small {
+        display: block;
+        font-weight: 450;
+        font-size: 12px;
+        color: #54665c;
+        margin-top: 2px;
+      }
+      #compass {
+        position: absolute;
+        right: 14px;
+        top: calc(14px + env(safe-area-inset-top));
+        width: 46px;
+        height: 46px;
+        opacity: 0.92;
+        pointer-events: none;
+      }
+
+      /* the strip below the model: what is said, the numbers, the buttons */
+      #dock {
+        position: fixed;
+        z-index: 5;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--green);
+        color: var(--cream);
+        padding: 13px var(--pad) calc(8px + env(safe-area-inset-bottom));
+      }
+      #row {
+        display: flex;
+        gap: 28px;
+        align-items: flex-start;
+      }
+      #say {
+        flex: 1;
+        min-width: 0;
+      }
+      #top {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      #top h2 {
+        font: 600 20px/1.2 var(--head);
+        letter-spacing: -0.012em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #top span {
+        font-size: 13.5px;
+        color: #b9c4b9;
+        white-space: nowrap;
+      }
+      #cap {
+        margin-top: 5px;
+        font-size: 18.5px;
+        line-height: 1.42;
+        min-height: 2.84em;
+        color: #93a599;
+        max-width: 46em;
+        text-wrap: pretty;
+      }
+      #cap i {
+        font-style: normal;
+        transition: color 0.16s;
+      }
+      #cap i.s {
+        color: #fff;
+      }
+      #facts {
+        display: flex;
+        gap: 26px;
+        flex: none;
+        padding-top: 1px;
+      }
+      #facts b {
+        display: block;
+        font: 600 21px/1.15 var(--head);
+        letter-spacing: -0.015em;
+        font-variant-numeric: tabular-nums;
+      }
+      #facts span {
+        display: block;
+        font-size: 12.5px;
+        line-height: 1.3;
+        color: #b9c4b9;
+        margin-top: 3px;
+        max-width: 8.6em;
+      }
+      #ctl {
+        display: flex;
+        gap: 8px;
+        flex: none;
+        align-items: center;
+      }
+      .b {
+        height: 44px;
+        min-width: 44px;
+        padding: 0 13px;
+        border-radius: 22px;
+        font-weight: 550;
+        font-size: 14.5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+        box-shadow: inset 0 0 0 1.4px rgba(251, 243, 228, 0.32);
+      }
+      .b:hover {
+        background: rgba(251, 243, 228, 0.12);
+      }
+      .b[aria-pressed='true'] {
+        background: rgba(251, 243, 228, 0.16);
+        box-shadow: inset 0 0 0 1.4px rgba(251, 243, 228, 0.7);
+      }
+      .b[aria-pressed='false'] {
+        color: #b9c4b9;
+      }
+      .b:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .b svg {
+        width: 19px;
+        height: 19px;
+        fill: currentColor;
+      }
+      #play {
+        width: 54px;
+        height: 54px;
+        border-radius: 27px;
+        background: var(--clay);
+        color: #fff;
+        box-shadow: none;
+      }
+      #play:hover {
+        background: #b45d3b;
+      }
+      #ticks {
+        display: flex;
+        gap: 5px;
+        margin-top: 4px;
+      }
+      #ticks button {
+        flex: 1;
+        height: 22px;
+        min-width: 0;
+        padding: 0;
+        position: relative;
+      }
+      #ticks i {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 8px;
+        height: 5px;
+        border-radius: 3px;
+        background: rgba(251, 243, 228, 0.22);
+        overflow: hidden;
+      }
+      #ticks i::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: #e9a07f;
+        transform-origin: left;
+        transform: scaleX(var(--p, 0));
+      }
+      #detail {
+        display: none;
+        position: relative;
+        padding-right: 54px;
+        max-width: 60em;
+      }
+      .detail #detail {
+        display: block;
+      }
+      .detail #talk {
+        display: none;
+      }
+      #detail h3 {
+        font: 600 20px/1.2 var(--head);
+      }
+      #detail p {
+        font-size: 15.5px;
+        line-height: 1.45;
+        margin-top: 4px;
+        color: #e4e3d6;
+      }
+      #detail .m {
+        font-size: 13px;
+        margin-top: 5px;
+        color: #b9c4b9;
+      }
+      #detail .m b {
+        color: var(--cream);
+        font-weight: 600;
+      }
+      #detail a {
+        color: #9bd3cb;
+      }
+      #detail .b {
+        position: absolute;
+        right: 0;
+        top: 0;
+        padding: 0;
+      }
+
+      /* sitting somewhere: nothing but the view, and a small strip */
+      #seat {
+        display: none;
+        position: fixed;
+        z-index: 6;
+        left: 50%;
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        align-items: center;
+        gap: 10px 22px;
+        padding: 10px 12px 10px 20px;
+        border-radius: 18px;
+        background: rgba(30, 51, 41, 0.86);
+        color: var(--cream);
+      }
+      .seated #seat {
+        display: flex;
+      }
+      .explore.seated #side {
+        display: none;
+      }
+      .explore.seated #stage {
+        inset: 0;
+      }
+      .seated canvas {
+        cursor: grab;
+        touch-action: none;
+      }
+      .seated canvas:active {
+        cursor: grabbing;
+      }
+      #seat b {
+        display: block;
+        white-space: nowrap;
+        font: 600 18px/1.2 var(--head);
+      }
+      #seat div:first-child span {
+        font-size: 13.5px;
+        line-height: 1.35;
+        opacity: 0.86;
+      }
+      #seat div:last-child {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      #seat label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      #seat label span {
+        min-width: 66px;
+        text-align: right;
+      }
+      #seat input {
+        width: 130px;
+        height: 44px;
+        accent-color: var(--clay);
+      }
+      #su {
+        background: var(--clay);
+        color: #fff;
+        box-shadow: none;
+      }
+
+      /* beside the model: explore and about */
+      #side {
+        display: none;
+        position: fixed;
+        z-index: 6;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--side);
+        background: var(--cream);
+        padding: 26px 26px 30px;
+        overflow: auto;
+      }
+      .explore #side,
+      .about #side {
+        display: block;
+      }
+      .explore #stage {
+        inset: 0 var(--side) 0 0;
+      }
+      .about:not(.explore) #stage {
+        right: var(--side);
+      }
+      .about:not(.explore) #dock {
+        right: var(--side);
+      }
+      .explore #dock,
+      .about #dock {
+        display: none;
+      }
+      .detail #facts {
+        display: none;
+      }
+      .explore {
+        overflow: hidden;
+      }
+      .about #look,
+      body:not(.about) #about {
+        display: none;
+      }
+      #side h2 {
+        font: 600 27px/1.1 var(--head);
+        letter-spacing: -0.02em;
+      }
+      #side h3 {
+        font: 600 16px/1.3 var(--head);
+        margin: 20px 0 6px;
+      }
+      #side p,
+      #side li {
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: #33473d;
+      }
+      #side ul {
+        padding-left: 18px;
+      }
+      #side a {
+        color: #1d675f;
+      }
+      #side label {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        font-size: 14.5px;
+        margin-top: 18px;
+      }
+      #side label span {
+        font-weight: 450;
+        font-variant-numeric: tabular-nums;
+      }
+      #side input[type='range'] {
+        width: 100%;
+        accent-color: var(--clay);
+        height: 44px;
+      }
+      .seg {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 4px;
+        margin-top: 7px;
+        background: rgba(30, 51, 41, 0.08);
+        padding: 4px;
+        border-radius: 12px;
+      }
+      .seg button {
+        height: 44px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 550;
+      }
+      .seg button[aria-pressed='true'] {
+        background: var(--green);
+        color: var(--cream);
+      }
+      #side .b {
+        box-shadow: inset 0 0 0 1.4px rgba(30, 51, 41, 0.34);
+        color: var(--green);
+      }
+      #side .b:hover {
+        background: rgba(30, 51, 41, 0.07);
+      }
+      #side .b[aria-pressed='true'] {
+        background: var(--green);
+        color: var(--cream);
+      }
+      #side .b.go {
+        background: var(--clay);
+        color: #fff;
+        box-shadow: none;
+      }
+      .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      #found {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(30, 51, 41, 0.18);
+        min-height: 120px;
+      }
+      #found h3 {
+        margin-top: 0;
+      }
+
+      /* start */
+      #start {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: flex-end;
+        padding: clamp(24px, 5vw, 76px);
+        padding-bottom: calc(clamp(34px, 6vw, 84px) + env(safe-area-inset-bottom));
+        color: var(--cream);
+        background: #24382f;
+        transition: opacity 0.7s;
+      }
+      #start.off {
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transition:
+          opacity 0.7s,
+          visibility 0s 0.7s;
+      }
+      #poster {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.6s;
+      }
+      #poster.on {
+        opacity: 1;
+      }
+      #start::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(to top right, rgba(20, 34, 28, 0.88), rgba(20, 34, 28, 0.42) 46%, rgba(20, 34, 28, 0.05) 74%);
+      }
+      #start > div {
+        position: relative;
+        z-index: 2;
+      }
+      #start h1 {
+        font: 600 clamp(44px, 8vw, 112px)/0.94 var(--head);
+        letter-spacing: -0.04em;
+        max-width: 9.5em;
+        text-wrap: balance;
+      }
+      #start p {
+        margin: 20px 0 26px;
+        font-size: clamp(16px, 1.35vw, 20px);
+        max-width: 33em;
+      }
+      #start .wrap {
+        gap: 12px;
+      }
+      #start .b {
+        height: 54px;
+        padding: 0 24px;
+        font-size: 16px;
+        border-radius: 27px;
+      }
+      #go {
+        background: var(--clay);
+        box-shadow: none !important;
+      }
+      #go:hover {
+        background: #b45d3b !important;
+      }
+      #load {
+        font-size: 14px;
+        margin-top: 16px;
+        min-height: 1.4em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      @media (max-width: 1180px) {
+        #facts {
+          display: none;
+        }
+      }
+      @media (max-width: 760px) {
+        :root {
+          --side: 0px;
+        }
+        #dock {
+          padding: 10px 14px calc(6px + env(safe-area-inset-bottom));
+        }
+        #row {
+          flex-direction: column;
+          gap: 6px;
+        }
+        #say {
+          width: 100%;
+        }
+        #top h2 {
+          font-size: 17px;
+          white-space: normal;
+        }
+        body:not(.hold) #top h2 + * {
+          display: none;
+        }
+        #cap {
+          font-size: 16px;
+          line-height: 1.38;
+          min-height: 4.14em;
+          margin-top: 3px;
+        }
+        #ctl {
+          width: 100%;
+          justify-content: space-between;
+          gap: 4px;
+        }
+        #ctl .b:not(#play) {
+          padding: 0 9px;
+          font-size: 13.5px;
+          box-shadow: none;
+        }
+        #ctl .b[aria-pressed='true'] {
+          background: none;
+        }
+        /* upright phones: the two ways into the place get a line of their own */
+        @media (min-height: 521px) {
+          #ctl {
+            flex-wrap: wrap;
+            row-gap: 6px;
+            margin-bottom: 8px;
+          }
+          #ctl .b#be,
+          #ctl .b#bt {
+            order: 1;
+            flex: 1 1 40%;
+            box-shadow: inset 0 0 0 1.4px rgba(251, 243, 228, 0.32);
+          }
+        }
+        @media (max-width: 379px) {
+          #ctl .b:not(#play) {
+            padding: 0 4px;
+            font-size: 13px;
+          }
+        }
+        #play {
+          width: 50px;
+          height: 50px;
+        }
+        #ticks {
+          gap: 3px;
+          margin-top: 0;
+        }
+        .note {
+          font-size: 13px;
+          padding: 5px 9px 6px;
+        }
+        .note small {
+          display: none;
+        }
+        #compass {
+          width: 38px;
+          height: 38px;
+          right: 10px;
+          top: calc(10px + env(safe-area-inset-top));
+        }
+        #detail p {
+          font-size: 14.5px;
+        }
+        #side {
+          top: auto;
+          left: 0;
+          width: auto;
+          max-height: 52vh;
+          padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+          border-radius: 16px 16px 0 0;
+        }
+        .explore #stage {
+          inset: 0 0 var(--dock) 0;
+        }
+        #seat {
+          flex-wrap: wrap;
+          width: calc(100vw - 20px);
+          padding: 10px 14px;
+          bottom: calc(10px + env(safe-area-inset-bottom));
+          justify-content: space-between;
+        }
+        #seat div:first-child span {
+          display: none;
+        }
+        #seat input {
+          width: 110px;
+        }
+        .about:not(.explore) #side {
+          max-height: 76vh;
+        }
+        #side h2 {
+          font-size: 21px;
+        }
+        #side label {
+          margin-top: 8px;
+        }
+        #side .hint {
+          display: none;
+        }
+        #found {
+          min-height: 0;
+          margin-top: 12px;
+          padding-top: 10px;
+        }
+        #found:empty {
+          display: none;
+        }
+        .wrap {
+          margin-top: 10px;
+        }
+      }
+      @media (max-height: 520px) and (min-width: 560px) {
+        #cap {
+          font-size: 14.5px;
+          min-height: 1.42em;
+          margin-top: 0;
+          max-width: none;
+        }
+        #top h2 {
+          font-size: 16px;
+        }
+        #dock {
+          padding-top: 7px;
+        }
+        #row {
+          flex-direction: column;
+          gap: 4px;
+        }
+        #say,
+        #ctl {
+          width: 100%;
+        }
+        #ctl .b {
+          height: 40px;
+        }
+        #ctl .b#play {
+          width: 44px;
+          height: 44px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      .film #ctl,
+      .film #compass,
+      .film #start,
+      .film #ticks button {
+        display: none;
+      }
+      .film #ticks {
+        height: 6px;
+      }
+      .film #dock {
+        padding-bottom: 14px;
+      }
+      .film #cap {
+        font-size: 23px;
+        max-width: 40em;
+      }
+      .film #top h2 {
+        font-size: 24px;
+      }
+      .film #top span {
+        font-size: 15px;
+      }
+      .film #facts b {
+        font-size: 25px;
+      }
+      .film #facts span {
+        font-size: 14px;
+      }
+      .film .note {
+        font-size: 18px;
+        padding: 9px 14px 10px;
+      }
+      .film .note small {
+        font-size: 14px;
+      }
+      /* DuetRight's look: teal, gold, Inter, as on duetright.com. The buttons never lie on the model. */
+      :root {
+        --green: #0f3438;
+        --deep: #0f3438;
+        --cream: #fffdfa;
+        --clay: #d4a853;
+        --teal: #037887;
+        --head: 'Inter', system-ui, sans-serif;
+      }
+      #top h2, #facts b, #detail h3, #seat b, #side h2, #side h3, #start h1 { font-weight: 700; }
+      #start h1 { font-weight: 700; letter-spacing: -0.035em; font-size: clamp(40px, 7vw, 96px); }
+      #play, #su, #go, #side .b.go { color: #1f2324 !important; font-weight: 700; }
+      #play:hover, #su:hover, #go:hover, #side .b.go:hover { background: #dfb766 !important; }
+      button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #d4a853; }
+      #ticks i::after { background: #d4a853; }
+      #cap { color: #a9bfc0; }
+      #top span, #facts span, #detail .m, .b[aria-pressed='false'] { color: #bccfce; }
+      .in #start .site { display: none; }
+      #start .site { margin: 0 0 14px; }
+      #start .site a { color: #fff; font-weight: 600; }
+      #start { background: #0f3438; }
+      #start::before { background: linear-gradient(to top right, rgba(15, 52, 56, 0.92), rgba(15, 52, 56, 0.5) 46%, rgba(15, 52, 56, 0.05) 74%); }
+      #seat { left: 0; right: 0; bottom: 0; transform: none; width: auto; max-width: none; border-radius: 0; background: var(--green); justify-content: space-between; padding: 10px clamp(14px, 3vw, 44px) calc(10px + env(safe-area-inset-bottom)); }
+      .explore.seated #stage { inset: 0 0 var(--dock) 0; }
+      @media (max-width: 760px) { #seat { width: auto; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); } }
+    </style>
+    <script>if (self !== top) document.documentElement.classList.add("in")</script>
+    <script>
+      // The files of the first view are asked for before the page's own script has even arrived, those of the streets as soon as the line is free. world.js (getBin) takes them from here
+      window.early = (() => {
+        const q = new URLSearchParams(location.search),
+          lite = q.has('lite') || (matchMedia('(pointer: coarse)').matches && !q.has('film')),
+          M = new Map(),
+          ask = L => {
+            for (const n of L) {
+              const u = '../../../20261226-9/west-seattle/alaska-junction/data/' + n.replace('*', lite ? 'light' : 'full');
+              if (!M.has(u)) M.set(u, fetch(u).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)); // null: world.js tries again itself
+            }
+          },
+          strips = n => Array.from({ length: lite ? 4 : 6 }, (_, i) => `*/photo${n}${i + 1}.webp`);
+        ask(['grotesk.woff2', 'inter.woff2', 'narration.json', 'extras.json']);
+        ask(['street.json', 'street.bin', 'scene.json', 'buildings.json', 'scene.bin', 'region.bin', 'photoland.webp', 'photosea.webp', 'photonight.webp'].map(n => '*/' + n));
+        ask(['ground_core.jpg', 'ground_box.jpg', 'ground_mid.jpg', 'ground_wide.jpg'].map(n => '*/' + n));
+        return {
+          take(u) {
+            const p = M.get(u);
+            M.delete(u);
+            return p;
+          },
+          rest() {
+            ask(['*/people.bin', ...strips('folk'), ...strips('mask'), ...strips('fold'), '*/cars.bin', '*/buildings.bin', '*/photoleaf.webp', '*/photo1.webp', '*/photo2.webp', 'say1.mp3']);
+          },
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="c" aria-label="A moving 3D model of the Alaska Junction in West Seattle"></canvas>
+      <div id="notes"><svg aria-hidden="true"></svg></div>
+      <svg id="compass" viewBox="-24 -24 48 48" aria-hidden="true">
+        <circle r="22" fill="#FFFDFA" stroke="#0f3438" stroke-opacity=".25" />
+        <g id="needle">
+          <path d="M0-12 4.6 6 0 3.2-4.6 6z" fill="#037887" />
+          <text y="-13.2" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f3438" font-family="Inter, sans-serif">N</text>
+        </g>
+      </svg>
+    </main>
+    <div id="track"></div>
+    <section id="dock">
+      <div id="row">
+        <div id="say">
+          <div id="talk">
+            <div id="top">
+              <h2></h2>
+              <span></span>
+            </div>
+            <p id="cap" aria-hidden="true"></p>
+          </div>
+          <div id="detail">
+            <h3></h3>
+            <p></p>
+            <div class="m"></div>
+            <button class="b" id="shut" aria-label="Close this note">&times;</button>
+          </div>
+        </div>
+        <div id="facts"></div>
+        <div id="ctl">
+          <button class="b" id="prev" aria-label="Previous chapter">
+            <svg viewBox="0 0 24 24"><path d="M6 5h2.6v14H6zM19 5v14l-9.5-7z" /></svg>
+          </button>
+          <button class="b" id="play" aria-label="Play the tour"></button>
+          <button class="b" id="next" aria-label="Next chapter">
+            <svg viewBox="0 0 24 24"><path d="M15.4 5H18v14h-2.6zM5 5l9.5 7L5 19z" /></svg>
+          </button>
+          <button class="b" id="bn" aria-pressed="true">Notes</button>
+          <button class="b" id="bs" aria-pressed="true">Sound</button>
+          <button class="b" id="be">Explore</button>
+          <button class="b" id="bt">Take a seat</button>
+          <button class="b" id="ba">About</button>
+        </div>
+      </div>
+      <div id="ticks"></div>
+      <div id="live" aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+    </section>
+    <aside id="side">
+      <div id="look">
+        <h2>Look around.</h2>
+        <p class="hint" style="margin-top: 8px">
+          Drag to move, right-drag or two fingers to turn. Zoom with the wheel, a pinch or the buttons. Click a building to see what we know about it.
+        </p>
+        <div class="wrap">
+          <button class="b go" id="bk">Back to the tour</button><button class="b" id="zi" aria-label="Zoom in">+</button
+          ><button class="b" id="zo" aria-label="Zoom out">&minus;</button>
+        </div>
+        <label>Take a seat</label>
+        <div class="wrap" id="st" style="margin-top: 8px"></div>
+        <label for="hr">Time of day <span id="hv"></span></label><input id="hr" type="range" min="5" max="23" step="0.05" /> <label>Season</label>
+        <div class="seg" id="ss"><button>Spring</button><button>Summer</button><button>Fall</button><button>Winter</button></div>
+        <label>Show</label>
+        <div class="seg" id="sm"><button>As drawn</button><button>Heights</button><button>Survey</button></div>
+        <div class="wrap">
+          <button class="b" id="mk" aria-pressed="false">Sunday market</button><button class="b" id="tf" aria-pressed="true">Traffic</button
+          ><button class="b" id="ra" aria-pressed="false">Rain</button>
+        </div>
+        <div id="found"></div>
+      </div>
+      <div id="about"></div>
+    </aside>
+    <div id="seat">
+      <div><b id="sn"></b><span>Drag to look around. Wheel or pinch to zoom in close.</span></div>
+      <label><span id="sv"></span><input id="sh" type="range" min="5" max="23" step="0.05" aria-label="Time of day" /></label>
+      <div>
+        <button class="b" id="szi" aria-label="Zoom in">+</button><button class="b" id="szo" aria-label="Zoom out">&minus;</button
+        ><button class="b" id="sp" aria-label="Seat before">
+          <svg viewBox="0 0 24 24"><path d="M15.5 5 8 12l7.5 7" fill="none" stroke="currentColor" stroke-width="2.4" /></svg></button
+        ><button class="b" id="sx" aria-label="Next seat"><svg viewBox="0 0 24 24"><path d="M8.5 5 16 12l-7.5 7" fill="none" stroke="currentColor" stroke-width="2.4" /></svg></button>
+        <button class="b" id="sr" aria-pressed="false">Rain</button><button class="b" id="su">Stand up</button>
+      </div>
+    </div>
+    <div id="start">
+      <img id="poster" alt="" src="../../../20261226-9/west-seattle/alaska-junction/data/poster.jpg" fetchpriority="high" />
+      <div>
+        <h1>The Alaska Junction.</h1>
+        <p>A moving model of our neighborhood, built from public survey data. Nine short chapters, about three minutes, with sound.</p>
+        <p class="site"><a href="https://www.duetright.com/explore-west-seattle" target="_top">Back to Explore West Seattle</a></p>
+        <div class="wrap"><button class="b" id="go" disabled>Play the tour</button><button class="b" id="sc" disabled>Scroll it yourself</button></div>
+        <div id="load">Loading</div>
+      </div>
+    </div>
+    <script>
+// Inside the website page: tells the page how far the model has loaded, so the page can show it.
+if (self !== top) {
+  const t = document.querySelector('#load'), go = document.querySelector('#go'), say = (ews, pct) => parent.postMessage({ ews, pct }, '*');
+  let over = false;
+  const look = () => {
+    if (over) return;
+    if (!go.disabled) { over = true; requestAnimationFrame(() => requestAnimationFrame(() => say('ready'))); }
+    else if (/could not load/.test(t.textContent)) { over = true; say('error'); }
+    else say('loading', parseInt(t.textContent.slice(8)) || 0);
+  };
+  const o = new MutationObserver(look);
+  o.observe(t, { childList: true, characterData: true, subtree: true });
+  o.observe(go, { attributes: true });
+  addEventListener('error', e => { if (!over && e.error) { over = true; say('error'); } });
+  look();
+  // Escape closes the model when nothing inside it is open
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !/\b(about|detail|seated|explore)\b/.test(document.body.className)) say('close'); }, true);
+}
+</script>
+    <script src="app.js"></script>
+  </body>
+</html>

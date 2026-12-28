@@ -4198,11 +4198,11 @@ window.MODELS=[
   "file": null,
   "links": [
    [
-    "Explore it in 3D",
+    "See the page",
     "https://www.duetright.com/explore-west-seattle"
    ]
   ],
-  "page": "/explore-west-seattle"
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/junction/"
  },
  {
   "slug": "ws-alki-point-lighthouse",
@@ -4304,13 +4304,15 @@ window.MODELS=[
   "links": []
  },
  {
-  "slug": "add-ws-junction-4",
-  "name": "The Alaska Junction, earlier version",
-  "topic": "West Seattle",
-  "sub": "A measured city model",
-  "what": "Our earlier model of the Junction, with a narrated tour. The newer one took its place. Its own page is not on our website yet.",
+  "slug": "animals-and-aging-tree",
+  "name": "Animals and aging, the 3D tree",
+  "topic": "Narrated tours",
+  "sub": "All 40 tours and 9 small models on one tree",
+  "what": "A tree of models about animals and aging. Pick a branch to fly to it, then pick a picture to start its narrated tour or turn the model. For learning, not medical advice.",
   "file": null,
-  "links": []
+  "links": [],
+  "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/tree/?in=hub",
+  "note": "For learning, not medical advice"
  },
  {
   "slug": "add-o-01-hallmark-1-genomic-instability",
