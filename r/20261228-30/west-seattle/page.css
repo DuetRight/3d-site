@@ -164,7 +164,7 @@ html.ews-still .cta-bar{visibility:hidden}
 .ews-foot .ews-on{margin-left:auto;text-align:right}
 .ews-foot .ews-on::after{content:" \2192"}
 @media(prefers-reduced-motion:no-preference){
-  html:not(.motion-off) .ews-rows .ews-lm.is-open>.wrap:not(.ews-hold),html:not(.motion-off) .ews-rows .ews-lm.is-open>.ews-foot,html:not(.motion-off) .ews-rows .ews-lm.is-open .ews-pic>img{animation:ews-in .28s ease both}
+  html.ews-rows:not(.motion-off) .ews-lm.is-open>.wrap:not(.ews-hold),html.ews-rows:not(.motion-off) .ews-lm.is-open>.ews-foot,html.ews-rows:not(.motion-off) .ews-lm.is-open .ews-pic>img{animation:ews-in .28s ease both}
 }
 @keyframes ews-in{from{opacity:0}}
 
