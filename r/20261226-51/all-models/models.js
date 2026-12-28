@@ -4280,6 +4280,21 @@ window.MODELS=[
   "page": "https://duetright.github.io/3d-site/r/20261227-5/west-seattle/schmitz-preserve/"
  },
  {
+  "slug": "ws-light-rail-station",
+  "name": "Planned light rail station",
+  "topic": "West Seattle",
+  "sub": "The station planned at the Alaska Junction",
+  "what": "Sound Transit plans an underground station two blocks east of the Junction. See the corner today, watch the plan rise, cut the street open and ride down to the platform, with a narrated tour. It shows a plan; nothing of it is built.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#light-rail-station"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261228-1/west-seattle/light-rail-station/"
+ },
+ {
   "slug": "add-ws-close",
   "name": "West Seattle up close",
   "topic": "West Seattle",
