@@ -1,0 +1,398 @@
+{
+"dur": 247.7,
+"ch": [
+{
+"id": "spark",
+"title": "One spark",
+"year": "1,000,000 years ago",
+"start": 3.2,
+"end": 19.12,
+"ph": [
+[
+3.28,
+"Keep your eye on this spark."
+],
+[
+6.24,
+"Our ancestors were using fire about a million years ago."
+],
+[
+10.12,
+"It gave them warmth, and light, and a place to sit together."
+],
+[
+15.04,
+"One small light… passed from hand to hand… through the night."
+]
+]
+},
+{
+"id": "words",
+"title": "Words that last",
+"year": "3200 BC",
+"start": 20.52,
+"end": 44.1,
+"ph": [
+[
+20.6,
+"For most of our story, an idea could travel only as far as a voice."
+],
+[
+25.62,
+"Then, about 5,000 years ago, we pressed words into clay,"
+],
+[
+29.86,
+"and ideas began to outlive us."
+],
+[
+33.72,
+"Around 1455, movable type set them flying,"
+],
+[
+37.56,
+"page after page."
+],
+[
+39.58,
+"And each time we found a better way to share what we know, the next leap came sooner."
+]
+]
+},
+{
+"id": "switch",
+"title": "A new home",
+"year": "1947",
+"start": 45.5,
+"end": 68.7,
+"ph": [
+[
+45.58,
+"In 1947, the spark found a new home:"
+],
+[
+49.18,
+"a tiny switch, called the transistor."
+],
+[
+52.38,
+"Three years later, Alan Turing asked a question."
+],
+[
+55.93,
+"Can machines think?"
+],
+[
+58.68,
+"In 1971, one chip held 2,300 of those switches."
+],
+[
+64.63,
+"Today, one processor holds 336 billion."
+]
+]
+},
+{
+"id": "learn",
+"title": "Learning",
+"year": "2017",
+"start": 70.1,
+"end": 91.58,
+"ph": [
+[
+70.3,
+"And then, instead of writing every rule by hand,"
+],
+[
+73.62,
+"we let machines learn from examples."
+],
+[
+76.42,
+"In 2017, a design called the transformer let them weigh every word against every other word."
+],
+[
+83.97,
+"In late 2022, ChatGPT opened to the public."
+],
+[
+88.06,
+"And for millions of us, the machine began to answer back."
+]
+]
+},
+{
+"id": "hope",
+"title": "The hopeful part",
+"year": "2026",
+"start": 92.98,
+"end": 114.22,
+"ph": [
+[
+93.06,
+"Here is the hopeful part."
+],
+[
+95.2,
+"AI has predicted the shapes of more than 200 million proteins,"
+],
+[
+99.84,
+"the tiny machines inside living things."
+],
+[
+103.82,
+"And in November 2026, a mathematician working with AI"
+],
+[
+108.23,
+"proved the Riemann hypothesis,"
+],
+[
+110.38,
+"a puzzle that had waited 167 years."
+]
+]
+},
+{
+"id": "loop",
+"title": "The loop",
+"year": "Now",
+"start": 115.62,
+"end": 149.46,
+"ph": [
+[
+115.78,
+"So, what is the singularity?"
+],
+[
+119.76,
+"In 1965, the mathematician I. J. Good saw it coming."
+],
+[
+124.62,
+"Build a machine that is better than us at designing machines, and it can design a better one."
+],
+[
+129.96,
+"Which designs a better one."
+],
+[
+131.92,
+"Which designs a better one."
+],
+[
+134.84,
+"We can already see the bend."
+],
+[
+136.84,
+"Since 2019, the length of the software tasks AI can handle has doubled about every seven months."
+],
+[
+144.02,
+"Progress starts to feed itself."
+],
+[
+145.9,
+"The line bends, and climbs, until it looks like a wall."
+]
+]
+},
+{
+"id": "horizon",
+"title": "The horizon",
+"year": "?",
+"start": 150.86,
+"end": 184.6,
+"ph": [
+[
+150.94,
+"In physics, a singularity is the place where the equations stop working."
+],
+[
+156.28,
+"In 1993, Vernor Vinge used that word for a future we cannot see into,"
+],
+[
+161.48,
+"because the minds shaping it would be greater than ours."
+],
+[
+165.46,
+"When? Nobody knows."
+],
+[
+167.38,
+"Ray Kurzweil says, around 2045."
+],
+[
+170.26,
+"Thousands of AI researchers gave even odds, by 2047, to machines that outdo us at every task."
+],
+[
+177.15,
+"Those are forecasts, not dates."
+],
+[
+180.16,
+"But a horizon is not a wall."
+],
+[
+182.28,
+"It is only as far as we can see from here."
+]
+]
+},
+{
+"id": "through",
+"title": "Through",
+"year": "After",
+"start": 186.0,
+"end": 215.02,
+"ph": [
+[
+186.16,
+"So let's go through."
+],
+[
+191.64,
+"Imagine illness, caught before it hurts."
+],
+[
+195.56,
+"A patient teacher for every child."
+],
+[
+198.76,
+"Clean energy for every home."
+],
+[
+201.56,
+"Answers to questions we haven't learned to ask."
+],
+[
+206.06,
+"None of it is promised."
+],
+[
+207.9,
+"Good added a condition: we have to keep the machine under our control."
+],
+[
+213.26,
+"That part is up to us."
+]
+]
+},
+{
+"id": "morning",
+"title": "Morning",
+"year": "Our turn",
+"start": 216.42,
+"end": 239.7,
+"ph": [
+[
+216.5,
+"And look what made the whole journey."
+],
+[
+219.2,
+"The same spark."
+],
+[
+220.92,
+"From a fire, to a word, to a page, to a machine…"
+],
+[
+225.48,
+"and back to our hands."
+],
+[
+227.81,
+"The singularity does not have to be the end of our story."
+],
+[
+231.26,
+"It could be the morning."
+],
+[
+233.66,
+"A million years ago, someone kept a light alive through the night."
+],
+[
+238.18,
+"Now, it's our turn."
+]
+]
+}
+],
+"cue": {
+"eye": 3.28,
+"fire": 6.24,
+"warm": 10.12,
+"hand": 15.04,
+"voice": 20.6,
+"clay": 25.62,
+"outlive": 29.86,
+"press": 33.72,
+"pages": 37.56,
+"sooner": 39.58,
+"fly": 36.62,
+"y1947": 45.58,
+"transistor": 49.18,
+"turing": 52.38,
+"think": 55.93,
+"chip": 58.68,
+"billion": 64.63,
+"rules": 70.3,
+"learn": 73.62,
+"attn": 76.42,
+"chat": 83.97,
+"back": 88.06,
+"hopeful": 93.06,
+"protein": 95.2,
+"living": 99.84,
+"nov": 103.82,
+"riemann": 108.23,
+"puzzle": 110.38,
+"what": 115.78,
+"good": 119.76,
+"build": 124.62,
+"b2": 129.96,
+"b3": 131.92,
+"bend": 134.84,
+"double": 136.84,
+"feed": 144.02,
+"climb": 145.9,
+"physics": 150.94,
+"vinge": 156.28,
+"minds": 161.48,
+"when": 165.46,
+"kurz": 167.38,
+"survey": 170.26,
+"forecast": 177.15,
+"notwall": 180.16,
+"farsee": 182.28,
+"go": 186.16,
+"ill": 191.64,
+"teach": 195.56,
+"energy": 198.76,
+"ask": 201.56,
+"promise": 206.06,
+"cond": 207.9,
+"upto": 213.26,
+"look": 216.5,
+"same": 219.2,
+"from": 220.92,
+"hands": 225.48,
+"notend": 227.81,
+"morning": 231.26,
+"ago": 233.66,
+"turn": 238.18,
+"f_fire": 221.24,
+"f_word": 222.28,
+"f_page": 223.32,
+"f_machine": 224.36
+}
+}

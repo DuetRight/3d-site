@@ -1,0 +1,49 @@
+// People: Microsoft Rocketbox bodies (MIT), dressed and lit here. They breathe, look, and reach for the light.
+import * as THREE from 'three';
+import { GLTFLoader } from '../lib/GLTFLoader.js';
+import { V, clamp } from './world.js';
+const TL = new THREE.TextureLoader(), pic = (u, srgb) => TL.loadAsync(u).then((t) => { t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return t; });
+// light passes a little into skin, and an edge of cloth glows against the light
+const soft = (m, skin) => { m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', `float rawNL=dot(geometryNormal,directLight.direction);float dotNL=saturate(rawNL);`).replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', skin ? 'vec3 wrapNL=clamp((vec3(rawNL)+vec3(.38,.16,.10))/(1.+vec3(.38,.16,.10)),0.,1.);reflectedLight.directDiffuse+=wrapNL*wrapNL*(3.-2.*wrapNL)*.0+wrapNL*directLight.color*BRDF_Lambert(material.diffuseColor);' : 'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );')); }; m.customProgramCacheKey = () => 'soft' + (skin ? 1 : 0); return m; };
+const FUR = (len) => ({ vs: ['#include <begin_vertex>', `vec3 transformed=position;vF=fur;vP3=bindP;float sh=float(gl_InstanceID+1)/SH;vS=sh;transformed+=normal*sh*fur*${len};`],
+  pars: 'attribute float fur;attribute vec3 bindP;varying float vF,vS;varying vec3 vP3;\n' });
+export async function loadPeople(base, ids, { low = false } = {}) {
+  const L = new GLTFLoader(), out = {};
+  await Promise.all(ids.map(async (id) => {
+    const buf = await fetch(`${base}${id}.json`).then((r) => { if (!r.ok) throw new Error(id); return r.arrayBuffer(); }), g = await L.parseAsync(buf, ''), near = !/^k\d/.test(id) && !low;
+    const root = g.scene, meshes = [], B = {}; root.traverse((o) => { if (o.isSkinnedMesh) meshes.push(o); if (o.isBone) B[o.name.replace(/^Bip0[12]/, '').replace(/_/g, '')] = o; });
+    await Promise.all(meshes.map(async (m) => { const kind = m.material.name.split('_').pop(), head = kind === 'head', hair = kind === 'opacity';
+      const [map, nm] = await Promise.all([pic(`${base}${id}-${kind}.webp`, true), near && !hair ? pic(`${base}${id}-${kind}-n.webp`) : null]);
+      const M = new THREE.MeshStandardMaterial({ map, normalMap: nm, roughness: head ? .58 : hair ? .55 : .86, metalness: 0, envMapIntensity: .6 }); if (nm) M.normalScale.set(1, 1); if (hair) Object.assign(M, { alphaToCoverage: true, alphaTest: .3, side: THREE.DoubleSide });
+      m.material = hair ? M : soft(M, head || id === 'x'); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; }));
+    const mix = new THREE.AnimationMixer(root), acts = g.animations.map((c) => { const a = mix.clipAction(c); a.setLoop(THREE.LoopPingPong, Infinity); a.play(); a.weight = 0; return a; }); acts[0].weight = 1;
+    out[id] = { id, root, meshes, B, mix, acts, clips: g.animations, reach: [], look: null };
+  })); return out;
+}
+/** Fur over the shoulders: many thin layers, each a little further out, thinning into hairs. */
+export function fur(P, { len = .045, col = [.16, .105, .066], tip = [.42, .31, .21], layers = 18, where = 'cloak' } = {}) {
+  const body = P.meshes.find((m) => m.material.map && m.geometry.attributes.skinIndex && !/head|opacity/.test(m.material.name || m.name)) || P.meshes[0], g0 = body.geometry, n = g0.attributes.position.count, bones = body.skeleton.bones, si = g0.attributes.skinIndex, sw = g0.attributes.skinWeight;
+  const w = new Float32Array(n), bp = new Float32Array(n * 3), v = V(); body.updateMatrixWorld(true); const bm = body.bindMatrix;
+  for (let i = 0; i < n; i++) { let q = 0; for (let k = 0; k < 4; k++) { const b = bones[si.getComponent(i, k)].name, a = sw.getComponent(i, k); if (/Spine1|Spine2|Clavicle|Neck/.test(b)) q += a; else if (/UpperArm/.test(b)) q += a * (where === 'cloak' ? .9 : .2); else if (/Spine$|Pelvis/.test(b)) q += a * (where === 'cloak' ? .75 : .2); } v.fromBufferAttribute(g0.attributes.position, i).applyMatrix4(bm); w[i] = clamp(q * 1.25 - .12); v.toArray(bp, i * 3); }
+  const g = new THREE.InstancedBufferGeometry(); for (const k in g0.attributes) g.setAttribute(k, g0.attributes[k]); const ix = g0.index, keep = []; for (let i = 0; i < ix.count; i += 3) if (w[ix.getX(i)] + w[ix.getX(i + 1)] + w[ix.getX(i + 2)] > .3) keep.push(ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)); g.setIndex(keep); g.instanceCount = layers;
+  g.setAttribute('fur', new THREE.BufferAttribute(w, 1)); g.setAttribute('bindP', new THREE.BufferAttribute(bp, 3));
+  const m = new THREE.MeshStandardMaterial({ roughness: 1, alphaToCoverage: true, side: THREE.DoubleSide, envMapIntensity: .5 });
+  m.onBeforeCompile = (s) => { s.uniforms.cA = { value: V(...col) }; s.uniforms.cB = { value: V(...tip) };
+    s.vertexShader = 'attribute float fur;attribute vec3 bindP;varying float vF,vS;varying vec3 vB;\n' + s.vertexShader.replace('#include <begin_vertex>', `vS=(float(gl_InstanceID)+1.)/${layers.toFixed(1)};vF=fur;vB=bindP;vec3 on=normalize(normal);vec3 dn=normalize(vec3(0.,-1.,0.)-on*dot(on,vec3(0.,-1.,0.))+vec3(1e-3));vec3 transformed=position+(on*(vS-.25*vS*vS)+dn*vS*vS*.55)*fur*${len.toFixed(4)}/${body.scale.x.toFixed(5)};`);
+    s.fragmentShader = `varying float vF,vS;varying vec3 vB;uniform vec3 cA,cB;float fh(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+     float fn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(fh(i),fh(i+vec3(1,0,0)),f.x),mix(fh(i+vec3(0,1,0)),fh(i+vec3(1,1,0)),f.x),f.y),mix(mix(fh(i+vec3(0,0,1)),fh(i+vec3(1,0,1)),f.x),mix(fh(i+vec3(0,1,1)),fh(i+vec3(1,1,1)),f.x),f.y),f.z);}\n` + s.fragmentShader.replace('#include <map_fragment>', `vec3 q=vB*vec3(330.,330.,330.);float clump=fn(vB*46.);q+=(clump-.5)*vS*7.;float hr=fn(q)*.62+fn(q*2.1)*.38;float edge=smoothstep(.12,.5,vF+(fn(vB*28.)-.5)*.4);float al=hr*edge*(.75+.5*clump)-vS*.46;float aw=max(fwidth(al),.02);al=clamp((al-.13)/aw+.5,0.,1.);if(al<.08)discard;float tone=fn(vB*9.);diffuseColor=vec4(mix(cA,cB,vS*vS*.9)*(.25+.85*vS)*(.55+.9*tone)*(.7+.6*hr),al);`); };
+  const f = new THREE.SkinnedMesh(g, m); f.bindMode = body.bindMode; f.position.copy(body.position); f.quaternion.copy(body.quaternion); f.scale.copy(body.scale); f.frustumCulled = false; f.bind(body.skeleton, body.bindMatrix); body.parent.add(f); f.castShadow = false; f.receiveShadow = true; P.fur = f; return f;
+}
+const a_ = V(), b_ = V(), c_ = V(), d_ = V(), e_ = V(), q_ = new THREE.Quaternion(), r_ = new THREE.Quaternion(), p_ = new THREE.Quaternion();
+const turn = (bone, from, to, k = 1) => { q_.setFromUnitVectors(from.normalize(), to.normalize()); if (k < 1) q_.slerp(r_.identity(), 1 - k); bone.parent.getWorldQuaternion(p_); bone.quaternion.premultiply(q_.premultiply(r_.copy(p_).invert()).multiply(p_)); bone.updateWorldMatrix(false, true); };
+/** Two-bone reach: the hand goes to `to` (world), elbow falls towards `pole`. */
+function reach(P, s, to, k, pole, palm) {
+  const U = P.B[s + 'UpperArm'], F = P.B[s + 'Forearm'], H = P.B[s + 'Hand']; if (!U || k <= 0) return;
+  U.updateWorldMatrix(true, true); U.getWorldPosition(a_); F.getWorldPosition(b_); H.getWorldPosition(c_); const l1 = a_.distanceTo(b_), l2 = b_.distanceTo(c_), t = d_.copy(c_).lerp(to, k), D = clamp(a_.distanceTo(t), .05, (l1 + l2) * .995), dir = t.clone().sub(a_).normalize(), x = (l1 * l1 - l2 * l2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+  const po = pole.clone().addScaledVector(dir, -pole.dot(dir)).normalize(), elb = a_.clone().addScaledVector(dir, x).addScaledVector(po, h), end = a_.clone().addScaledVector(dir, D);
+  turn(U, e_.copy(b_).sub(a_), elb.clone().sub(a_)); F.getWorldPosition(b_); H.getWorldPosition(c_); turn(F, c_.clone().sub(b_), end.clone().sub(b_));
+  if (palm) { const M = P.B[s + 'Finger2'], I = P.B[s + 'Finger1'], Y = P.B[s + 'Finger4']; if (M && I && Y) for (let n = 0; n < 2; n++) { H.getWorldPosition(c_); M.getWorldPosition(b_); turn(H, b_.clone().sub(c_), palm.point.clone(), k); H.getWorldPosition(c_); const m = M.getWorldPosition(V()).sub(c_).normalize(), i = I.getWorldPosition(V()), y = Y.getWorldPosition(V()), ac = i.sub(y).normalize(), nn = V().crossVectors(m, ac).normalize().multiplyScalar(s === 'L' ? -1 : 1), want = palm.up.clone().addScaledVector(m, -palm.up.dot(m)).normalize(); turn(H, nn, want, k); } }
+}
+export function setPeople(list, now) { for (const P of list) { if (!P.on) continue; P.mix.setTime(now * (P.rate || 1) + (P.off || 0)); P.root.updateMatrixWorld(true); if (P.look) { const h = P.B.Head, n = P.B.Neck, hp = h.getWorldPosition(V()), f = V(0, 0, 1).applyQuaternion(P.root.getWorldQuaternion(new THREE.Quaternion())), w = P.look.at.clone().sub(hp).normalize(), k = P.look.k ?? 1, d = clamp((f.dot(w) + .1) * 3); turn(n, (P._f = P._f || faceDir(P)).clone().applyQuaternion(h.getWorldQuaternion(new THREE.Quaternion())), w, .35 * k * d); turn(h, P._f.clone().applyQuaternion(h.getWorldQuaternion(new THREE.Quaternion())), w, .8 * k * d); } for (const r of P.reach) reach(P, r.s, r.to, r.k ?? 1, r.pole || V(0, -1, -.3), r.palm); if (P.fingers) for (const s of ['L', 'R']) for (let i = 0; i < 5; i++) for (const e of ['', '1', '2']) { const b = P.B[s + 'Finger' + i + e]; if (b) b.quaternion.copy(P.rest[s + i + e]); } } }
+/** The way the nose points, in the head's own frame: straight ahead (+z) when the body stood in its first pose. */
+function faceDir(P) { const m = P.meshes[0], i = m.skeleton.bones.indexOf(P.B.Head), q = new THREE.Quaternion(); m.skeleton.boneInverses[i].clone().invert().decompose(V(), q, V()); return V(0, 0, 1).applyQuaternion(q.invert()); }
