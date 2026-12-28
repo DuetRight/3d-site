@@ -1,0 +1,10 @@
+/* Pages that were already close: only the buttons (and, on Connect and A little Northwest, the lettering) change. */
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://duetright-pages-3d.netlify.app/r/20261213-1/assets/fonts/inter-latin.woff2) format("woff2")}
+:is(.drws,.drtp) .btn.btn-p,.drwsc .ctas a.p,.drtp .btn.btn-a,.d-btn.d-btn-teal,.d-btn.d-btn-amber,.c2-btn,.dr-mr-cta,.dc .btn.save,.dc .item.primary,.dn .btn:not(.alt):not(.ghost),.dn .nav .go{background:#D4A853!important;border:1px solid #D4A853!important;color:#1f2324!important;border-radius:10px!important;font-weight:700!important;box-shadow:none!important;text-decoration:none!important}
+:is(.drws,.drtp) .btn.btn-p:hover,.drwsc .ctas a.p:hover,.drtp .btn.btn-a:hover,.d-btn:hover,.c2-btn:hover,.dr-mr-cta:hover{background:#c79a43!important}
+.dc .item.primary *{color:#1f2324!important}
+:is(.drws,.drtp) .btn.btn-g,.drwsc .ctas a.g,.d-anchor,:is(.dc,.dn) .btn.ghost,:is(.dc,.dn) .btn.alt{border-radius:10px!important}
+:is(.drws,.drtp) .btn.btn-g{background:#FFFDFA!important;border:1.5px solid #037887!important;color:#025965!important}
+:is(.dc,.dn) :is(h1,h2,h3){font-family:Inter,system-ui,sans-serif!important;font-weight:720!important;letter-spacing:-.025em!important}
+.drtp section.end{background:#025965!important}
+.care-form .w-button{background:#D4A853!important;border:1px solid #D4A853!important;color:#1f2324!important;border-radius:10px!important;font-weight:700!important}
