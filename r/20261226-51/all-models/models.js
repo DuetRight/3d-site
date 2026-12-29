@@ -4334,6 +4334,21 @@ window.MODELS=[
   "page": "https://duetright.github.io/3d-site/r/20261228-1/west-seattle/light-rail-station/"
  },
  {
+  "slug": "ws-fauntleroy-ferry",
+  "name": "Fauntleroy ferry terminal",
+  "topic": "West Seattle",
+  "sub": "The dock, the car ferry and the way to Vashon Island",
+  "what": "A car ferry comes in, cars and walkers go off and on, and it leaves for Vashon Island. It has a guided tour of seven stops, day, sunset and night.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#fauntleroy-ferry"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261229-1/west-seattle/fauntleroy-ferry/"
+ },
+ {
   "slug": "add-ws-close",
   "name": "West Seattle up close",
   "topic": "West Seattle",
