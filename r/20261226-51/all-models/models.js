@@ -2353,6 +2353,15 @@ window.MODELS=[
   "page": "https://duetright.github.io/3d-site/r/20261226-70/pages/one-spark/"
  },
  {
+  "slug": "mri-business-model",
+  "name": "MRI business model",
+  "topic": "Stories in 3D",
+  "sub": "Private",
+  "what": "",
+  "file": null,
+  "links": []
+ },
+ {
   "slug": "add-n-build",
   "name": "A shower that builds itself",
   "topic": "Showers and parts",
