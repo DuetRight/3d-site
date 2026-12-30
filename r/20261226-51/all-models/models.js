@@ -4349,6 +4349,21 @@ window.MODELS=[
   "page": "https://duetright.github.io/3d-site/r/20261229-1/west-seattle/fauntleroy-ferry/"
  },
  {
+  "slug": "ws-lincoln-park",
+  "name": "Lincoln Park",
+  "topic": "West Seattle",
+  "sub": "Firs, a pebble beach and Colman Pool",
+  "what": "A forest on a bluff above Puget Sound, with a flat path by the water and a saltwater pool at the point. It has a guided tour of seven stops, day, sunset and night.",
+  "file": null,
+  "links": [
+   [
+    "See it on Explore West Seattle",
+    "https://www.duetright.com/explore-west-seattle#lincoln-park"
+   ]
+  ],
+  "page": "https://duetright.github.io/3d-site/r/20261230-1/west-seattle/lincoln-park/"
+ },
+ {
   "slug": "add-ws-close",
   "name": "West Seattle up close",
   "topic": "West Seattle",
