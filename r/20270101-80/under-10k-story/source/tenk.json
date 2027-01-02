@@ -1,0 +1,8 @@
+{
+ "TITLE": "Can You Renovate a Bathroom For Under $10k In Seattle?",
+ "ARIA": "a small bathroom that shows a refresh, and what a renovation opens, waterproofs and tiles",
+ "views": [["room", "Whole room"], ["shower", "The shower"], ["power", "The vanity wall"], ["low", "Near the floor"]],
+ "SRC": "",
+ "notes": { "first": ["oldtile", "tub"], "acts": { "fresh": ["vanity", "glaze"], "open": ["frame", "rot"], "wet": ["mem", "pan"], "shower": ["tile", "niche"], "cover": ["panel"] },
+  "say": { "glaze": ["Refinished tub"], "vanity": ["Stock vanity"], "light": ["New light"], "mirror": ["New mirror"], "paint": ["Paint"], "frame": ["Framing"], "rot": ["Rotten framing"], "mem": ["Waterproofing"], "pan": ["Sloped pan"], "tile": ["Tile to the ceiling"], "niche": ["Niche"], "glass": ["Glass panel"], "panel": ["Panels over tile"] } }
+}
