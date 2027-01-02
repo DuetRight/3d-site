@@ -235,6 +235,7 @@ html.gt-on{overflow:hidden!important;overscroll-behavior:none}
 .dr-story.dr-story .prog a{color:var(--mute)!important;font-weight:400!important;text-decoration:none!important}.dr-story.dr-story .prog a[aria-current]{color:#fff!important;font-weight:700!important}
 .dr-story.dr-story .n-call,.dr-story.dr-story .n-call p{color:#fff!important}.dr-story.dr-story .n-call a{color:#1C2729!important;font-weight:700!important;text-decoration:none!important}
 .dr-story.dr-story figcaption{text-align:left!important}
+.dr-story.dr-story :is(p,li,figcaption,details) a{font-weight:400!important;text-underline-offset:auto!important}
 .dr-story.dr-story .ch{overflow-wrap:break-word}.dr-story.dr-story .n-short p:last-child{margin-bottom:0}.dr-story.dr-story .card b:last-child{margin-bottom:2px}.dr-story.dr-story .ml-embedded{margin:18px 0}
 /* on duetright.com: the post's own title bar, contents list and cover give way to the story, which has its own */
 body:has(.dr-story.dr-story) :is(.hero_full_wrap,.toc_content,.blog_page_hero_visual,.blog_page_vid_visual){display:none!important}
