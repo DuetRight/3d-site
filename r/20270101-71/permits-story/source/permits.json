@@ -1,0 +1,8 @@
+{
+ "TITLE": "Seattle Bathroom Renovation Permits: 2027 Rules and Fees",
+ "ARIA": "a small bathroom that shows which work needs a permit in Seattle",
+ "views": [["room", "Whole room"], ["shower", "The shower"], ["power", "The vanity wall"], ["window", "The back wall"]],
+ "SRC": "",
+ "notes": { "first": ["tile", "toilet"], "acts": { "look": ["tile", "toilet"], "pipes": ["shower", "tub"], "wires": ["cable", "outlet", "fan"], "walls": ["frame", "window"] },
+  "say": { "tile": ["New tile"], "paint": ["Paint"], "vanity": ["New vanity"], "toilet": ["New toilet"], "light": ["Light fixture swap"], "shower": ["Walk-in shower"], "p-drain": ["2-inch drain"], "p-water": ["Moved plumbing lines"], "cable": ["New wiring"], "outlet": ["New outlet"], "fan": ["New or moved fan"], "frame": ["Moved wall"], "window": ["New or larger window"] } }
+}
