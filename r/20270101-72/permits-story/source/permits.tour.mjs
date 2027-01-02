@@ -1,0 +1,21 @@
+export default {
+  name: 'Seattle bathroom renovation permits', bones: [], tapes: {},
+  stops: [
+    { id: 'look', title: 'Usually no permit', note: 'An example room, drawn',
+      text: "[ask|Do you need a permit?] [look|If you only change the look, usually not.] [list|That means paint, cabinets, trim,] [tile|and new tile on the floor or walls.] [swap|Swapping a toilet,] [sink|a sink or a faucet] [phone|is a plumbing question, so ask Public Health first.]",
+      do: { ask: 'view room', look: 'open look 2.4', list: 'hold look', tile: 'hold look', swap: 'look toilet 1.5', sink: 'look vanity 1.5', phone: 'look -' },
+      labels: [['Paint', 'paint', 'list', 'tile'], ['New tile', 'tile', 'tile'], ['Ask Public Health first', 'toilet', 'phone']] },
+    { id: 'pipes', title: 'Plumbing permit', note: 'Pipe routes are drawn, not measured',
+      text: "[move|Moving pipes is different.] [turn|Turning a tub into a walk-in shower,] [or|or moving a sink or toilet,] [permit|needs a plumbing permit from Public Health, Seattle and King County.] [two|A shower needs a two-inch drain,] [old|and many older tubs have one and a half.]",
+      do: { move: 'view room; shut look 0.3', turn: 'open pipes 2', or: 'open plumb 2.6', permit: 'hold plumb', two: 'view shower; hold plumb', old: 'hold plumb' },
+      labels: [['Walk-in shower', 'shower', 'turn'], ['Moved pipes', 'p-water', 'permit'], ['2-inch drain', 'p-drain', 'two']] },
+    { id: 'wires', title: 'Electrical permit', note: 'Wire routes are drawn, not measured',
+      text: "[outlet|A new outlet,] [extend|an extended circuit,] [fan|or a new or moved fan] [permit|needs an electrical permit from the city.] [vent|The fan has to vent outdoors,] [gfci|and bathroom outlets must be GFCI-protected either way.]",
+      do: { outlet: 'view power; shut plumb 0.1; shut pipes 0.1; open wires 1.2', extend: 'hold wires', fan: 'view room', permit: 'hold wires', vent: 'look fan 1.5', gfci: 'view power' },
+      labels: [['New outlet', 'outlet', 'outlet', 'extend'], ['New or moved fan', 'fan', 'fan', 'permit'], ['Vents outdoors', 'duct', 'vent'], ['GFCI-protected', 'outlet', 'gfci']] },
+    { id: 'walls', title: 'Construction permit', note: 'Framing is drawn, not measured',
+      text: "[wall|Moving or removing a wall] [permit|needs a construction permit,] [even|even if that wall holds nothing up.] [window|So does adding or enlarging a window.]",
+      do: { wall: 'view room; shut wires 0.1; open walls 2.4', permit: 'hold walls', even: 'hold walls', window: 'view window; hold walls' },
+      labels: [['Moved wall', 'frame', 'permit', 'even'], ['New window', 'window', 'window']] },
+  ],
+};
